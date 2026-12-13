@@ -26,12 +26,7 @@ class TableNextApp extends ConsumerWidget {
         // Clamp text scaling so dense POS layouts stay usable.
         final media = MediaQuery.of(context);
         return MediaQuery(
-          data: media.copyWith(
-            textScaler: media.textScaler.clamp(
-              minScaleFactor: 0.9,
-              maxScaleFactor: 1.3,
-            ),
-          ),
+          data: media.copyWith(textScaler: media.textScaler.clamp(minScaleFactor: 0.9, maxScaleFactor: 1.3)),
           child: InactivityGuard(child: child ?? const SizedBox.shrink()),
         );
       },
