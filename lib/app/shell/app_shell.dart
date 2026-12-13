@@ -6,10 +6,12 @@ import 'package:go_router/go_router.dart';
 import '../../core/config/app_config.dart';
 import '../../core/extensions/context_extensions.dart';
 import '../../core/responsive/breakpoints.dart';
+import '../../core/router/app_routes.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/common_widgets.dart';
 import '../../core/widgets/offline_banner.dart';
 import '../../features/auth/presentation/controllers/session_controller.dart';
+import '../../features/business/domain/entities/business.dart';
 import 'nav_destinations.dart';
 
 /// Adaptive navigation chrome:
@@ -27,9 +29,19 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final index = NavDestination.indexOf(location);
     final size = context.screenClass;
+    final user = ref.watch(currentUserProvider);
+    final business = ref.watch(currentBusinessProvider);
 
     final body = Column(
       children: [
+        if (user?.isSuperAdmin ?? false)
+          _AdminBanner(
+            business: business,
+            onAllRestaurants: () {
+              ref.read(sessionControllerProvider.notifier).closeRestaurant();
+              context.go(AppRoutes.admin);
+            },
+          ),
         const OfflineBanner(),
         Expanded(child: child),
       ],
@@ -39,7 +51,9 @@ class AppShell extends ConsumerWidget {
 
     switch (size) {
       case ScreenSize.compact:
-        final primary = NavDestination.all.take(NavDestination.primaryOnPhone).toList();
+        final primary = NavDestination.all
+            .take(NavDestination.primaryOnPhone)
+            .toList();
         final selected = index < primary.length ? index : primary.length;
         return Scaffold(
           body: body,
@@ -82,11 +96,17 @@ class AppShell extends ConsumerWidget {
                   groupAlignment: -0.85,
                   minWidth: 84,
                   leading: const Padding(
-                    padding: EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.md),
+                    padding: EdgeInsets.only(
+                      top: AppSpacing.lg,
+                      bottom: AppSpacing.md,
+                    ),
                     child: _BrandMark(size: 40),
                   ),
                   trailing: const Padding(
-                    padding: EdgeInsets.only(top: AppSpacing.xl, bottom: AppSpacing.lg),
+                    padding: EdgeInsets.only(
+                      top: AppSpacing.xl,
+                      bottom: AppSpacing.lg,
+                    ),
                     child: _RailUserButton(),
                   ),
                   destinations: [
@@ -139,7 +159,9 @@ class AppShell extends ConsumerWidget {
                 ListTile(
                   leading: InitialsAvatar(name: user.name),
                   title: Text(user.name),
-                  subtitle: Text('${user.role.label} · ${business?.name ?? ''}'),
+                  subtitle: Text(
+                    '${user.role.label} · ${business?.name ?? ''}',
+                  ),
                   trailing: FilledButton.tonalIcon(
                     onPressed: () {
                       Navigator.of(sheetContext).pop();
@@ -150,7 +172,11 @@ class AppShell extends ConsumerWidget {
                   ),
                 ),
               const Divider(height: AppSpacing.xl),
-              for (var i = NavDestination.primaryOnPhone; i < NavDestination.all.length; i++)
+              for (
+                var i = NavDestination.primaryOnPhone;
+                i < NavDestination.all.length;
+                i++
+              )
                 ListTile(
                   selected: i == currentIndex,
                   leading: Icon(NavDestination.all[i].icon),
@@ -165,6 +191,59 @@ class AppShell extends ConsumerWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Thin bar shown while a super admin is viewing a restaurant.
+class _AdminBanner extends StatelessWidget {
+  const _AdminBanner({required this.business, required this.onAllRestaurants});
+
+  final Business? business;
+  final VoidCallback onAllRestaurants;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: context.colors.primary,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.xs,
+          ),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.verified_user_rounded,
+                color: Colors.white,
+                size: 18,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  business == null
+                      ? 'Super admin'
+                      : 'Super admin · viewing ${business!.name}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.labelMedium?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: onAllRestaurants,
+                style: TextButton.styleFrom(foregroundColor: Colors.white),
+                icon: const Icon(Icons.storefront_rounded, size: 18),
+                label: const Text('All restaurants'),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -274,10 +353,10 @@ class _Sidebar extends ConsumerWidget {
                 children: [
                   for (var i = 0; i < NavDestination.all.length; i++)
                     _SidebarItem(
-                      destination: NavDestination.all[i],
-                      selected: i == selectedIndex,
-                      onTap: () => onSelected(i),
-                    )
+                          destination: NavDestination.all[i],
+                          selected: i == selectedIndex,
+                          onTap: () => onSelected(i),
+                        )
                         .animate(delay: (30 * i).ms)
                         .fadeIn(duration: 250.ms)
                         .slideX(begin: -0.05, end: 0),
@@ -370,7 +449,9 @@ class _SidebarItem extends StatelessWidget {
                 Text(
                   destination.label,
                   style: context.text.titleSmall?.copyWith(
-                    color: selected ? context.colors.primary : context.colors.onSurface,
+                    color: selected
+                        ? context.colors.primary
+                        : context.colors.onSurface,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   ),
                 ),

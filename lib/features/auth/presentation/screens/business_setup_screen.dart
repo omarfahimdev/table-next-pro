@@ -9,17 +9,24 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/pin_hasher.dart';
 import '../../../../core/widgets/common_widgets.dart';
+import '../../../admin/data/admin_service.dart';
 import '../../../business/domain/entities/business.dart';
 import '../controllers/session_controller.dart';
 import '../widgets/auth_layout.dart';
 
-/// Provisioning wizard: creates a business and its owner account, then
-/// links this device to it.
+/// Provisioning wizard: creates a business and its owner account.
+///
+/// * As a super admin ([adminMode] = true) it returns to the platform
+///   dashboard and stays signed in.
+/// * Direct provisioning (legacy) links this device to the new business.
 class BusinessSetupScreen extends ConsumerStatefulWidget {
-  const BusinessSetupScreen({super.key});
+  const BusinessSetupScreen({super.key, this.adminMode = false});
+
+  final bool adminMode;
 
   @override
-  ConsumerState<BusinessSetupScreen> createState() => _BusinessSetupScreenState();
+  ConsumerState<BusinessSetupScreen> createState() =>
+      _BusinessSetupScreenState();
 }
 
 class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
@@ -63,18 +70,37 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() => _loading = true);
     try {
-      await ref.read(sessionControllerProvider.notifier).provisionBusiness(
+      final business = Business(
+        id: '',
+        name: _name.text.trim(),
+        phone: _phone.text.trim(),
+        address: _address.text.trim(),
+        currencyCode: _currencyCode.text.trim().toUpperCase(),
+        currencySymbol: _currencySymbol.text.trim(),
+        taxRate: double.tryParse(_tax.text) ?? 0,
+        serviceChargeRate: double.tryParse(_service.text) ?? 0,
+      );
+      if (widget.adminMode) {
+        await ref
+            .read(adminServiceProvider)
+            .createRestaurant(
+              business: business,
+              ownerName: _ownerName.text,
+              username: _username.text,
+              pin: _pin.text,
+            );
+        if (!mounted) return;
+        context.pop();
+        context.showSnack(
+          '${business.name} created. The owner can activate their device now.',
+        );
+        return;
+      }
+      await ref
+          .read(sessionControllerProvider.notifier)
+          .provisionBusiness(
             provisioningCode: _code.text,
-            business: Business(
-              id: '',
-              name: _name.text.trim(),
-              phone: _phone.text.trim(),
-              address: _address.text.trim(),
-              currencyCode: _currencyCode.text.trim().toUpperCase(),
-              currencySymbol: _currencySymbol.text.trim(),
-              taxRate: double.tryParse(_tax.text) ?? 0,
-              serviceChargeRate: double.tryParse(_service.text) ?? 0,
-            ),
+            business: business,
             ownerName: _ownerName.text,
             username: _username.text,
             pin: _pin.text,
@@ -98,13 +124,17 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
   @override
   Widget build(BuildContext context) {
     const gap = SizedBox(height: AppSpacing.md);
-    final percentFormatter =
-        FilteringTextInputFormatter.allow(RegExp(r'^\d{0,3}(\.\d{0,2})?'));
+    final percentFormatter = FilteringTextInputFormatter.allow(
+      RegExp(r'^\d{0,3}(\.\d{0,2})?'),
+    );
 
     return AuthLayout(
-      heroTitle: 'Open your\nrestaurant.',
-      heroSubtitle:
-          'Create the business workspace and the owner account. You can add staff, tables and menu afterwards.',
+      heroTitle: widget.adminMode
+          ? 'Add a new\nrestaurant.'
+          : 'Open your\nrestaurant.',
+      heroSubtitle: widget.adminMode
+          ? 'Create the restaurant workspace and its owner account. The owner signs in on their own device with the username and PIN you set.'
+          : 'Create the business workspace and the owner account. You can add staff, tables and menu afterwards.',
       child: Form(
         key: _formKey,
         child: Column(
@@ -118,12 +148,15 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                 ),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
-                  child: Text('New restaurant', style: context.text.headlineSmall),
+                  child: Text(
+                    'New restaurant',
+                    style: context.text.headlineSmall,
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.xl),
-            if (AppConfig.provisioningCode.isNotEmpty) ...[
+            if (!widget.adminMode && AppConfig.provisioningCode.isNotEmpty) ...[
               const _SectionLabel('Authorisation'),
               TextFormField(
                 controller: _code,
@@ -173,7 +206,9 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                   child: TextFormField(
                     controller: _currencyCode,
                     textCapitalization: TextCapitalization.characters,
-                    decoration: const InputDecoration(labelText: 'Currency code'),
+                    decoration: const InputDecoration(
+                      labelText: 'Currency code',
+                    ),
                     validator: _required,
                   ),
                 ),
@@ -193,7 +228,9 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: _tax,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     inputFormatters: [percentFormatter],
                     decoration: const InputDecoration(labelText: 'VAT / Tax %'),
                     validator: _percent,
@@ -203,9 +240,13 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: _service,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     inputFormatters: [percentFormatter],
-                    decoration: const InputDecoration(labelText: 'Service charge %'),
+                    decoration: const InputDecoration(
+                      labelText: 'Service charge %',
+                    ),
                     validator: _percent,
                   ),
                 ),
@@ -234,8 +275,9 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                 helperText: 'Used once per device to activate it',
                 prefixIcon: Icon(Icons.alternate_email_rounded),
               ),
-              validator: (v) =>
-                  (v == null || v.trim().length < 3) ? 'At least 3 characters' : null,
+              validator: (v) => (v == null || v.trim().length < 3)
+                  ? 'At least 3 characters'
+                  : null,
             ),
             gap,
             Row(
@@ -248,7 +290,10 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                     keyboardType: TextInputType.number,
                     maxLength: AppConfig.pinLength,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: const InputDecoration(labelText: 'PIN', counterText: ''),
+                    decoration: const InputDecoration(
+                      labelText: 'PIN',
+                      counterText: '',
+                    ),
                     validator: (v) => PinHasher.validate(v ?? ''),
                   ),
                 ),
@@ -264,7 +309,8 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                       labelText: 'Confirm PIN',
                       counterText: '',
                     ),
-                    validator: (v) => v != _pin.text ? 'PINs do not match' : null,
+                    validator: (v) =>
+                        v != _pin.text ? 'PINs do not match' : null,
                   ),
                 ),
               ],

@@ -42,7 +42,8 @@ class _InactivityGuardState extends ConsumerState<InactivityGuard>
     if (state == AppLifecycleState.resumed) {
       final minutes = ref.read(autoLockMinutesProvider);
       if (minutes > 0 &&
-          DateTime.now().difference(_lastActivity) >= Duration(minutes: minutes)) {
+          DateTime.now().difference(_lastActivity) >=
+              Duration(minutes: minutes)) {
         ref.read(sessionControllerProvider.notifier).lock();
       }
       _restart();
@@ -57,7 +58,8 @@ class _InactivityGuardState extends ConsumerState<InactivityGuard>
   void _restart() {
     _timer?.cancel();
     final minutes = ref.read(autoLockMinutesProvider);
-    final unlocked = ref.read(currentUserProvider) != null;
+    final unlocked =
+        ref.read(sessionControllerProvider).value?.isUnlocked ?? false;
     if (minutes <= 0 || !unlocked) return;
     _timer = Timer(Duration(minutes: minutes), () {
       if (!mounted) return;

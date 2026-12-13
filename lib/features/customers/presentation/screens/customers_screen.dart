@@ -12,6 +12,8 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/phone_utils.dart';
 import '../../../../core/widgets/common_widgets.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../auth/presentation/controllers/session_controller.dart';
+import '../../data/repositories/customer_repository_impl.dart';
 import '../../domain/entities/customer.dart';
 import '../controllers/customer_list_controller.dart';
 import '../widgets/customer_detail_view.dart';
@@ -60,6 +62,24 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
   }
 
   Future<void> _create() async {
+    final access = ref.read(businessAccessProvider);
+    if (access.maxCustomers > 0) {
+      try {
+        final count = await ref.read(customerRepositoryProvider).count();
+        if (!mounted) return;
+        if (!access.canAddCustomer(count)) {
+          context.showSnack(
+            'This restaurant can have at most ${access.maxCustomers} '
+            'customers. Ask the platform admin to raise the limit.',
+            error: true,
+          );
+          return;
+        }
+      } catch (e) {
+        if (mounted) context.showError(e);
+        return;
+      }
+    }
     final created = await CustomerFormSheet.show(context);
     if (created != null && mounted) _open(created);
   }
@@ -107,8 +127,9 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
                         : CustomerDetailView(
                             key: ValueKey(selectedId),
                             customerId: selectedId,
-                            onDeleted: () =>
-                                ref.read(selectedCustomerIdProvider.notifier).select(null),
+                            onDeleted: () => ref
+                                .read(selectedCustomerIdProvider.notifier)
+                                .select(null),
                           ),
                   ),
                 ],
@@ -137,16 +158,24 @@ class _CustomerListPane extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(customerListProvider);
+    final access = ref.watch(businessAccessProvider);
     final padding = context.pagePadding;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right, AppSpacing.md),
+          padding: EdgeInsets.fromLTRB(
+            padding.left,
+            padding.top,
+            padding.right,
+            AppSpacing.md,
+          ),
           child: PageHeader(
             title: 'Customers',
-            subtitle: 'Recently active first',
+            subtitle: access.maxCustomers == 0
+                ? 'Recently active first'
+                : 'Recently active first · max ${access.maxCustomers}',
             actions: [
               if (!context.isCompact)
                 FilledButton.icon(
@@ -176,8 +205,12 @@ class _CustomerListPane extends ConsumerWidget {
             data: (s) {
               if (s.items.isEmpty) {
                 return EmptyState(
-                  icon: s.query.isEmpty ? Icons.people_outline_rounded : Icons.search_off_rounded,
-                  title: s.query.isEmpty ? 'No customers yet' : 'No match for “${s.query}”',
+                  icon: s.query.isEmpty
+                      ? Icons.people_outline_rounded
+                      : Icons.search_off_rounded,
+                  title: s.query.isEmpty
+                      ? 'No customers yet'
+                      : 'No match for “${s.query}”',
                   message: s.query.isEmpty
                       ? 'Customers are created automatically with reservations, or add one now.'
                       : 'Search matches the start of a phone number or name.',
@@ -199,7 +232,8 @@ class _CustomerListPane extends ConsumerWidget {
                     padding.right - AppSpacing.sm,
                     96,
                   ),
-                  itemCount: s.items.length + (s.hasMore || s.isLoadingMore ? 1 : 0),
+                  itemCount:
+                      s.items.length + (s.hasMore || s.isLoadingMore ? 1 : 0),
                   itemBuilder: (context, i) {
                     if (i >= s.items.length) {
                       return const Padding(
@@ -225,7 +259,11 @@ class _CustomerListPane extends ConsumerWidget {
 }
 
 class _CustomerTile extends StatelessWidget {
-  const _CustomerTile({required this.customer, required this.selected, required this.onTap});
+  const _CustomerTile({
+    required this.customer,
+    required this.selected,
+    required this.onTap,
+  });
 
   final Customer customer;
   final bool selected;
@@ -243,10 +281,16 @@ class _CustomerTile extends StatelessWidget {
         leading: InitialsAvatar(name: c.name, size: 44),
         title: Row(
           children: [
-            Flexible(child: Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis)),
+            Flexible(
+              child: Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
             if (c.isVip) ...[
               const SizedBox(width: 4),
-              Icon(Icons.star_rounded, size: 16, color: context.palette.warning),
+              Icon(
+                Icons.star_rounded,
+                size: 16,
+                color: context.palette.warning,
+              ),
             ],
           ],
         ),
@@ -257,12 +301,16 @@ class _CustomerTile extends StatelessWidget {
           children: [
             Text(
               '${c.visitCount} visits',
-              style: context.text.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+              style: context.text.labelMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             if (c.updatedAt != null)
               Text(
                 Formatters.timeAgo(c.updatedAt!),
-                style: context.text.labelSmall?.copyWith(color: context.palette.textMuted),
+                style: context.text.labelSmall?.copyWith(
+                  color: context.palette.textMuted,
+                ),
               ),
           ],
         ),

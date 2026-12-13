@@ -19,6 +19,7 @@ _AppUserModel _$AppUserModelFromJson(Map json) => _AppUserModel(
       ) ??
       UserRole.waiter,
   pinHash: json['pinHash'] as String? ?? '',
+  pin: json['pin'] as String? ?? '',
   phone: json['phone'] as String? ?? '',
   active: json['active'] as bool? ?? true,
   lastLoginAt: const NullableTimestampConverter().fromJson(json['lastLoginAt']),
@@ -34,6 +35,7 @@ Map<String, dynamic> _$AppUserModelToJson(
   'username': instance.username,
   'role': _$UserRoleEnumMap[instance.role]!,
   'pinHash': instance.pinHash,
+  'pin': instance.pin,
   'phone': instance.phone,
   'active': instance.active,
   'lastLoginAt': const NullableTimestampConverter().toJson(
@@ -49,4 +51,5 @@ const _$UserRoleEnumMap = {
   UserRole.host: 'host',
   UserRole.cashier: 'cashier',
   UserRole.waiter: 'waiter',
+  UserRole.superAdmin: 'superAdmin',
 };

@@ -18,6 +18,9 @@ abstract interface class CustomerRepository {
 
   Future<Customer?> findByPhone(String phone);
 
+  /// Total number of customer records in this restaurant.
+  Future<int> count();
+
   /// Creates a customer. Throws `ConflictException` if the phone exists.
   Future<Customer> create(Customer customer);
 

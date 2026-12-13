@@ -55,13 +55,15 @@ extension SessionStatePatterns on SessionState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SessionNeedsActivation value)?  needsActivation,TResult Function( SessionLocked value)?  locked,TResult Function( SessionUnlocked value)?  unlocked,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SessionNeedsActivation value)?  needsActivation,TResult Function( SessionLocked value)?  locked,TResult Function( SessionUnlocked value)?  unlocked,TResult Function( SessionAdminLocked value)?  adminLocked,TResult Function( SessionAdminUnlocked value)?  adminUnlocked,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case SessionNeedsActivation() when needsActivation != null:
 return needsActivation(_that);case SessionLocked() when locked != null:
 return locked(_that);case SessionUnlocked() when unlocked != null:
-return unlocked(_that);case _:
+return unlocked(_that);case SessionAdminLocked() when adminLocked != null:
+return adminLocked(_that);case SessionAdminUnlocked() when adminUnlocked != null:
+return adminUnlocked(_that);case _:
   return orElse();
 
 }
@@ -79,13 +81,15 @@ return unlocked(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SessionNeedsActivation value)  needsActivation,required TResult Function( SessionLocked value)  locked,required TResult Function( SessionUnlocked value)  unlocked,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SessionNeedsActivation value)  needsActivation,required TResult Function( SessionLocked value)  locked,required TResult Function( SessionUnlocked value)  unlocked,required TResult Function( SessionAdminLocked value)  adminLocked,required TResult Function( SessionAdminUnlocked value)  adminUnlocked,}){
 final _that = this;
 switch (_that) {
 case SessionNeedsActivation():
 return needsActivation(_that);case SessionLocked():
 return locked(_that);case SessionUnlocked():
-return unlocked(_that);}
+return unlocked(_that);case SessionAdminLocked():
+return adminLocked(_that);case SessionAdminUnlocked():
+return adminUnlocked(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -99,13 +103,15 @@ return unlocked(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SessionNeedsActivation value)?  needsActivation,TResult? Function( SessionLocked value)?  locked,TResult? Function( SessionUnlocked value)?  unlocked,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SessionNeedsActivation value)?  needsActivation,TResult? Function( SessionLocked value)?  locked,TResult? Function( SessionUnlocked value)?  unlocked,TResult? Function( SessionAdminLocked value)?  adminLocked,TResult? Function( SessionAdminUnlocked value)?  adminUnlocked,}){
 final _that = this;
 switch (_that) {
 case SessionNeedsActivation() when needsActivation != null:
 return needsActivation(_that);case SessionLocked() when locked != null:
 return locked(_that);case SessionUnlocked() when unlocked != null:
-return unlocked(_that);case _:
+return unlocked(_that);case SessionAdminLocked() when adminLocked != null:
+return adminLocked(_that);case SessionAdminUnlocked() when adminUnlocked != null:
+return adminUnlocked(_that);case _:
   return null;
 
 }
@@ -122,12 +128,14 @@ return unlocked(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  needsActivation,TResult Function( Business business)?  locked,TResult Function( Business business,  AppUser user)?  unlocked,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  needsActivation,TResult Function( Business business)?  locked,TResult Function( Business business,  AppUser user)?  unlocked,TResult Function( AppUser user,  String? actingBusinessId)?  adminLocked,TResult Function( AppUser user,  String? actingBusinessId)?  adminUnlocked,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SessionNeedsActivation() when needsActivation != null:
 return needsActivation();case SessionLocked() when locked != null:
 return locked(_that.business);case SessionUnlocked() when unlocked != null:
-return unlocked(_that.business,_that.user);case _:
+return unlocked(_that.business,_that.user);case SessionAdminLocked() when adminLocked != null:
+return adminLocked(_that.user,_that.actingBusinessId);case SessionAdminUnlocked() when adminUnlocked != null:
+return adminUnlocked(_that.user,_that.actingBusinessId);case _:
   return orElse();
 
 }
@@ -145,12 +153,14 @@ return unlocked(_that.business,_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  needsActivation,required TResult Function( Business business)  locked,required TResult Function( Business business,  AppUser user)  unlocked,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  needsActivation,required TResult Function( Business business)  locked,required TResult Function( Business business,  AppUser user)  unlocked,required TResult Function( AppUser user,  String? actingBusinessId)  adminLocked,required TResult Function( AppUser user,  String? actingBusinessId)  adminUnlocked,}) {final _that = this;
 switch (_that) {
 case SessionNeedsActivation():
 return needsActivation();case SessionLocked():
 return locked(_that.business);case SessionUnlocked():
-return unlocked(_that.business,_that.user);}
+return unlocked(_that.business,_that.user);case SessionAdminLocked():
+return adminLocked(_that.user,_that.actingBusinessId);case SessionAdminUnlocked():
+return adminUnlocked(_that.user,_that.actingBusinessId);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -164,12 +174,14 @@ return unlocked(_that.business,_that.user);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  needsActivation,TResult? Function( Business business)?  locked,TResult? Function( Business business,  AppUser user)?  unlocked,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  needsActivation,TResult? Function( Business business)?  locked,TResult? Function( Business business,  AppUser user)?  unlocked,TResult? Function( AppUser user,  String? actingBusinessId)?  adminLocked,TResult? Function( AppUser user,  String? actingBusinessId)?  adminUnlocked,}) {final _that = this;
 switch (_that) {
 case SessionNeedsActivation() when needsActivation != null:
 return needsActivation();case SessionLocked() when locked != null:
 return locked(_that.business);case SessionUnlocked() when unlocked != null:
-return unlocked(_that.business,_that.user);case _:
+return unlocked(_that.business,_that.user);case SessionAdminLocked() when adminLocked != null:
+return adminLocked(_that.user,_that.actingBusinessId);case SessionAdminUnlocked() when adminUnlocked != null:
+return adminUnlocked(_that.user,_that.actingBusinessId);case _:
   return null;
 
 }
@@ -371,9 +383,165 @@ $AppUserCopyWith<$Res> get user {
 }
 
 /// @nodoc
+
+
+class SessionAdminLocked extends SessionState {
+  const SessionAdminLocked({required this.user, this.actingBusinessId}): super._();
+  
+
+ final  AppUser user;
+ final  String? actingBusinessId;
+
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SessionAdminLockedCopyWith<SessionAdminLocked> get copyWith => _$SessionAdminLockedCopyWithImpl<SessionAdminLocked>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionAdminLocked&&(identical(other.user, user) || other.user == user)&&(identical(other.actingBusinessId, actingBusinessId) || other.actingBusinessId == actingBusinessId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,user,actingBusinessId);
+
+@override
+String toString() {
+  return 'SessionState.adminLocked(user: $user, actingBusinessId: $actingBusinessId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SessionAdminLockedCopyWith<$Res> implements $SessionStateCopyWith<$Res> {
+  factory $SessionAdminLockedCopyWith(SessionAdminLocked value, $Res Function(SessionAdminLocked) _then) = _$SessionAdminLockedCopyWithImpl;
+@useResult
+$Res call({
+ AppUser user, String? actingBusinessId
+});
+
+
+$AppUserCopyWith<$Res> get user;
+
+}
+/// @nodoc
+class _$SessionAdminLockedCopyWithImpl<$Res>
+    implements $SessionAdminLockedCopyWith<$Res> {
+  _$SessionAdminLockedCopyWithImpl(this._self, this._then);
+
+  final SessionAdminLocked _self;
+  final $Res Function(SessionAdminLocked) _then;
+
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? user = null,Object? actingBusinessId = freezed,}) {
+  return _then(SessionAdminLocked(
+user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as AppUser,actingBusinessId: freezed == actingBusinessId ? _self.actingBusinessId : actingBusinessId // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppUserCopyWith<$Res> get user {
+  
+  return $AppUserCopyWith<$Res>(_self.user, (value) {
+    return _then(_self.copyWith(user: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class SessionAdminUnlocked extends SessionState {
+  const SessionAdminUnlocked({required this.user, this.actingBusinessId}): super._();
+  
+
+ final  AppUser user;
+ final  String? actingBusinessId;
+
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SessionAdminUnlockedCopyWith<SessionAdminUnlocked> get copyWith => _$SessionAdminUnlockedCopyWithImpl<SessionAdminUnlocked>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionAdminUnlocked&&(identical(other.user, user) || other.user == user)&&(identical(other.actingBusinessId, actingBusinessId) || other.actingBusinessId == actingBusinessId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,user,actingBusinessId);
+
+@override
+String toString() {
+  return 'SessionState.adminUnlocked(user: $user, actingBusinessId: $actingBusinessId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SessionAdminUnlockedCopyWith<$Res> implements $SessionStateCopyWith<$Res> {
+  factory $SessionAdminUnlockedCopyWith(SessionAdminUnlocked value, $Res Function(SessionAdminUnlocked) _then) = _$SessionAdminUnlockedCopyWithImpl;
+@useResult
+$Res call({
+ AppUser user, String? actingBusinessId
+});
+
+
+$AppUserCopyWith<$Res> get user;
+
+}
+/// @nodoc
+class _$SessionAdminUnlockedCopyWithImpl<$Res>
+    implements $SessionAdminUnlockedCopyWith<$Res> {
+  _$SessionAdminUnlockedCopyWithImpl(this._self, this._then);
+
+  final SessionAdminUnlocked _self;
+  final $Res Function(SessionAdminUnlocked) _then;
+
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? user = null,Object? actingBusinessId = freezed,}) {
+  return _then(SessionAdminUnlocked(
+user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
+as AppUser,actingBusinessId: freezed == actingBusinessId ? _self.actingBusinessId : actingBusinessId // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+/// Create a copy of SessionState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AppUserCopyWith<$Res> get user {
+  
+  return $AppUserCopyWith<$Res>(_self.user, (value) {
+    return _then(_self.copyWith(user: value));
+  });
+}
+}
+
+/// @nodoc
 mixin _$DeviceActivation {
 
- String get businessId; String get activatedByUserId; DateTime get activatedAt;
+ String get businessId; String get activatedByUserId; DateTime get activatedAt;/// When true the device belongs to a super admin and is not linked to a
+/// single restaurant. [businessId] is empty in that case.
+ bool get isPlatformAdmin;
 /// Create a copy of DeviceActivation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -384,16 +552,16 @@ $DeviceActivationCopyWith<DeviceActivation> get copyWith => _$DeviceActivationCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeviceActivation&&(identical(other.businessId, businessId) || other.businessId == businessId)&&(identical(other.activatedByUserId, activatedByUserId) || other.activatedByUserId == activatedByUserId)&&(identical(other.activatedAt, activatedAt) || other.activatedAt == activatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeviceActivation&&(identical(other.businessId, businessId) || other.businessId == businessId)&&(identical(other.activatedByUserId, activatedByUserId) || other.activatedByUserId == activatedByUserId)&&(identical(other.activatedAt, activatedAt) || other.activatedAt == activatedAt)&&(identical(other.isPlatformAdmin, isPlatformAdmin) || other.isPlatformAdmin == isPlatformAdmin));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,businessId,activatedByUserId,activatedAt);
+int get hashCode => Object.hash(runtimeType,businessId,activatedByUserId,activatedAt,isPlatformAdmin);
 
 @override
 String toString() {
-  return 'DeviceActivation(businessId: $businessId, activatedByUserId: $activatedByUserId, activatedAt: $activatedAt)';
+  return 'DeviceActivation(businessId: $businessId, activatedByUserId: $activatedByUserId, activatedAt: $activatedAt, isPlatformAdmin: $isPlatformAdmin)';
 }
 
 
@@ -404,7 +572,7 @@ abstract mixin class $DeviceActivationCopyWith<$Res>  {
   factory $DeviceActivationCopyWith(DeviceActivation value, $Res Function(DeviceActivation) _then) = _$DeviceActivationCopyWithImpl;
 @useResult
 $Res call({
- String businessId, String activatedByUserId, DateTime activatedAt
+ String businessId, String activatedByUserId, DateTime activatedAt, bool isPlatformAdmin
 });
 
 
@@ -421,12 +589,13 @@ class _$DeviceActivationCopyWithImpl<$Res>
 
 /// Create a copy of DeviceActivation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? businessId = null,Object? activatedByUserId = null,Object? activatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? businessId = null,Object? activatedByUserId = null,Object? activatedAt = null,Object? isPlatformAdmin = null,}) {
   return _then(_self.copyWith(
 businessId: null == businessId ? _self.businessId : businessId // ignore: cast_nullable_to_non_nullable
 as String,activatedByUserId: null == activatedByUserId ? _self.activatedByUserId : activatedByUserId // ignore: cast_nullable_to_non_nullable
 as String,activatedAt: null == activatedAt ? _self.activatedAt : activatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,isPlatformAdmin: null == isPlatformAdmin ? _self.isPlatformAdmin : isPlatformAdmin // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -511,10 +680,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String businessId,  String activatedByUserId,  DateTime activatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String businessId,  String activatedByUserId,  DateTime activatedAt,  bool isPlatformAdmin)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DeviceActivation() when $default != null:
-return $default(_that.businessId,_that.activatedByUserId,_that.activatedAt);case _:
+return $default(_that.businessId,_that.activatedByUserId,_that.activatedAt,_that.isPlatformAdmin);case _:
   return orElse();
 
 }
@@ -532,10 +701,10 @@ return $default(_that.businessId,_that.activatedByUserId,_that.activatedAt);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String businessId,  String activatedByUserId,  DateTime activatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String businessId,  String activatedByUserId,  DateTime activatedAt,  bool isPlatformAdmin)  $default,) {final _that = this;
 switch (_that) {
 case _DeviceActivation():
-return $default(_that.businessId,_that.activatedByUserId,_that.activatedAt);case _:
+return $default(_that.businessId,_that.activatedByUserId,_that.activatedAt,_that.isPlatformAdmin);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -552,10 +721,10 @@ return $default(_that.businessId,_that.activatedByUserId,_that.activatedAt);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String businessId,  String activatedByUserId,  DateTime activatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String businessId,  String activatedByUserId,  DateTime activatedAt,  bool isPlatformAdmin)?  $default,) {final _that = this;
 switch (_that) {
 case _DeviceActivation() when $default != null:
-return $default(_that.businessId,_that.activatedByUserId,_that.activatedAt);case _:
+return $default(_that.businessId,_that.activatedByUserId,_that.activatedAt,_that.isPlatformAdmin);case _:
   return null;
 
 }
@@ -567,12 +736,15 @@ return $default(_that.businessId,_that.activatedByUserId,_that.activatedAt);case
 
 
 class _DeviceActivation implements DeviceActivation {
-  const _DeviceActivation({required this.businessId, required this.activatedByUserId, required this.activatedAt});
+  const _DeviceActivation({required this.businessId, required this.activatedByUserId, required this.activatedAt, this.isPlatformAdmin = false});
   
 
 @override final  String businessId;
 @override final  String activatedByUserId;
 @override final  DateTime activatedAt;
+/// When true the device belongs to a super admin and is not linked to a
+/// single restaurant. [businessId] is empty in that case.
+@override@JsonKey() final  bool isPlatformAdmin;
 
 /// Create a copy of DeviceActivation
 /// with the given fields replaced by the non-null parameter values.
@@ -584,16 +756,16 @@ _$DeviceActivationCopyWith<_DeviceActivation> get copyWith => __$DeviceActivatio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeviceActivation&&(identical(other.businessId, businessId) || other.businessId == businessId)&&(identical(other.activatedByUserId, activatedByUserId) || other.activatedByUserId == activatedByUserId)&&(identical(other.activatedAt, activatedAt) || other.activatedAt == activatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeviceActivation&&(identical(other.businessId, businessId) || other.businessId == businessId)&&(identical(other.activatedByUserId, activatedByUserId) || other.activatedByUserId == activatedByUserId)&&(identical(other.activatedAt, activatedAt) || other.activatedAt == activatedAt)&&(identical(other.isPlatformAdmin, isPlatformAdmin) || other.isPlatformAdmin == isPlatformAdmin));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,businessId,activatedByUserId,activatedAt);
+int get hashCode => Object.hash(runtimeType,businessId,activatedByUserId,activatedAt,isPlatformAdmin);
 
 @override
 String toString() {
-  return 'DeviceActivation(businessId: $businessId, activatedByUserId: $activatedByUserId, activatedAt: $activatedAt)';
+  return 'DeviceActivation(businessId: $businessId, activatedByUserId: $activatedByUserId, activatedAt: $activatedAt, isPlatformAdmin: $isPlatformAdmin)';
 }
 
 
@@ -604,7 +776,7 @@ abstract mixin class _$DeviceActivationCopyWith<$Res> implements $DeviceActivati
   factory _$DeviceActivationCopyWith(_DeviceActivation value, $Res Function(_DeviceActivation) _then) = __$DeviceActivationCopyWithImpl;
 @override @useResult
 $Res call({
- String businessId, String activatedByUserId, DateTime activatedAt
+ String businessId, String activatedByUserId, DateTime activatedAt, bool isPlatformAdmin
 });
 
 
@@ -621,12 +793,13 @@ class __$DeviceActivationCopyWithImpl<$Res>
 
 /// Create a copy of DeviceActivation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? businessId = null,Object? activatedByUserId = null,Object? activatedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? businessId = null,Object? activatedByUserId = null,Object? activatedAt = null,Object? isPlatformAdmin = null,}) {
   return _then(_DeviceActivation(
 businessId: null == businessId ? _self.businessId : businessId // ignore: cast_nullable_to_non_nullable
 as String,activatedByUserId: null == activatedByUserId ? _self.activatedByUserId : activatedByUserId // ignore: cast_nullable_to_non_nullable
 as String,activatedAt: null == activatedAt ? _self.activatedAt : activatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,isPlatformAdmin: null == isPlatformAdmin ? _self.isPlatformAdmin : isPlatformAdmin // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

@@ -19,10 +19,13 @@ class LogsScreen extends ConsumerWidget {
         body: const EmptyState(
           icon: Icons.lock_outline_rounded,
           title: 'Restricted',
-          message: 'Only owners can view diagnostics.',
+          message: 'Only the platform super admin can view diagnostics.',
         ),
       );
     }
-    return TalkerScreen(talker: ref.watch(talkerProvider), appBarTitle: 'Diagnostics');
+    return TalkerScreen(
+      talker: ref.watch(talkerProvider),
+      appBarTitle: 'Diagnostics',
+    );
   }
 }

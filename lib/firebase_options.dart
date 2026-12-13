@@ -56,7 +56,6 @@ class DefaultFirebaseOptions {
     projectId: 'table-next-pro',
     storageBucket: 'table-next-pro.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyC6q4SR_S4ToAQk9q_hWWGB5CBD68CyI0U',
     appId: '1:240925805327:ios:27447cb953af5bfa434c7a',
@@ -65,7 +64,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'table-next-pro.firebasestorage.app',
     iosBundleId: 'com.omarfahim.tableNextPro',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyC6q4SR_S4ToAQk9q_hWWGB5CBD68CyI0U',
     appId: '1:240925805327:ios:27447cb953af5bfa434c7a',

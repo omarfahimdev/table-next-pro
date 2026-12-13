@@ -45,7 +45,7 @@ final class SessionControllerProvider
   SessionController create() => SessionController();
 }
 
-String _$sessionControllerHash() => r'40ea1e93b9851ef7d0c33b85803b889e6891b996';
+String _$sessionControllerHash() => r'e31c5921162bba3dc4b94d08a7d045dd58ae2268';
 
 /// Owns the device session: activation, PIN lock/unlock and sign-out.
 ///
@@ -115,7 +115,7 @@ final class CurrentBusinessIdProvider
   }
 }
 
-String _$currentBusinessIdHash() => r'926acbb16474d4e53fba95f694f9cd591c76f7c6';
+String _$currentBusinessIdHash() => r'b1530a97c682bb130dc46acfb843e995b7f2cae6';
 
 /// Live business profile (settings changes from other devices apply
 /// immediately). Falls back to the session copy while loading.
@@ -198,7 +198,7 @@ final class CurrentBusinessProvider
   }
 }
 
-String _$currentBusinessHash() => r'70d6e8b3ab29883fb29310277f19efd30ad4e950';
+String _$currentBusinessHash() => r'e5f30f9f75df4aa20ee9acef1f32a77fd9b0211f';
 
 /// Business id for data-layer providers. Only read while a business is
 /// active (all operational screens are behind the session guard).
@@ -374,3 +374,58 @@ final class HasPermissionFamily extends $Family
   @override
   String toString() => r'hasPermissionProvider';
 }
+
+/// Restaurant-side access rules / quotas for the signed in user.
+///
+/// A super admin bypasses every restriction, whether they are on the platform
+/// dashboard or viewing a restaurant.
+
+@ProviderFor(businessAccess)
+const businessAccessProvider = BusinessAccessProvider._();
+
+/// Restaurant-side access rules / quotas for the signed in user.
+///
+/// A super admin bypasses every restriction, whether they are on the platform
+/// dashboard or viewing a restaurant.
+
+final class BusinessAccessProvider
+    extends $FunctionalProvider<BusinessAccess, BusinessAccess, BusinessAccess>
+    with $Provider<BusinessAccess> {
+  /// Restaurant-side access rules / quotas for the signed in user.
+  ///
+  /// A super admin bypasses every restriction, whether they are on the platform
+  /// dashboard or viewing a restaurant.
+  const BusinessAccessProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'businessAccessProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$businessAccessHash();
+
+  @$internal
+  @override
+  $ProviderElement<BusinessAccess> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  BusinessAccess create(Ref ref) {
+    return businessAccess(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BusinessAccess value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BusinessAccess>(value),
+    );
+  }
+}
+
+String _$businessAccessHash() => r'ccd0de873fe9e46a2f85144fc126c56f5a15b5f5';

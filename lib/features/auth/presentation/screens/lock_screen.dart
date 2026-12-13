@@ -77,6 +77,8 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   @override
   Widget build(BuildContext context) {
     final business = ref.watch(currentBusinessProvider);
+    final user = ref.watch(currentUserProvider);
+    final isAdmin = user?.isSuperAdmin ?? false;
     final compact = context.isCompact;
     final shortScreen = MediaQuery.sizeOf(context).height < 700;
 
@@ -87,7 +89,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              context.colors.primary.withValues(alpha: context.isDark ? 0.18 : 0.10),
+              context.colors.primary.withValues(
+                alpha: context.isDark ? 0.18 : 0.10,
+              ),
               context.theme.scaffoldBackgroundColor,
             ],
           ),
@@ -111,7 +115,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                       color: context.palette.textMuted,
                     ),
                   ),
-                  SizedBox(height: shortScreen ? AppSpacing.lg : AppSpacing.xxl),
+                  SizedBox(
+                    height: shortScreen ? AppSpacing.lg : AppSpacing.xxl,
+                  ),
                   Container(
                     width: 64,
                     height: 64,
@@ -124,16 +130,23 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                       color: context.colors.primary,
                       size: 30,
                     ),
-                  ).animate().scale(duration: 300.ms, curve: Curves.easeOutBack),
+                  ).animate().scale(
+                    duration: 300.ms,
+                    curve: Curves.easeOutBack,
+                  ),
                   const SizedBox(height: AppSpacing.lg),
                   Text(
-                    business?.name ?? AppConfig.appName,
+                    isAdmin
+                        ? AppConfig.appName
+                        : business?.name ?? AppConfig.appName,
                     style: context.text.titleLarge,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    'Enter your ${AppConfig.pinLength}-digit PIN',
+                    isAdmin
+                        ? 'Super admin · Enter your ${AppConfig.pinLength}-digit PIN'
+                        : 'Enter your ${AppConfig.pinLength}-digit PIN',
                     style: context.text.bodyMedium?.copyWith(
                       color: context.palette.textMuted,
                     ),

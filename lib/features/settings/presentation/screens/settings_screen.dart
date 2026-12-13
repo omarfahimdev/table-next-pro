@@ -30,6 +30,7 @@ class SettingsScreen extends ConsumerWidget {
     final business = ref.watch(currentBusinessProvider);
     final themeMode = ref.watch(themeControllerProvider);
     final autoLock = ref.watch(autoLockMinutesProvider);
+    final access = ref.watch(businessAccessProvider);
     bool can(Permission p) => user?.can(p) ?? false;
     final padding = context.pagePadding;
 
@@ -51,7 +52,9 @@ class SettingsScreen extends ConsumerWidget {
       ),
       title: Text(title),
       subtitle: subtitle == null ? null : Text(subtitle),
-      trailing: trailing ?? (onTap == null ? null : const Icon(Icons.chevron_right_rounded)),
+      trailing:
+          trailing ??
+          (onTap == null ? null : const Icon(Icons.chevron_right_rounded)),
       onTap: onTap,
     );
 
@@ -59,7 +62,12 @@ class SettingsScreen extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right, 48),
+          padding: EdgeInsets.fromLTRB(
+            padding.left,
+            padding.top,
+            padding.right,
+            48,
+          ),
           children: [
             MaxWidthBox(
               maxWidth: 820,
@@ -81,13 +89,16 @@ class SettingsScreen extends ConsumerWidget {
                                 Text(user.name, style: context.text.titleLarge),
                                 Text(
                                   '@${user.username} · ${user.role.label} · ${business?.name ?? ''}',
-                                  style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
+                                  style: context.text.bodySmall?.copyWith(
+                                    color: context.palette.textMuted,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
                           OutlinedButton.icon(
-                            onPressed: () => StaffFormSheet.show(context, user: user),
+                            onPressed: () =>
+                                StaffFormSheet.show(context, user: user),
                             icon: const Icon(Icons.pin_outlined, size: 18),
                             label: const Text('Change PIN'),
                           ),
@@ -119,7 +130,9 @@ class SettingsScreen extends ConsumerWidget {
                             ),
                           ],
                           selected: {themeMode},
-                          onSelectionChanged: (s) => ref.read(themeControllerProvider.notifier).setMode(s.first),
+                          onSelectionChanged: (s) => ref
+                              .read(themeControllerProvider.notifier)
+                              .setMode(s.first),
                         ),
                       ),
                     ],
@@ -130,17 +143,23 @@ class SettingsScreen extends ConsumerWidget {
                       tile(
                         icon: Icons.timer_outlined,
                         title: 'Auto-lock',
-                        subtitle: 'Lock the app after inactivity on this device',
+                        subtitle:
+                            'Lock the app after inactivity on this device',
                         trailing: DropdownButton<int>(
                           value: autoLock,
                           underline: const SizedBox.shrink(),
                           borderRadius: AppRadius.mdAll,
                           items: [
                             for (final m in AutoLockMinutes.options)
-                              DropdownMenuItem(value: m, child: Text(m == 0 ? 'Never' : '$m min')),
+                              DropdownMenuItem(
+                                value: m,
+                                child: Text(m == 0 ? 'Never' : '$m min'),
+                              ),
                           ],
                           onChanged: (v) {
-                            if (v != null) ref.read(autoLockMinutesProvider.notifier).set(v);
+                            if (v != null) {
+                              ref.read(autoLockMinutesProvider.notifier).set(v);
+                            }
                           },
                         ),
                       ),
@@ -148,11 +167,14 @@ class SettingsScreen extends ConsumerWidget {
                         icon: Icons.lock_rounded,
                         title: 'Lock now',
                         subtitle: 'Hand the device to another staff member',
-                        onTap: () => ref.read(sessionControllerProvider.notifier).lock(),
+                        onTap: () =>
+                            ref.read(sessionControllerProvider.notifier).lock(),
                       ),
                     ],
                   ),
-                  if (can(Permission.manageBusiness) || can(Permission.manageStaff) || can(Permission.editFloorPlan))
+                  if (can(Permission.manageBusiness) ||
+                      can(Permission.manageStaff) ||
+                      can(Permission.editFloorPlan))
                     _Section(
                       title: 'Restaurant',
                       children: [
@@ -160,7 +182,8 @@ class SettingsScreen extends ConsumerWidget {
                           tile(
                             icon: Icons.storefront_rounded,
                             title: 'Restaurant profile',
-                            subtitle: 'Name, address, VAT, service charge, hours',
+                            subtitle:
+                                'Name, address, VAT, service charge, hours',
                             onTap: () => context.go(AppRoutes.businessProfile),
                           ),
                         if (can(Permission.manageStaff))
@@ -170,7 +193,8 @@ class SettingsScreen extends ConsumerWidget {
                             subtitle: 'Add staff, roles and lock-screen PINs',
                             onTap: () => context.go(AppRoutes.staff),
                           ),
-                        if (can(Permission.editFloorPlan))
+                        if (can(Permission.editFloorPlan) &&
+                            access.canEditLayout)
                           tile(
                             icon: Icons.design_services_rounded,
                             title: 'Floor plan editor',
@@ -197,12 +221,15 @@ class SettingsScreen extends ConsumerWidget {
                           tooltip: 'Copy',
                           icon: const Icon(Icons.copy_rounded),
                           onPressed: () {
-                            Clipboard.setData(ClipboardData(text: business?.id ?? ''));
+                            Clipboard.setData(
+                              ClipboardData(text: business?.id ?? ''),
+                            );
                             context.showSnack('Business ID copied');
                           },
                         ),
                       ),
-                      if (can(Permission.manageBusiness))
+                      if (can(Permission.manageBusiness) &&
+                          access.canRebuildCustomerIndex)
                         tile(
                           icon: Icons.manage_search_rounded,
                           title: 'Rebuild customer search index',
@@ -221,7 +248,8 @@ class SettingsScreen extends ConsumerWidget {
                         tile(
                           icon: Icons.link_off_rounded,
                           title: 'Deactivate this device',
-                          subtitle: 'Unlink from ${business?.name ?? 'this business'}',
+                          subtitle:
+                              'Unlink from ${business?.name ?? 'this business'}',
                           color: context.palette.danger,
                           onTap: () async {
                             final ok = await showConfirmDialog(
@@ -231,7 +259,11 @@ class SettingsScreen extends ConsumerWidget {
                               confirmLabel: 'Deactivate',
                               destructive: true,
                             );
-                            if (ok) await ref.read(sessionControllerProvider.notifier).deactivateDevice();
+                            if (ok) {
+                              await ref
+                                  .read(sessionControllerProvider.notifier)
+                                  .deactivateDevice();
+                            }
                           },
                         ),
                     ],
@@ -240,7 +272,9 @@ class SettingsScreen extends ConsumerWidget {
                   Center(
                     child: Text(
                       '${AppConfig.appName} v${AppConfig.appVersion}',
-                      style: context.text.labelSmall?.copyWith(color: context.palette.textMuted),
+                      style: context.text.labelSmall?.copyWith(
+                        color: context.palette.textMuted,
+                      ),
                     ),
                   ),
                 ],
@@ -274,7 +308,10 @@ class SettingsScreen extends ConsumerWidget {
               const CircularProgressIndicator(),
               const SizedBox(width: AppSpacing.lg),
               Expanded(
-                child: ValueListenableBuilder<String>(valueListenable: progress, builder: (_, v, _) => Text(v)),
+                child: ValueListenableBuilder<String>(
+                  valueListenable: progress,
+                  builder: (_, v, _) => Text(v),
+                ),
               ),
             ],
           ),
@@ -285,11 +322,14 @@ class SettingsScreen extends ConsumerWidget {
       final result = await ref
           .read(customerMaintenanceProvider)
           .backfillSearchFields(
-            onProgress: (scanned, patched) => progress.value = 'Scanned $scanned · updated $patched',
+            onProgress: (scanned, patched) =>
+                progress.value = 'Scanned $scanned · updated $patched',
           );
       if (context.mounted) {
         Navigator.of(context, rootNavigator: true).pop();
-        context.showSnack('Done: scanned ${result.scanned}, updated ${result.patched}');
+        context.showSnack(
+          'Done: scanned ${result.scanned}, updated ${result.patched}',
+        );
       }
     } catch (e) {
       if (context.mounted) {
@@ -316,7 +356,10 @@ class _Section extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: AppSpacing.xs, bottom: AppSpacing.sm),
+            padding: const EdgeInsets.only(
+              left: AppSpacing.xs,
+              bottom: AppSpacing.sm,
+            ),
             child: Text(
               title.toUpperCase(),
               style: context.text.labelSmall?.copyWith(

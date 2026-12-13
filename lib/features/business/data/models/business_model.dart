@@ -25,6 +25,13 @@ abstract class BusinessModel with _$BusinessModel {
     @Default(23) int closingHour,
     @Default('Thank you for dining with us!') String billFooter,
     @Default(true) bool active,
+    @Default(true) bool ownerCanEditLayout,
+    @Default(0) int maxFloors,
+    @Default(true) bool ownerCanManageMenu,
+    @Default(0) int maxMenuCategories,
+    @Default(0) int maxMenuItems,
+    @Default(0) int maxCustomers,
+    @Default(true) bool ownerCanRebuildCustomerIndex,
     @NullableTimestampConverter() DateTime? createdAt,
     @NullableTimestampConverter() DateTime? updatedAt,
   }) = _BusinessModel;
@@ -33,48 +40,59 @@ abstract class BusinessModel with _$BusinessModel {
       _$BusinessModelFromJson(json);
 
   factory BusinessModel.fromEntity(Business e) => BusinessModel(
-        id: e.id,
-        name: e.name,
-        phone: e.phone,
-        email: e.email,
-        address: e.address,
-        currencyCode: e.currencyCode,
-        currencySymbol: e.currencySymbol,
-        taxRate: e.taxRate,
-        serviceChargeRate: e.serviceChargeRate,
-        defaultReservationMinutes: e.defaultReservationMinutes,
-        openingHour: e.openingHour,
-        closingHour: e.closingHour,
-        billFooter: e.billFooter,
-        active: e.active,
-        createdAt: e.createdAt,
-        updatedAt: e.updatedAt,
-      );
+    id: e.id,
+    name: e.name,
+    phone: e.phone,
+    email: e.email,
+    address: e.address,
+    currencyCode: e.currencyCode,
+    currencySymbol: e.currencySymbol,
+    taxRate: e.taxRate,
+    serviceChargeRate: e.serviceChargeRate,
+    defaultReservationMinutes: e.defaultReservationMinutes,
+    openingHour: e.openingHour,
+    closingHour: e.closingHour,
+    billFooter: e.billFooter,
+    active: e.active,
+    ownerCanEditLayout: e.ownerCanEditLayout,
+    maxFloors: e.maxFloors,
+    ownerCanManageMenu: e.ownerCanManageMenu,
+    maxMenuCategories: e.maxMenuCategories,
+    maxMenuItems: e.maxMenuItems,
+    maxCustomers: e.maxCustomers,
+    ownerCanRebuildCustomerIndex: e.ownerCanRebuildCustomerIndex,
+    createdAt: e.createdAt,
+    updatedAt: e.updatedAt,
+  );
 
   Business toEntity() => Business(
-        id: id,
-        name: name,
-        phone: phone,
-        email: email,
-        address: address,
-        currencyCode: currencyCode,
-        currencySymbol: currencySymbol,
-        taxRate: taxRate,
-        serviceChargeRate: serviceChargeRate,
-        defaultReservationMinutes: defaultReservationMinutes,
-        openingHour: openingHour,
-        closingHour: closingHour,
-        billFooter: billFooter,
-        active: active,
-        createdAt: createdAt,
-        updatedAt: updatedAt,
-      );
+    id: id,
+    name: name,
+    phone: phone,
+    email: email,
+    address: address,
+    currencyCode: currencyCode,
+    currencySymbol: currencySymbol,
+    taxRate: taxRate,
+    serviceChargeRate: serviceChargeRate,
+    defaultReservationMinutes: defaultReservationMinutes,
+    openingHour: openingHour,
+    closingHour: closingHour,
+    billFooter: billFooter,
+    active: active,
+    ownerCanEditLayout: ownerCanEditLayout,
+    maxFloors: maxFloors,
+    ownerCanManageMenu: ownerCanManageMenu,
+    maxMenuCategories: maxMenuCategories,
+    maxMenuItems: maxMenuItems,
+    maxCustomers: maxCustomers,
+    ownerCanRebuildCustomerIndex: ownerCanRebuildCustomerIndex,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+  );
 
   /// JSON safe for Hive (no Firestore Timestamp objects).
-  Map<String, dynamic> toCacheJson() => <String, dynamic>{
-        ...toJson(),
-        'id': id,
-      }
-        ..remove('createdAt')
-        ..remove('updatedAt');
+  Map<String, dynamic> toCacheJson() => <String, dynamic>{...toJson(), 'id': id}
+    ..remove('createdAt')
+    ..remove('updatedAt');
 }

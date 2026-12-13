@@ -20,6 +20,12 @@ class UserRemoteDataSource {
 
   String newBusinessId() => _db.collection(FirestorePaths.businesses).doc().id;
 
+  Future<AppUserModel?> fetchById(String id) => FirestoreGuard.read(() async {
+    final doc = await _col.doc(id).get();
+    if (!doc.exists) return null;
+    return AppUserModel.fromJson(FirestoreGuard.withId(doc));
+  });
+
   Future<AppUserModel?> findByUsername(String username) =>
       FirestoreGuard.read(() async {
         final snap = await _col
@@ -53,12 +59,12 @@ class UserRemoteDataSource {
       );
 
   Future<void> create(AppUserModel model) => FirestoreGuard.write(
-        () => _col.doc(model.id).set(FirestoreGuard.forCreate(model.toJson())),
-      );
+    () => _col.doc(model.id).set(FirestoreGuard.forCreate(model.toJson())),
+  );
 
   Future<void> update(AppUserModel model) => FirestoreGuard.write(
-        () => _col.doc(model.id).update(FirestoreGuard.forUpdate(model.toJson())),
-      );
+    () => _col.doc(model.id).update(FirestoreGuard.forUpdate(model.toJson())),
+  );
 
   Future<void> patch(String id, Map<String, dynamic> data) =>
       FirestoreGuard.write(
@@ -73,14 +79,13 @@ class UserRemoteDataSource {
     required String businessId,
     required Map<String, dynamic> businessData,
     required AppUserModel owner,
-  }) =>
-      FirestoreGuard.write(() {
-        final batch = _db.batch()
-          ..set(
-            _db.doc(FirestorePaths.business(businessId)),
-            FirestoreGuard.forCreate(businessData),
-          )
-          ..set(_col.doc(owner.id), FirestoreGuard.forCreate(owner.toJson()));
-        return batch.commit();
-      });
+  }) => FirestoreGuard.write(() {
+    final batch = _db.batch()
+      ..set(
+        _db.doc(FirestorePaths.business(businessId)),
+        FirestoreGuard.forCreate(businessData),
+      )
+      ..set(_col.doc(owner.id), FirestoreGuard.forCreate(owner.toJson()));
+    return batch.commit();
+  });
 }

@@ -79,7 +79,18 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
   }
 
   Future<void> _addFloor() async {
+    final access = ref.read(businessAccessProvider);
     final floors = ref.read(floorsProvider).value ?? const [];
+    if (!access.canAddFloor(floors.length)) {
+      if (mounted) {
+        context.showSnack(
+          'This restaurant can have at most ${access.maxFloors} floors. '
+          'Ask the platform admin to raise the limit.',
+          error: true,
+        );
+      }
+      return;
+    }
     final name = await showTextPrompt(
       context,
       title: 'New floor / area',
@@ -118,25 +129,34 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
           final ok = await showConfirmDialog(
             context,
             title: 'Delete "${floor.name}"?',
-            message: 'All tables and structures on this floor will be removed. '
+            message:
+                'All tables and structures on this floor will be removed. '
                 'Existing reservations keep their table names.',
             confirmLabel: 'Delete floor',
             destructive: true,
           );
           if (ok) {
             await repo.deleteFloor(floor.id);
-            ref.read(floorEditorControllerProvider.notifier).load(
-                  const FloorArea(id: '', name: ''),
-                  const [],
-                );
+            ref
+                .read(floorEditorControllerProvider.notifier)
+                .load(const FloorArea(id: '', name: ''), const []);
           }
         default:
-          final preset = CanvasPreset.values.firstWhere((p) => p.name == action);
-          final updated = floor.copyWith(width: preset.width, height: preset.height);
+          final preset = CanvasPreset.values.firstWhere(
+            (p) => p.name == action,
+          );
+          final updated = floor.copyWith(
+            width: preset.width,
+            height: preset.height,
+          );
           await repo.updateFloor(updated);
           final editor = ref.read(floorEditorControllerProvider);
-          ref.read(floorEditorControllerProvider.notifier).load(updated, editor.elements);
-          WidgetsBinding.instance.addPostFrameCallback((_) => _canvasKey.currentState?.fitToScreen());
+          ref
+              .read(floorEditorControllerProvider.notifier)
+              .load(updated, editor.elements);
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => _canvasKey.currentState?.fitToScreen(),
+          );
       }
     } catch (e) {
       if (mounted) context.showError(e);
@@ -145,7 +165,9 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final canEdit = ref.watch(hasPermissionProvider(Permission.editFloorPlan));
+    final hasRole = ref.watch(hasPermissionProvider(Permission.editFloorPlan));
+    final access = ref.watch(businessAccessProvider);
+    final canEdit = hasRole && access.canEditLayout;
     final floorsAsync = ref.watch(floorsProvider);
     final editor = ref.watch(floorEditorControllerProvider);
     final snap = ref.watch(snapToGridProvider);
@@ -165,10 +187,12 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
     if (!canEdit) {
       return Scaffold(
         appBar: AppBar(title: const Text('Floor plan editor')),
-        body: const EmptyState(
+        body: EmptyState(
           icon: Icons.lock_outline_rounded,
           title: 'Restricted',
-          message: 'Only owners and managers can edit the floor plan.',
+          message: hasRole
+              ? 'Floor plan editing has been turned off for this restaurant by the platform admin.'
+              : 'Only owners and managers can edit the floor plan.',
         ),
       );
     }
@@ -176,13 +200,16 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
     final compact = context.isCompact;
     final floors = floorsAsync.value ?? const <FloorArea>[];
     final floor = editor.floor;
+    final canAddFloor = access.canAddFloor(floors.length);
 
     return PopScope(
       canPop: !editor.dirty,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         if (await _confirmDiscard() && context.mounted) {
-          ref.read(floorEditorControllerProvider.notifier).load(
+          ref
+              .read(floorEditorControllerProvider.notifier)
+              .load(
                 editor.floor ?? const FloorArea(id: '', name: ''),
                 ref.read(floorElementsProvider).value ?? const [],
               );
@@ -193,8 +220,10 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
         bindings: {
           const SingleActivator(LogicalKeyboardKey.keyS, control: true): _save,
           const SingleActivator(LogicalKeyboardKey.keyS, meta: true): _save,
-          const SingleActivator(LogicalKeyboardKey.keyZ, control: true): _unlessTyping(controller.undo),
-          const SingleActivator(LogicalKeyboardKey.keyZ, meta: true): _unlessTyping(controller.undo),
+          const SingleActivator(LogicalKeyboardKey.keyZ, control: true):
+              _unlessTyping(controller.undo),
+          const SingleActivator(LogicalKeyboardKey.keyZ, meta: true):
+              _unlessTyping(controller.undo),
           const SingleActivator(LogicalKeyboardKey.keyD, control: true):
               _unlessTyping(controller.duplicateSelected),
         },
@@ -221,7 +250,9 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
                       '${editor.tableCount} tables · ${editor.seatCount} seats'
                       '${editor.dirty ? ' · Unsaved changes' : ''}',
                       style: context.text.bodySmall?.copyWith(
-                        color: editor.dirty ? context.palette.warning : context.palette.textMuted,
+                        color: editor.dirty
+                            ? context.palette.warning
+                            : context.palette.textMuted,
                       ),
                     ),
                 ],
@@ -235,7 +266,8 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
                 IconButton(
                   tooltip: snap ? 'Snap to grid: on' : 'Snap to grid: off',
                   isSelected: snap,
-                  onPressed: () => ref.read(snapToGridProvider.notifier).toggle(),
+                  onPressed: () =>
+                      ref.read(snapToGridProvider.notifier).toggle(),
                   icon: const Icon(Icons.grid_off_rounded),
                   selectedIcon: const Icon(Icons.grid_on_rounded),
                 ),
@@ -254,75 +286,92 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
             body: floorsAsync.isLoading && floors.isEmpty
                 ? const Center(child: CircularProgressIndicator())
                 : floors.isEmpty
-                    ? EmptyState(
-                        icon: Icons.layers_rounded,
-                        title: 'Create your first floor',
-                        message:
-                            'A floor is a dining area such as "Main hall" or "Terrace". Add tables and structures to it.',
-                        action: FilledButton.icon(
-                          onPressed: _addFloor,
-                          icon: const Icon(Icons.add_rounded),
-                          label: const Text('Add floor'),
+                ? EmptyState(
+                    icon: Icons.layers_rounded,
+                    title: 'Create your first floor',
+                    message: canAddFloor
+                        ? 'A floor is a dining area such as "Main hall" or "Terrace". Add tables and structures to it.'
+                        : 'The platform admin allows at most '
+                              '${access.maxFloors} floor(s) for this restaurant.',
+                    action: canAddFloor
+                        ? FilledButton.icon(
+                            onPressed: _addFloor,
+                            icon: const Icon(Icons.add_rounded),
+                            label: const Text('Add floor'),
+                          )
+                        : null,
+                  )
+                : Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.lg,
+                          0,
+                          AppSpacing.lg,
+                          AppSpacing.sm,
                         ),
-                      )
-                    : Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(
-                              AppSpacing.lg,
-                              0,
-                              AppSpacing.lg,
-                              AppSpacing.sm,
-                            ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: FloorTabs(
-                                    floors: floors,
-                                    selectedId: floor?.id,
-                                    onSelected: _switchFloor,
-                                    trailing: ActionChip(
-                                      avatar: const Icon(Icons.add_rounded, size: 18),
-                                      label: const Text('Add floor'),
-                                      onPressed: _addFloor,
-                                    ),
-                                  ),
-                                ),
-                                if (floor != null && floor.id.isNotEmpty)
-                                  PopupMenuButton<String>(
-                                    tooltip: 'Floor options',
-                                    icon: const Icon(Icons.more_vert_rounded),
-                                    onSelected: (a) => _floorMenu(floor, a),
-                                    itemBuilder: (_) => [
-                                      const PopupMenuItem(value: 'rename', child: Text('Rename floor')),
-                                      const PopupMenuDivider(),
-                                      for (final p in CanvasPreset.values)
-                                        CheckedPopupMenuItem(
-                                          value: p.name,
-                                          checked: floor.width == p.width && floor.height == p.height,
-                                          child: Text('Canvas: ${p.label}'),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: FloorTabs(
+                                floors: floors,
+                                selectedId: floor?.id,
+                                onSelected: _switchFloor,
+                                trailing: canAddFloor
+                                    ? ActionChip(
+                                        avatar: const Icon(
+                                          Icons.add_rounded,
+                                          size: 18,
                                         ),
-                                      const PopupMenuDivider(),
-                                      const PopupMenuItem(value: 'delete', child: Text('Delete floor')),
-                                    ],
-                                  ),
-                              ],
+                                        label: const Text('Add floor'),
+                                        onPressed: _addFloor,
+                                      )
+                                    : null,
+                              ),
                             ),
-                          ),
-                          const Divider(),
-                          Expanded(
-                            child: floor == null || floor.id.isEmpty
-                                ? const Center(child: CircularProgressIndicator())
-                                : _EditorBody(
-                                    canvasKey: _canvasKey,
-                                    transform: _transform,
-                                    floor: floor,
-                                    editor: editor,
-                                    snap: snap,
+                            if (floor != null && floor.id.isNotEmpty)
+                              PopupMenuButton<String>(
+                                tooltip: 'Floor options',
+                                icon: const Icon(Icons.more_vert_rounded),
+                                onSelected: (a) => _floorMenu(floor, a),
+                                itemBuilder: (_) => [
+                                  const PopupMenuItem(
+                                    value: 'rename',
+                                    child: Text('Rename floor'),
                                   ),
-                          ),
-                        ],
+                                  const PopupMenuDivider(),
+                                  for (final p in CanvasPreset.values)
+                                    CheckedPopupMenuItem(
+                                      value: p.name,
+                                      checked:
+                                          floor.width == p.width &&
+                                          floor.height == p.height,
+                                      child: Text('Canvas: ${p.label}'),
+                                    ),
+                                  const PopupMenuDivider(),
+                                  const PopupMenuItem(
+                                    value: 'delete',
+                                    child: Text('Delete floor'),
+                                  ),
+                                ],
+                              ),
+                          ],
+                        ),
                       ),
+                      const Divider(),
+                      Expanded(
+                        child: floor == null || floor.id.isEmpty
+                            ? const Center(child: CircularProgressIndicator())
+                            : _EditorBody(
+                                canvasKey: _canvasKey,
+                                transform: _transform,
+                                floor: floor,
+                                editor: editor,
+                                snap: snap,
+                              ),
+                      ),
+                    ],
+                  ),
           ),
         ),
       ),
@@ -331,10 +380,11 @@ class _FloorEditorScreenState extends ConsumerState<FloorEditorScreen> {
 
   /// Editor shortcuts must not fire while a text field has focus.
   VoidCallback _unlessTyping(VoidCallback action) => () {
-        final focusContext = FocusManager.instance.primaryFocus?.context;
-        final typing = focusContext?.findAncestorWidgetOfExactType<EditableText>() != null;
-        if (!typing) action();
-      };
+    final focusContext = FocusManager.instance.primaryFocus?.context;
+    final typing =
+        focusContext?.findAncestorWidgetOfExactType<EditableText>() != null;
+    if (!typing) action();
+  };
 
   void _syncFromRemoteForced() {
     final floor = ref.read(activeFloorProvider);
@@ -376,7 +426,8 @@ class _EditorBody extends ConsumerWidget {
             snapToGrid: snap,
             transformationController: transform,
             selectedIds: {?editor.selectedId},
-            tableVisual: (t) => TableVisual(selected: t.id == editor.selectedId),
+            tableVisual: (t) =>
+                TableVisual(selected: t.id == editor.selectedId),
             onElementTap: (e) => controller.select(e.id),
             onBackgroundTap: () => controller.select(null),
             onDragStart: (_) => controller.beginInteraction(),
@@ -433,7 +484,9 @@ class _EditorBody extends ConsumerWidget {
                           useSafeArea: true,
                           builder: (ctx) => SizedBox(
                             height: MediaQuery.sizeOf(ctx).height * 0.7,
-                            child: ElementPalette(onAdded: () => Navigator.of(ctx).pop()),
+                            child: ElementPalette(
+                              onAdded: () => Navigator.of(ctx).pop(),
+                            ),
                           ),
                         ),
                         icon: const Icon(Icons.add_rounded),
@@ -446,28 +499,35 @@ class _EditorBody extends ConsumerWidget {
                         onPressed: selected == null
                             ? null
                             : () => showModalBottomSheet<void>(
-                                  context: context,
-                                  isScrollControlled: true,
-                                  useSafeArea: true,
-                                  builder: (ctx) => SizedBox(
-                                    height: MediaQuery.sizeOf(ctx).height * 0.75,
-                                    child: Consumer(
-                                      builder: (ctx, ref, _) {
-                                        final current =
-                                            ref.watch(floorEditorControllerProvider).selected;
-                                        if (current == null) {
-                                          WidgetsBinding.instance.addPostFrameCallback(
-                                            (_) => Navigator.of(ctx).maybePop(),
-                                          );
-                                          return const SizedBox.shrink();
-                                        }
-                                        return ElementInspector(element: current);
-                                      },
-                                    ),
+                                context: context,
+                                isScrollControlled: true,
+                                useSafeArea: true,
+                                builder: (ctx) => SizedBox(
+                                  height: MediaQuery.sizeOf(ctx).height * 0.75,
+                                  child: Consumer(
+                                    builder: (ctx, ref, _) {
+                                      final current = ref
+                                          .watch(floorEditorControllerProvider)
+                                          .selected;
+                                      if (current == null) {
+                                        WidgetsBinding.instance
+                                            .addPostFrameCallback(
+                                              (_) =>
+                                                  Navigator.of(ctx).maybePop(),
+                                            );
+                                        return const SizedBox.shrink();
+                                      }
+                                      return ElementInspector(element: current);
+                                    },
                                   ),
                                 ),
+                              ),
                         icon: const Icon(Icons.tune_rounded),
-                        label: Text(selected == null ? 'Select item' : 'Edit ${selected.label}'),
+                        label: Text(
+                          selected == null
+                              ? 'Select item'
+                              : 'Edit ${selected.label}',
+                        ),
                       ),
                     ),
                   ],
@@ -483,7 +543,10 @@ class _EditorBody extends ConsumerWidget {
       children: [
         SizedBox(
           width: context.screenClass.isExpanded ? 280 : 236,
-          child: Material(color: context.colors.surface, child: const ElementPalette()),
+          child: Material(
+            color: context.colors.surface,
+            child: const ElementPalette(),
+          ),
         ),
         const VerticalDivider(width: 1),
         Expanded(child: canvas),

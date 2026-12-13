@@ -54,9 +54,17 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
     final elementsAsync = ref.watch(floorElementsProvider);
     final floor = ref.watch(activeFloorProvider);
     final statuses = ref.watch(tableStatusesProvider);
-    final canEdit = ref.watch(hasPermissionProvider(Permission.editFloorPlan));
+    final access = ref.watch(businessAccessProvider);
+    final canEdit =
+        ref.watch(hasPermissionProvider(Permission.editFloorPlan)) &&
+        access.canEditLayout;
 
-    final elements = elementsAsync.value ?? const <FloorElement>[];
+    final visibleFloorIds = floorsAsync.value?.map((f) => f.id).toSet();
+    final elements = (elementsAsync.value ?? const <FloorElement>[])
+        .where(
+          (e) => visibleFloorIds == null || visibleFloorIds.contains(e.floorId),
+        )
+        .toList();
     final tables = elements.where((e) => e.isTable).toList();
     var available = 0, reserved = 0, occupied = 0;
     for (final t in tables) {
@@ -79,7 +87,8 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
       padding: context.pagePadding.copyWith(bottom: AppSpacing.md),
       child: PageHeader(
         title: 'Live floor',
-        subtitle: '$available available · $reserved reserved · $occupied occupied',
+        subtitle:
+            '$available available · $reserved reserved · $occupied occupied',
         actions: [
           if (canEdit)
             OutlinedButton.icon(
@@ -98,7 +107,11 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
 
     Widget body;
     if (floorsAsync.isLoading && !floorsAsync.hasValue) {
-      body = const SkeletonGrid(itemCount: 4, minTileWidth: 400, tileHeight: 260);
+      body = const SkeletonGrid(
+        itemCount: 4,
+        minTileWidth: 400,
+        tileHeight: 260,
+      );
     } else if (floorsAsync.hasError) {
       body = ErrorState(
         error: floorsAsync.error!,
@@ -118,7 +131,9 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
             : null,
       );
     } else {
-      final floorElements = elements.where((e) => e.floorId == floor.id).toList();
+      final floorElements = elements
+          .where((e) => e.floorId == floor.id)
+          .toList();
       final now = DateTime.now();
       final canvas = Stack(
         children: [
@@ -135,7 +150,9 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
                 final status = live?.status ?? TableStatus.available;
                 String? caption;
                 if (live?.bill?.createdAt != null) {
-                  caption = Formatters.duration(now.difference(live!.bill!.createdAt!));
+                  caption = Formatters.duration(
+                    now.difference(live!.bill!.createdAt!),
+                  );
                 } else if (live?.currentReservation != null) {
                   caption = Formatters.time(live!.currentReservation!.startAt);
                 } else if (live?.next != null) {
@@ -215,7 +232,8 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
                         child: TableDetailsPanel(
                           key: ValueKey(selected.id),
                           table: selected,
-                          onClose: () => setState(() => _selectedTableId = null),
+                          onClose: () =>
+                              setState(() => _selectedTableId = null),
                         ),
                       ),
                     ),
@@ -246,17 +264,17 @@ class _Legend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget item(Color c, String label) => Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 10,
-              height: 10,
-              decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-            ),
-            const SizedBox(width: 6),
-            Text(label, style: context.text.labelSmall),
-          ],
-        );
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 6),
+        Text(label, style: context.text.labelSmall),
+      ],
+    );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(

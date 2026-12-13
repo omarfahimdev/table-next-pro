@@ -17,6 +17,7 @@ abstract class AppUser with _$AppUser {
     required String username,
     required UserRole role,
     @Default('') String pinHash,
+    @Default('') String pin,
     @Default('') String phone,
     @Default(true) bool active,
     DateTime? lastLoginAt,
@@ -25,6 +26,8 @@ abstract class AppUser with _$AppUser {
   }) = _AppUser;
 
   bool can(Permission permission) => active && role.can(permission);
+
+  bool get isSuperAdmin => role.isSuperAdmin;
 
   String get firstName => name.trim().split(RegExp(r'\s+')).first;
 }

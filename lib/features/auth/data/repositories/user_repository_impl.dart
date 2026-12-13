@@ -68,6 +68,7 @@ class UserRepositoryImpl implements UserRepository {
       id: id,
       username: username,
       pinHash: PinHasher.hash(userId: id, pin: pin),
+      pin: pin,
     );
     await _remote.create(AppUserModel.fromEntity(entity));
     return entity;
@@ -84,7 +85,10 @@ class UserRepositoryImpl implements UserRepository {
       final pinError = PinHasher.validate(newPin);
       if (pinError != null) throw ValidationException(pinError);
       await _ensurePinUnique(user.businessId, user.id, newPin);
-      entity = entity.copyWith(pinHash: PinHasher.hash(userId: user.id, pin: newPin));
+      entity = entity.copyWith(
+        pinHash: PinHasher.hash(userId: user.id, pin: newPin),
+        pin: newPin,
+      );
     }
     await _remote.update(AppUserModel.fromEntity(entity));
   }

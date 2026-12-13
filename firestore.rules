@@ -15,7 +15,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     function validRole(role) {
-      return role in ['owner', 'manager', 'host', 'cashier', 'waiter'];
+      return role in [
+        'superAdmin', 'owner', 'manager', 'host', 'cashier', 'waiter'
+      ];
     }
 
     // Staff accounts (global so the business can be resolved at sign-in).

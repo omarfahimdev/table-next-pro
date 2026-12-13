@@ -44,16 +44,14 @@ class LocalStorageService {
     return null;
   }
 
-  Future<void> putCachedMap(String key, Map<String, dynamic> value) =>
-      _cache.put(key, value);
+  Future<void> putCachedMap(String key, Map<String, dynamic> value) => _cache.put(key, value);
 
   String? getCachedString(String key) {
     final value = _cache.get(key);
     return value is String ? value : null;
   }
 
-  Future<void> putCachedString(String key, String value) =>
-      _cache.put(key, value);
+  Future<void> putCachedString(String key, String value) => _cache.put(key, value);
 
   Future<void> removeCached(String key) => _cache.delete(key);
 
@@ -62,7 +60,5 @@ class LocalStorageService {
 
 /// Overridden in `bootstrap.dart` with the initialised instance.
 final localStorageServiceProvider = Provider<LocalStorageService>(
-  (ref) => throw UnimplementedError(
-    'localStorageServiceProvider must be overridden in ProviderScope',
-  ),
+  (ref) => throw UnimplementedError('localStorageServiceProvider must be overridden in ProviderScope'),
 );

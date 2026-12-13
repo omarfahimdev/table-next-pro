@@ -57,7 +57,11 @@ class StaffScreen extends ConsumerWidget {
                   maxWidth: 1100,
                   child: LayoutBuilder(
                     builder: (context, c) {
-                      final cols = adaptiveColumns(c.maxWidth, minTileWidth: 340, maxColumns: 3);
+                      final cols = adaptiveColumns(
+                        c.maxWidth,
+                        minTileWidth: 340,
+                        maxColumns: 3,
+                      );
                       return GridView.builder(
                         padding: context.pagePadding.copyWith(bottom: 96),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -67,10 +71,11 @@ class StaffScreen extends ConsumerWidget {
                           mainAxisSpacing: AppSpacing.md,
                         ),
                         itemCount: users.length,
-                        itemBuilder: (context, i) => _StaffCard(user: users[i])
-                            .animate(delay: (40 * i).ms)
-                            .fadeIn(duration: 250.ms)
-                            .slideY(begin: 0.05, end: 0),
+                        itemBuilder: (context, i) =>
+                            _StaffCard(user: users[i])
+                                .animate(delay: (40 * i).ms)
+                                .fadeIn(duration: 250.ms)
+                                .slideY(begin: 0.05, end: 0),
                       );
                     },
                   ),
@@ -87,12 +92,13 @@ class _StaffCard extends ConsumerWidget {
   final AppUser user;
 
   Color _roleColor(BuildContext context) => switch (user.role) {
-        UserRole.owner => context.colors.primary,
-        UserRole.manager => context.palette.violet,
-        UserRole.host => context.palette.info,
-        UserRole.cashier => context.colors.secondary,
-        UserRole.waiter => context.palette.warning,
-      };
+    UserRole.superAdmin => context.palette.violet,
+    UserRole.owner => context.colors.primary,
+    UserRole.manager => context.palette.violet,
+    UserRole.host => context.palette.info,
+    UserRole.cashier => context.colors.secondary,
+    UserRole.waiter => context.palette.warning,
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -125,22 +131,36 @@ class _StaffCard extends ConsumerWidget {
                     ),
                     if (isMe) ...[
                       const SizedBox(width: AppSpacing.xs),
-                      StatusBadge(label: 'You', color: context.palette.info, dense: true),
+                      StatusBadge(
+                        label: 'You',
+                        color: context.palette.info,
+                        dense: true,
+                      ),
                     ],
                   ],
                 ),
                 Text(
                   '@${user.username}',
-                  style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
+                  style: context.text.bodySmall?.copyWith(
+                    color: context.palette.textMuted,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Wrap(
                   spacing: AppSpacing.xs,
                   runSpacing: AppSpacing.xs,
                   children: [
-                    StatusBadge(label: user.role.label, color: _roleColor(context), dense: true),
+                    StatusBadge(
+                      label: user.role.label,
+                      color: _roleColor(context),
+                      dense: true,
+                    ),
                     if (!user.active)
-                      StatusBadge(label: 'Disabled', color: context.palette.danger, dense: true),
+                      StatusBadge(
+                        label: 'Disabled',
+                        color: context.palette.danger,
+                        dense: true,
+                      ),
                     if (user.lastLoginAt != null)
                       Text(
                         'Last in ${Formatters.timeAgo(user.lastLoginAt!)}',
@@ -168,7 +188,9 @@ class _StaffCard extends ConsumerWidget {
                   if (!ok) return;
                 }
                 try {
-                  await ref.read(userRepositoryProvider).setActive(user.id, active: value);
+                  await ref
+                      .read(userRepositoryProvider)
+                      .setActive(user.id, active: value);
                 } catch (e) {
                   if (context.mounted) context.showError(e);
                 }

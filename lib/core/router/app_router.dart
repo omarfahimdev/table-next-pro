@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../app/shell/app_shell.dart';
 import '../../app/splash_screen.dart';
+import '../../features/admin/presentation/screens/admin_dashboard_screen.dart';
 import '../../features/auth/domain/entities/session_state.dart';
 import '../../features/auth/presentation/controllers/session_controller.dart';
 import '../../features/auth/presentation/screens/activation_screen.dart';
@@ -28,8 +29,12 @@ import 'app_routes.dart';
 
 part 'app_router.g.dart';
 
-final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
-final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
+final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
+  debugLabel: 'root',
+);
+final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>(
+  debugLabel: 'shell',
+);
 
 /// Notifies GoRouter to re-run redirects when the session *kind* changes.
 class _RouterRefresh extends ChangeNotifier {
@@ -40,7 +45,9 @@ class _RouterRefresh extends ChangeNotifier {
 GoRouter appRouter(Ref ref) {
   final refresh = _RouterRefresh();
   ref.listen(
-    sessionControllerProvider.select((s) => (s.isLoading && !s.hasValue, s.hasError, s.value.runtimeType)),
+    sessionControllerProvider.select(
+      (s) => (s.isLoading && !s.hasValue, s.hasError, s.value.runtimeType),
+    ),
     (_, _) => refresh.refresh(),
   );
 
@@ -60,26 +67,74 @@ GoRouter appRouter(Ref ref) {
       final value = session.requireValue;
       switch (value) {
         case SessionNeedsActivation():
-          return AppRoutes.publicRoutes.contains(location) ? null : AppRoutes.activate;
+          return AppRoutes.publicRoutes.contains(location)
+              ? null
+              : AppRoutes.activate;
+
         case SessionLocked():
           if (location == AppRoutes.lock) return null;
-          final from = _isAppRoute(location) ? state.uri.toString() : null;
-          return Uri(path: AppRoutes.lock, queryParameters: from == null ? null : {'from': from}).toString();
+          return _lockUrl(_isAppRoute(location) ? state.uri.toString() : null);
+
         case SessionUnlocked():
           if (!_isAppRoute(location)) {
             final from = state.uri.queryParameters['from'];
-            return (from != null && from.startsWith('/')) ? from : AppRoutes.dashboard;
+            return (from != null && from.startsWith('/'))
+                ? from
+                : AppRoutes.dashboard;
           }
           return null;
+
+        case SessionAdminLocked():
+          if (location == AppRoutes.lock) return null;
+          final from = AppRoutes.isAdminRoute(location) || _isAppRoute(location)
+              ? state.uri.toString()
+              : null;
+          return _lockUrl(from);
+
+        case SessionAdminUnlocked(:final actingBusinessId):
+          if (location == AppRoutes.lock) {
+            final from = state.uri.queryParameters['from'];
+            final fallback = actingBusinessId == null
+                ? AppRoutes.admin
+                : AppRoutes.dashboard;
+            return (from != null && from.startsWith('/')) ? from : fallback;
+          }
+          if (location == AppRoutes.splash) {
+            return actingBusinessId == null
+                ? AppRoutes.admin
+                : AppRoutes.dashboard;
+          }
+          if (AppRoutes.isAdminRoute(location)) return null;
+          if (location == AppRoutes.activate) return AppRoutes.admin;
+          if (actingBusinessId == null) return AppRoutes.admin;
+          if (_isAppRoute(location)) return null;
+          return AppRoutes.dashboard;
       }
     },
     routes: [
-      GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashScreen()),
-      GoRoute(path: AppRoutes.activate, builder: (context, state) => const ActivationScreen()),
-      GoRoute(path: AppRoutes.setup, builder: (context, state) => const BusinessSetupScreen()),
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.activate,
+        builder: (context, state) => const ActivationScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.admin,
+        builder: (context, state) => const AdminDashboardScreen(),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (context, state) =>
+                const BusinessSetupScreen(adminMode: true),
+          ),
+        ],
+      ),
       GoRoute(
         path: AppRoutes.lock,
-        pageBuilder: (context, state) => const NoTransitionPage(child: LockScreen()),
+        pageBuilder: (context, state) =>
+            const NoTransitionPage(child: LockScreen()),
       ),
       GoRoute(
         path: AppRoutes.floorEditor,
@@ -88,19 +143,23 @@ GoRouter appRouter(Ref ref) {
       ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
-        builder: (context, state, child) => AppShell(location: state.uri.path, child: child),
+        builder: (context, state, child) =>
+            AppShell(location: state.uri.path, child: child),
         routes: [
           GoRoute(
             path: AppRoutes.dashboard,
-            pageBuilder: (context, state) => const NoTransitionPage(child: DashboardScreen()),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: DashboardScreen()),
           ),
           GoRoute(
             path: AppRoutes.floor,
-            pageBuilder: (context, state) => const NoTransitionPage(child: FloorViewScreen()),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: FloorViewScreen()),
           ),
           GoRoute(
             path: AppRoutes.reservations,
-            pageBuilder: (context, state) => const NoTransitionPage(child: ReservationsScreen()),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: ReservationsScreen()),
             routes: [
               GoRoute(
                 path: 'new',
@@ -115,40 +174,55 @@ GoRouter appRouter(Ref ref) {
               ),
               GoRoute(
                 path: ':id',
-                builder: (context, state) => ReservationFormScreen(reservationId: state.pathParameters['id']),
+                builder: (context, state) => ReservationFormScreen(
+                  reservationId: state.pathParameters['id'],
+                ),
               ),
             ],
           ),
           GoRoute(
             path: AppRoutes.customers,
-            pageBuilder: (context, state) => const NoTransitionPage(child: CustomersScreen()),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: CustomersScreen()),
             routes: [
               GoRoute(
                 path: ':id',
-                builder: (context, state) => CustomerDetailScreen(customerId: state.pathParameters['id']!),
+                builder: (context, state) => CustomerDetailScreen(
+                  customerId: state.pathParameters['id']!,
+                ),
               ),
             ],
           ),
           GoRoute(
             path: AppRoutes.billing,
-            pageBuilder: (context, state) => const NoTransitionPage(child: BillingScreen()),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: BillingScreen()),
             routes: [
               GoRoute(
                 path: ':id',
-                builder: (context, state) => BillScreen(billId: state.pathParameters['id']!),
+                builder: (context, state) =>
+                    BillScreen(billId: state.pathParameters['id']!),
               ),
             ],
           ),
           GoRoute(
             path: AppRoutes.menu,
-            pageBuilder: (context, state) => const NoTransitionPage(child: MenuScreen()),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: MenuScreen()),
           ),
           GoRoute(
             path: AppRoutes.settings,
-            pageBuilder: (context, state) => const NoTransitionPage(child: SettingsScreen()),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: SettingsScreen()),
             routes: [
-              GoRoute(path: 'business', builder: (context, state) => const BusinessProfileScreen()),
-              GoRoute(path: 'staff', builder: (context, state) => const StaffScreen()),
+              GoRoute(
+                path: 'business',
+                builder: (context, state) => const BusinessProfileScreen(),
+              ),
+              GoRoute(
+                path: 'staff',
+                builder: (context, state) => const StaffScreen(),
+              ),
               GoRoute(
                 path: 'logs',
                 parentNavigatorKey: rootNavigatorKey,
@@ -169,4 +243,12 @@ GoRouter appRouter(Ref ref) {
 }
 
 bool _isAppRoute(String location) =>
-    location != AppRoutes.splash && location != AppRoutes.lock && !AppRoutes.publicRoutes.contains(location);
+    location != AppRoutes.splash &&
+    location != AppRoutes.lock &&
+    !AppRoutes.publicRoutes.contains(location) &&
+    !AppRoutes.isAdminRoute(location);
+
+String _lockUrl(String? from) => Uri(
+  path: AppRoutes.lock,
+  queryParameters: from == null ? null : {'from': from},
+).toString();

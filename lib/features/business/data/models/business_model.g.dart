@@ -22,6 +22,14 @@ _BusinessModel _$BusinessModelFromJson(Map json) => _BusinessModel(
   closingHour: (json['closingHour'] as num?)?.toInt() ?? 23,
   billFooter: json['billFooter'] as String? ?? 'Thank you for dining with us!',
   active: json['active'] as bool? ?? true,
+  ownerCanEditLayout: json['ownerCanEditLayout'] as bool? ?? true,
+  maxFloors: (json['maxFloors'] as num?)?.toInt() ?? 0,
+  ownerCanManageMenu: json['ownerCanManageMenu'] as bool? ?? true,
+  maxMenuCategories: (json['maxMenuCategories'] as num?)?.toInt() ?? 0,
+  maxMenuItems: (json['maxMenuItems'] as num?)?.toInt() ?? 0,
+  maxCustomers: (json['maxCustomers'] as num?)?.toInt() ?? 0,
+  ownerCanRebuildCustomerIndex:
+      json['ownerCanRebuildCustomerIndex'] as bool? ?? true,
   createdAt: const NullableTimestampConverter().fromJson(json['createdAt']),
   updatedAt: const NullableTimestampConverter().fromJson(json['updatedAt']),
 );
@@ -42,6 +50,13 @@ Map<String, dynamic> _$BusinessModelToJson(
   'closingHour': instance.closingHour,
   'billFooter': instance.billFooter,
   'active': instance.active,
+  'ownerCanEditLayout': instance.ownerCanEditLayout,
+  'maxFloors': instance.maxFloors,
+  'ownerCanManageMenu': instance.ownerCanManageMenu,
+  'maxMenuCategories': instance.maxMenuCategories,
+  'maxMenuItems': instance.maxMenuItems,
+  'maxCustomers': instance.maxCustomers,
+  'ownerCanRebuildCustomerIndex': instance.ownerCanRebuildCustomerIndex,
   'createdAt': const NullableTimestampConverter().toJson(instance.createdAt),
   'updatedAt': const NullableTimestampConverter().toJson(instance.updatedAt),
 };

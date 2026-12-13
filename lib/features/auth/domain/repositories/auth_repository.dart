@@ -23,6 +23,17 @@ abstract interface class AuthRepository {
   /// Throws `AuthenticationException` when no user matches.
   Future<AppUser> verifyPin({required String businessId, required String pin});
 
+  /// Looks up any user by document id (used to restore a super admin
+  /// session). Returns null when the record no longer exists.
+  Future<AppUser?> findById(String userId);
+
+  /// Verifies the PIN of one specific user regardless of their business
+  /// (used for the super admin lock screen).
+  Future<AppUser> verifyPinForUser({
+    required String userId,
+    required String pin,
+  });
+
   Future<void> recordLogin(String userId);
 
   /// Creates a new business together with its first owner account.

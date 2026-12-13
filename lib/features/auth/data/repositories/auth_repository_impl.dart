@@ -41,7 +41,11 @@ class AuthRepositoryImpl implements AuthRepository {
     final model = await _remote.findByUsername(username);
     if (model == null ||
         !model.active ||
-        !PinHasher.verify(userId: model.id, pin: pin, expectedHash: model.pinHash)) {
+        !PinHasher.verify(
+          userId: model.id,
+          pin: pin,
+          expectedHash: model.pinHash,
+        )) {
       throw const AuthenticationException('Incorrect username or PIN.');
     }
     return model.toEntity();
@@ -55,7 +59,11 @@ class AuthRepositoryImpl implements AuthRepository {
     final users = await _remote.fetchByBusiness(businessId);
     for (final user in users) {
       if (!user.active) continue;
-      if (PinHasher.verify(userId: user.id, pin: pin, expectedHash: user.pinHash)) {
+      if (PinHasher.verify(
+        userId: user.id,
+        pin: pin,
+        expectedHash: user.pinHash,
+      )) {
         return user.toEntity();
       }
     }
@@ -63,9 +71,35 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<AppUser?> findById(String userId) async {
+    final model = await _remote.fetchById(userId);
+    return model?.toEntity();
+  }
+
+  @override
+  Future<AppUser> verifyPinForUser({
+    required String userId,
+    required String pin,
+  }) async {
+    final model = await _remote.fetchById(userId);
+    if (model == null ||
+        !model.active ||
+        !PinHasher.verify(
+          userId: model.id,
+          pin: pin,
+          expectedHash: model.pinHash,
+        )) {
+      throw const AuthenticationException('Incorrect PIN.');
+    }
+    return model.toEntity();
+  }
+
+  @override
   Future<void> recordLogin(String userId) async {
     try {
-      await _remote.patch(userId, {'lastLoginAt': FieldValue.serverTimestamp()});
+      await _remote.patch(userId, {
+        'lastLoginAt': FieldValue.serverTimestamp(),
+      });
     } catch (_) {
       // Non-critical.
     }
@@ -82,7 +116,9 @@ class AuthRepositoryImpl implements AuthRepository {
     if (pinError != null) throw ValidationException(pinError);
     final normalized = username.trim().toLowerCase();
     if (normalized.length < 3) {
-      throw const ValidationException('Username must be at least 3 characters.');
+      throw const ValidationException(
+        'Username must be at least 3 characters.',
+      );
     }
     if (await _remote.findByUsername(normalized) != null) {
       throw const ConflictException('This username is already taken.');
@@ -97,11 +133,13 @@ class AuthRepositoryImpl implements AuthRepository {
       username: normalized,
       role: UserRole.owner,
       pinHash: PinHasher.hash(userId: ownerId, pin: pin),
+      pin: pin,
     );
 
     await _remote.createBusinessWithOwner(
       businessId: businessId,
-      businessData: BusinessModel.fromEntity(business.copyWith(id: businessId)).toJson(),
+      businessData: BusinessModel.fromEntity(business.copyWith(id: businessId))
+          .toJson(),
       owner: AppUserModel.fromEntity(owner),
     );
     return owner;

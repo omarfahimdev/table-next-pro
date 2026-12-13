@@ -46,7 +46,7 @@ final class FloorsProvider
   }
 }
 
-String _$floorsHash() => r'ea864c0e1902deb8e937215788aad9f6fc14d7fa';
+String _$floorsHash() => r'3b7f53185df19398dfa40d0352475182842e5da8';
 
 @ProviderFor(floorElements)
 const floorElementsProvider = FloorElementsProvider._();
@@ -89,12 +89,12 @@ final class FloorElementsProvider
 
 String _$floorElementsHash() => r'529b278faaf40ed8541a7dce3eb2c46d2c209b6f';
 
-/// All tables across floors, sorted naturally by label (T1, T2, T10).
+/// All tables across accessible floors, sorted naturally by label (T1, T2, T10).
 
 @ProviderFor(allTables)
 const allTablesProvider = AllTablesProvider._();
 
-/// All tables across floors, sorted naturally by label (T1, T2, T10).
+/// All tables across accessible floors, sorted naturally by label (T1, T2, T10).
 
 final class AllTablesProvider
     extends
@@ -104,7 +104,7 @@ final class AllTablesProvider
           AsyncValue<List<FloorElement>>
         >
     with $Provider<AsyncValue<List<FloorElement>>> {
-  /// All tables across floors, sorted naturally by label (T1, T2, T10).
+  /// All tables across accessible floors, sorted naturally by label (T1, T2, T10).
   const AllTablesProvider._()
     : super(
         from: null,
@@ -141,7 +141,7 @@ final class AllTablesProvider
   }
 }
 
-String _$allTablesHash() => r'2e198db7e528d81ba9a9fb2478d7eb204398ab44';
+String _$allTablesHash() => r'11e6271fd8482a77160207652d482500423e0186';
 
 /// Currently selected floor tab (remembered on this device).
 

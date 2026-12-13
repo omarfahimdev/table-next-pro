@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/common_widgets.dart';
 import '../controllers/session_controller.dart';
@@ -66,8 +64,11 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
             Text('Activate this device', style: context.text.headlineMedium),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Sign in once with your staff username and PIN to link this device to your restaurant.',
-              style: context.text.bodyLarge?.copyWith(color: context.palette.textMuted),
+              'Sign in with your username and PIN. Staff link this device to their '
+              'restaurant; super admins get the platform dashboard.',
+              style: context.text.bodyLarge?.copyWith(
+                color: context.palette.textMuted,
+              ),
             ),
             const SizedBox(height: AppSpacing.xxl),
             TextFormField(
@@ -78,8 +79,9 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
                 labelText: 'Username',
                 prefixIcon: Icon(Icons.person_outline_rounded),
               ),
-              validator: (v) =>
-                  (v == null || v.trim().length < 3) ? 'Enter your username' : null,
+              validator: (v) => (v == null || v.trim().length < 3)
+                  ? 'Enter your username'
+                  : null,
             ),
             const SizedBox(height: AppSpacing.lg),
             TextFormField(
@@ -96,7 +98,11 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
                 prefixIcon: const Icon(Icons.pin_outlined),
                 suffixIcon: IconButton(
                   onPressed: () => setState(() => _obscure = !_obscure),
-                  icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded),
+                  icon: Icon(
+                    _obscure
+                        ? Icons.visibility_rounded
+                        : Icons.visibility_off_rounded,
+                  ),
                 ),
               ),
               validator: (v) => (v == null || v.length != AppConfig.pinLength)
@@ -108,7 +114,9 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
               child: _error == null
                   ? const SizedBox(height: AppSpacing.xl)
                   : Padding(
-                      padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AppSpacing.lg,
+                      ),
                       child: Container(
                         padding: const EdgeInsets.all(AppSpacing.md),
                         decoration: BoxDecoration(
@@ -117,7 +125,10 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.error_outline_rounded, color: context.palette.danger),
+                            Icon(
+                              Icons.error_outline_rounded,
+                              color: context.palette.danger,
+                            ),
                             const SizedBox(width: AppSpacing.sm),
                             Expanded(child: Text(_error!)),
                           ],
@@ -132,30 +143,6 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
               expand: true,
               onPressed: _submit,
             ),
-            if (AppConfig.canProvision) ...[
-              const SizedBox(height: AppSpacing.xl),
-              Row(
-                children: [
-                  const Expanded(child: Divider()),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                    child: Text(
-                      'New restaurant?',
-                      style: context.text.labelMedium?.copyWith(
-                        color: context.palette.textMuted,
-                      ),
-                    ),
-                  ),
-                  const Expanded(child: Divider()),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              OutlinedButton.icon(
-                onPressed: _loading ? null : () => context.push(AppRoutes.setup),
-                icon: const Icon(Icons.storefront_rounded),
-                label: const Text('Set up a new restaurant'),
-              ),
-            ],
           ],
         ),
       ),

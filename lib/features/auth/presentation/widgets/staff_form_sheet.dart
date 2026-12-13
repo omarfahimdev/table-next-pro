@@ -31,12 +31,15 @@ class StaffFormSheet extends ConsumerStatefulWidget {
 
 class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _name =
-      TextEditingController(text: widget.user?.name);
-  late final TextEditingController _username =
-      TextEditingController(text: widget.user?.username);
-  late final TextEditingController _phone =
-      TextEditingController(text: widget.user?.phone);
+  late final TextEditingController _name = TextEditingController(
+    text: widget.user?.name,
+  );
+  late final TextEditingController _username = TextEditingController(
+    text: widget.user?.username,
+  );
+  late final TextEditingController _phone = TextEditingController(
+    text: widget.user?.phone,
+  );
   final _pin = TextEditingController();
   late UserRole _role = widget.user?.role ?? UserRole.waiter;
   bool _saving = false;
@@ -56,8 +59,13 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final current = ref.read(currentUserProvider);
     final businessId = ref.read(requireBusinessIdProvider);
-    if (_role == UserRole.owner && current?.role != UserRole.owner) {
-      context.showSnack('Only an owner can assign the Owner role.', error: true);
+    if (_role == UserRole.owner &&
+        current?.role != UserRole.owner &&
+        !(current?.isSuperAdmin ?? false)) {
+      context.showSnack(
+        'Only an owner can assign the Owner role.',
+        error: true,
+      );
       return;
     }
     setState(() => _saving = true);
@@ -70,7 +78,10 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
           phone: _phone.text.trim(),
           role: _role,
         );
-        await repo.updateUser(updated, newPin: _pin.text.isEmpty ? null : _pin.text);
+        await repo.updateUser(
+          updated,
+          newPin: _pin.text.isEmpty ? null : _pin.text,
+        );
         ref.read(sessionControllerProvider.notifier).replaceUser(updated);
       } else {
         await repo.createUser(
@@ -87,7 +98,9 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
       }
       if (!mounted) return;
       Navigator.of(context).pop();
-      context.showSnack(_isEdit ? 'Staff member updated' : 'Staff member added');
+      context.showSnack(
+        _isEdit ? 'Staff member updated' : 'Staff member added',
+      );
     } catch (e) {
       if (mounted) context.showError(e);
     } finally {
@@ -118,7 +131,8 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
               controller: _name,
               textCapitalization: TextCapitalization.words,
               decoration: const InputDecoration(labelText: 'Full name'),
-              validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? 'Required' : null,
             ),
             gap,
             TextFormField(
@@ -130,10 +144,12 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
               ],
               decoration: const InputDecoration(
                 labelText: 'Username',
-                helperText: 'Unique across all restaurants; used to activate devices',
+                helperText:
+                    'Unique across all restaurants; used to activate devices',
               ),
-              validator: (v) =>
-                  (v == null || v.trim().length < 3) ? 'At least 3 characters' : null,
+              validator: (v) => (v == null || v.trim().length < 3)
+                  ? 'At least 3 characters'
+                  : null,
             ),
             gap,
             TextFormField(
@@ -142,26 +158,30 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
               decoration: const InputDecoration(labelText: 'Phone (optional)'),
             ),
             if (canManage) ...[
-            const SizedBox(height: AppSpacing.lg),
-            Text('Role', style: context.text.titleSmall),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
-                for (final role in UserRole.values)
-                  ChoiceChip(
-                    label: Text(role.label),
-                    selected: _role == role,
-                    onSelected: (_) => setState(() => _role = role),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              _role.description,
-              style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
-            ),
+              const SizedBox(height: AppSpacing.lg),
+              Text('Role', style: context.text.titleSmall),
+              const SizedBox(height: AppSpacing.sm),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  for (final role in UserRole.values.where(
+                    (r) => !r.isSuperAdmin,
+                  ))
+                    ChoiceChip(
+                      label: Text(role.label),
+                      selected: _role == role,
+                      onSelected: (_) => setState(() => _role = role),
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                _role.description,
+                style: context.text.bodySmall?.copyWith(
+                  color: context.palette.textMuted,
+                ),
+              ),
             ],
             const SizedBox(height: AppSpacing.lg),
             TextFormField(

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AppUser {
 
- String get id; String get businessId; String get name; String get username; UserRole get role; String get pinHash; String get phone; bool get active; DateTime? get lastLoginAt; DateTime? get createdAt; DateTime? get updatedAt;
+ String get id; String get businessId; String get name; String get username; UserRole get role; String get pinHash; String get pin; String get phone; bool get active; DateTime? get lastLoginAt; DateTime? get createdAt; DateTime? get updatedAt;
 /// Create a copy of AppUser
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $AppUserCopyWith<AppUser> get copyWith => _$AppUserCopyWithImpl<AppUser>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppUser&&(identical(other.id, id) || other.id == id)&&(identical(other.businessId, businessId) || other.businessId == businessId)&&(identical(other.name, name) || other.name == name)&&(identical(other.username, username) || other.username == username)&&(identical(other.role, role) || other.role == role)&&(identical(other.pinHash, pinHash) || other.pinHash == pinHash)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.active, active) || other.active == active)&&(identical(other.lastLoginAt, lastLoginAt) || other.lastLoginAt == lastLoginAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppUser&&(identical(other.id, id) || other.id == id)&&(identical(other.businessId, businessId) || other.businessId == businessId)&&(identical(other.name, name) || other.name == name)&&(identical(other.username, username) || other.username == username)&&(identical(other.role, role) || other.role == role)&&(identical(other.pinHash, pinHash) || other.pinHash == pinHash)&&(identical(other.pin, pin) || other.pin == pin)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.active, active) || other.active == active)&&(identical(other.lastLoginAt, lastLoginAt) || other.lastLoginAt == lastLoginAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,businessId,name,username,role,pinHash,phone,active,lastLoginAt,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,businessId,name,username,role,pinHash,pin,phone,active,lastLoginAt,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'AppUser(id: $id, businessId: $businessId, name: $name, username: $username, role: $role, pinHash: $pinHash, phone: $phone, active: $active, lastLoginAt: $lastLoginAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'AppUser(id: $id, businessId: $businessId, name: $name, username: $username, role: $role, pinHash: $pinHash, pin: $pin, phone: $phone, active: $active, lastLoginAt: $lastLoginAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $AppUserCopyWith<$Res>  {
   factory $AppUserCopyWith(AppUser value, $Res Function(AppUser) _then) = _$AppUserCopyWithImpl;
 @useResult
 $Res call({
- String id, String businessId, String name, String username, UserRole role, String pinHash, String phone, bool active, DateTime? lastLoginAt, DateTime? createdAt, DateTime? updatedAt
+ String id, String businessId, String name, String username, UserRole role, String pinHash, String pin, String phone, bool active, DateTime? lastLoginAt, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -62,7 +62,7 @@ class _$AppUserCopyWithImpl<$Res>
 
 /// Create a copy of AppUser
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? businessId = null,Object? name = null,Object? username = null,Object? role = null,Object? pinHash = null,Object? phone = null,Object? active = null,Object? lastLoginAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? businessId = null,Object? name = null,Object? username = null,Object? role = null,Object? pinHash = null,Object? pin = null,Object? phone = null,Object? active = null,Object? lastLoginAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,businessId: null == businessId ? _self.businessId : businessId // ignore: cast_nullable_to_non_nullable
@@ -70,6 +70,7 @@ as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non
 as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as UserRole,pinHash: null == pinHash ? _self.pinHash : pinHash // ignore: cast_nullable_to_non_nullable
+as String,pin: null == pin ? _self.pin : pin // ignore: cast_nullable_to_non_nullable
 as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String,active: null == active ? _self.active : active // ignore: cast_nullable_to_non_nullable
 as bool,lastLoginAt: freezed == lastLoginAt ? _self.lastLoginAt : lastLoginAt // ignore: cast_nullable_to_non_nullable
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String businessId,  String name,  String username,  UserRole role,  String pinHash,  String phone,  bool active,  DateTime? lastLoginAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String businessId,  String name,  String username,  UserRole role,  String pinHash,  String pin,  String phone,  bool active,  DateTime? lastLoginAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppUser() when $default != null:
-return $default(_that.id,_that.businessId,_that.name,_that.username,_that.role,_that.pinHash,_that.phone,_that.active,_that.lastLoginAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.businessId,_that.name,_that.username,_that.role,_that.pinHash,_that.pin,_that.phone,_that.active,_that.lastLoginAt,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.id,_that.businessId,_that.name,_that.username,_that.role,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String businessId,  String name,  String username,  UserRole role,  String pinHash,  String phone,  bool active,  DateTime? lastLoginAt,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String businessId,  String name,  String username,  UserRole role,  String pinHash,  String pin,  String phone,  bool active,  DateTime? lastLoginAt,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _AppUser():
-return $default(_that.id,_that.businessId,_that.name,_that.username,_that.role,_that.pinHash,_that.phone,_that.active,_that.lastLoginAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.businessId,_that.name,_that.username,_that.role,_that.pinHash,_that.pin,_that.phone,_that.active,_that.lastLoginAt,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.id,_that.businessId,_that.name,_that.username,_that.role,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String businessId,  String name,  String username,  UserRole role,  String pinHash,  String phone,  bool active,  DateTime? lastLoginAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String businessId,  String name,  String username,  UserRole role,  String pinHash,  String pin,  String phone,  bool active,  DateTime? lastLoginAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _AppUser() when $default != null:
-return $default(_that.id,_that.businessId,_that.name,_that.username,_that.role,_that.pinHash,_that.phone,_that.active,_that.lastLoginAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.businessId,_that.name,_that.username,_that.role,_that.pinHash,_that.pin,_that.phone,_that.active,_that.lastLoginAt,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -216,7 +217,7 @@ return $default(_that.id,_that.businessId,_that.name,_that.username,_that.role,_
 
 
 class _AppUser extends AppUser {
-  const _AppUser({required this.id, required this.businessId, required this.name, required this.username, required this.role, this.pinHash = '', this.phone = '', this.active = true, this.lastLoginAt, this.createdAt, this.updatedAt}): super._();
+  const _AppUser({required this.id, required this.businessId, required this.name, required this.username, required this.role, this.pinHash = '', this.pin = '', this.phone = '', this.active = true, this.lastLoginAt, this.createdAt, this.updatedAt}): super._();
   
 
 @override final  String id;
@@ -225,6 +226,7 @@ class _AppUser extends AppUser {
 @override final  String username;
 @override final  UserRole role;
 @override@JsonKey() final  String pinHash;
+@override@JsonKey() final  String pin;
 @override@JsonKey() final  String phone;
 @override@JsonKey() final  bool active;
 @override final  DateTime? lastLoginAt;
@@ -241,16 +243,16 @@ _$AppUserCopyWith<_AppUser> get copyWith => __$AppUserCopyWithImpl<_AppUser>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppUser&&(identical(other.id, id) || other.id == id)&&(identical(other.businessId, businessId) || other.businessId == businessId)&&(identical(other.name, name) || other.name == name)&&(identical(other.username, username) || other.username == username)&&(identical(other.role, role) || other.role == role)&&(identical(other.pinHash, pinHash) || other.pinHash == pinHash)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.active, active) || other.active == active)&&(identical(other.lastLoginAt, lastLoginAt) || other.lastLoginAt == lastLoginAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppUser&&(identical(other.id, id) || other.id == id)&&(identical(other.businessId, businessId) || other.businessId == businessId)&&(identical(other.name, name) || other.name == name)&&(identical(other.username, username) || other.username == username)&&(identical(other.role, role) || other.role == role)&&(identical(other.pinHash, pinHash) || other.pinHash == pinHash)&&(identical(other.pin, pin) || other.pin == pin)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.active, active) || other.active == active)&&(identical(other.lastLoginAt, lastLoginAt) || other.lastLoginAt == lastLoginAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,businessId,name,username,role,pinHash,phone,active,lastLoginAt,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,businessId,name,username,role,pinHash,pin,phone,active,lastLoginAt,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'AppUser(id: $id, businessId: $businessId, name: $name, username: $username, role: $role, pinHash: $pinHash, phone: $phone, active: $active, lastLoginAt: $lastLoginAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'AppUser(id: $id, businessId: $businessId, name: $name, username: $username, role: $role, pinHash: $pinHash, pin: $pin, phone: $phone, active: $active, lastLoginAt: $lastLoginAt, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -261,7 +263,7 @@ abstract mixin class _$AppUserCopyWith<$Res> implements $AppUserCopyWith<$Res> {
   factory _$AppUserCopyWith(_AppUser value, $Res Function(_AppUser) _then) = __$AppUserCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String businessId, String name, String username, UserRole role, String pinHash, String phone, bool active, DateTime? lastLoginAt, DateTime? createdAt, DateTime? updatedAt
+ String id, String businessId, String name, String username, UserRole role, String pinHash, String pin, String phone, bool active, DateTime? lastLoginAt, DateTime? createdAt, DateTime? updatedAt
 });
 
 
@@ -278,7 +280,7 @@ class __$AppUserCopyWithImpl<$Res>
 
 /// Create a copy of AppUser
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? businessId = null,Object? name = null,Object? username = null,Object? role = null,Object? pinHash = null,Object? phone = null,Object? active = null,Object? lastLoginAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? businessId = null,Object? name = null,Object? username = null,Object? role = null,Object? pinHash = null,Object? pin = null,Object? phone = null,Object? active = null,Object? lastLoginAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_AppUser(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,businessId: null == businessId ? _self.businessId : businessId // ignore: cast_nullable_to_non_nullable
@@ -286,6 +288,7 @@ as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non
 as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as UserRole,pinHash: null == pinHash ? _self.pinHash : pinHash // ignore: cast_nullable_to_non_nullable
+as String,pin: null == pin ? _self.pin : pin // ignore: cast_nullable_to_non_nullable
 as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String,active: null == active ? _self.active : active // ignore: cast_nullable_to_non_nullable
 as bool,lastLoginAt: freezed == lastLoginAt ? _self.lastLoginAt : lastLoginAt // ignore: cast_nullable_to_non_nullable

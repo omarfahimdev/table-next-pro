@@ -20,7 +20,10 @@ class CustomerRepositoryImpl implements CustomerRepository {
   final CustomerRemoteDataSource _remote;
 
   @override
-  Future<PageResult<Customer>> fetchPage({required int limit, Object? cursor}) async {
+  Future<PageResult<Customer>> fetchPage({
+    required int limit,
+    Object? cursor,
+  }) async {
     final page = await _remote.fetchPage(limit: limit, cursor: cursor);
     return PageResult(
       items: page.items.map((m) => m.toEntity()).toList(),
@@ -56,7 +59,8 @@ class CustomerRepositoryImpl implements CustomerRepository {
   }
 
   @override
-  Future<Customer?> getById(String id) async => (await _remote.fetchById(id))?.toEntity();
+  Future<Customer?> getById(String id) async =>
+      (await _remote.fetchById(id))?.toEntity();
 
   @override
   Stream<Customer?> watchById(String id) =>
@@ -69,8 +73,13 @@ class CustomerRepositoryImpl implements CustomerRepository {
     return (await _remote.findByPhone(normalized))?.toEntity();
   }
 
+  @override
+  Future<int> count() => _remote.count();
+
   void _validate(Customer c) {
-    if (c.name.trim().isEmpty) throw const ValidationException('Customer name is required.');
+    if (c.name.trim().isEmpty) {
+      throw const ValidationException('Customer name is required.');
+    }
     if (!PhoneUtils.isValid(c.phone)) {
       throw const ValidationException('Enter a valid phone number.');
     }
@@ -114,7 +123,8 @@ class CustomerRepositoryImpl implements CustomerRepository {
     final existing = await findByPhone(phone);
     if (existing != null) {
       // Fill in missing details without overwriting what staff entered.
-      final needsUpdate = (existing.email.isEmpty && email.trim().isNotEmpty) ||
+      final needsUpdate =
+          (existing.email.isEmpty && email.trim().isNotEmpty) ||
           (existing.name.trim().isEmpty && name.trim().isNotEmpty);
       if (needsUpdate) {
         final updated = existing.copyWith(
@@ -132,11 +142,11 @@ class CustomerRepositoryImpl implements CustomerRepository {
 
 @Riverpod(keepAlive: true)
 CustomerRepository customerRepository(Ref ref) => CustomerRepositoryImpl(
-      CustomerRemoteDataSource(
-        ref.watch(firestoreProvider),
-        ref.watch(requireBusinessIdProvider),
-      ),
-    );
+  CustomerRemoteDataSource(
+    ref.watch(firestoreProvider),
+    ref.watch(requireBusinessIdProvider),
+  ),
+);
 
 @riverpod
 CustomerMaintenanceDataSource customerMaintenance(Ref ref) =>

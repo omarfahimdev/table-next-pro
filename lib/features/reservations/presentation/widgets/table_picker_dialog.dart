@@ -88,7 +88,10 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
       partySize: widget.partySize,
     );
     if (suggestion.isEmpty) {
-      context.showSnack('No free table combination seats ${widget.partySize}.', error: true);
+      context.showSnack(
+        'No free table combination seats ${widget.partySize}.',
+        error: true,
+      );
       return;
     }
     setState(() {
@@ -100,7 +103,11 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
   @override
   Widget build(BuildContext context) {
     final floors = ref.watch(floorsProvider).value ?? const <FloorArea>[];
-    final elements = ref.watch(floorElementsProvider).value ?? const <FloorElement>[];
+    final floorIds = floors.map((f) => f.id).toSet();
+    final elements =
+        (ref.watch(floorElementsProvider).value ?? const <FloorElement>[])
+            .where((e) => floorIds.isEmpty || floorIds.contains(e.floorId))
+            .toList();
     final tables = elements.where((e) => e.isTable).toList()
       ..sort((a, b) => naturalCompare(a.label, b.label));
     final seats = tables
@@ -113,7 +120,8 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
       floor = floors.firstWhere(
         (f) => f.id == _floorId,
         orElse: () => floors.firstWhere(
-          (f) => tables.any((t) => t.floorId == f.id && _selected.contains(t.id)),
+          (f) =>
+              tables.any((t) => t.floorId == f.id && _selected.contains(t.id)),
           orElse: () => floors.first,
         ),
       );
@@ -129,10 +137,16 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
         );
       }
       if (_selected.contains(t.id)) {
-        return TableVisual(accent: context.palette.tableSelected, caption: 'Selected', selected: true);
+        return TableVisual(
+          accent: context.palette.tableSelected,
+          caption: 'Selected',
+          selected: true,
+        );
       }
       return TableVisual(
-        accent: t.seats >= widget.partySize ? context.palette.tableAvailable : null,
+        accent: t.seats >= widget.partySize
+            ? context.palette.tableAvailable
+            : null,
       );
     }
 
@@ -145,7 +159,9 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
             const Text('Select tables'),
             Text(
               '${widget.partySize} guests · ${widget.windowLabel}',
-              style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
+              style: context.text.bodySmall?.copyWith(
+                color: context.palette.textMuted,
+              ),
             ),
           ],
         ),
@@ -172,7 +188,9 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
               children: [
                 if (_mapView && floors.length > 1)
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                    ),
                     child: FloorTabs(
                       floors: floors,
                       selectedId: floor?.id,
@@ -183,7 +201,9 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
                   child: _mapView && floor != null
                       ? FloorCanvas(
                           floor: floor,
-                          elements: elements.where((e) => e.floorId == floor!.id).toList(),
+                          elements: elements
+                              .where((e) => e.floorId == floor!.id)
+                              .toList(),
                           selectedIds: _selected,
                           tableVisual: visual,
                           onElementTap: _toggle,
@@ -217,9 +237,9 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
                         _selected.isEmpty
                             ? 'No table selected'
                             : tables
-                                .where((t) => _selected.contains(t.id))
-                                .map((t) => t.label)
-                                .join(', '),
+                                  .where((t) => _selected.contains(t.id))
+                                  .map((t) => t.label)
+                                  .join(', '),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.text.titleSmall,
@@ -229,7 +249,9 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
                         style: context.text.bodySmall?.copyWith(
                           color: _selected.isEmpty
                               ? context.palette.textMuted
-                              : (enough ? context.palette.success : context.palette.warning),
+                              : (enough
+                                    ? context.palette.success
+                                    : context.palette.warning),
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -280,7 +302,10 @@ class _TableList extends StatelessWidget {
         for (final floor in floors) ...[
           if (tables.any((t) => t.floorId == floor.id)) ...[
             Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm, top: AppSpacing.sm),
+              padding: const EdgeInsets.only(
+                bottom: AppSpacing.sm,
+                top: AppSpacing.sm,
+              ),
               child: Text(floor.name, style: context.text.titleSmall),
             ),
             Wrap(
@@ -326,15 +351,20 @@ class _TableChip extends StatelessWidget {
     final color = disabled
         ? context.palette.tableUnavailable
         : selected
-            ? context.palette.tableSelected
-            : (fits ? context.palette.tableAvailable : context.palette.textMuted);
+        ? context.palette.tableSelected
+        : (fits ? context.palette.tableAvailable : context.palette.textMuted);
     return Opacity(
       opacity: disabled ? 0.5 : 1,
       child: Material(
-        color: selected ? color.withValues(alpha: 0.14) : context.colors.surface,
+        color: selected
+            ? color.withValues(alpha: 0.14)
+            : context.colors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.mdAll,
-          side: BorderSide(color: selected ? color : context.palette.border, width: selected ? 2 : 1),
+          side: BorderSide(
+            color: selected ? color : context.palette.border,
+            width: selected ? 2 : 1,
+          ),
         ),
         child: InkWell(
           borderRadius: AppRadius.mdAll,
@@ -345,10 +375,20 @@ class _TableChip extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(table.label, style: context.text.titleMedium?.copyWith(color: color, fontWeight: FontWeight.w800)),
                 Text(
-                  disabled ? 'Booked ${Formatters.time(conflict!.startAt)}' : '${table.seats} seats',
-                  style: context.text.labelSmall?.copyWith(color: context.palette.textMuted),
+                  table.label,
+                  style: context.text.titleMedium?.copyWith(
+                    color: color,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  disabled
+                      ? 'Booked ${Formatters.time(conflict!.startAt)}'
+                      : '${table.seats} seats',
+                  style: context.text.labelSmall?.copyWith(
+                    color: context.palette.textMuted,
+                  ),
                 ),
               ],
             ),

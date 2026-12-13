@@ -16,10 +16,12 @@ class SessionLocalDataSource {
     try {
       final map = jsonDecode(raw) as Map<String, dynamic>;
       return DeviceActivation(
-        businessId: map['businessId'] as String,
+        businessId: map['businessId'] as String? ?? '',
         activatedByUserId: map['activatedByUserId'] as String? ?? '',
-        activatedAt: DateTime.tryParse(map['activatedAt'] as String? ?? '') ??
+        activatedAt:
+            DateTime.tryParse(map['activatedAt'] as String? ?? '') ??
             DateTime.now(),
+        isPlatformAdmin: map['isPlatformAdmin'] as bool? ?? false,
       );
     } catch (_) {
       return null;
@@ -33,6 +35,7 @@ class SessionLocalDataSource {
         'businessId': activation.businessId,
         'activatedByUserId': activation.activatedByUserId,
         'activatedAt': activation.activatedAt.toIso8601String(),
+        'isPlatformAdmin': activation.isPlatformAdmin,
       }),
     );
   }

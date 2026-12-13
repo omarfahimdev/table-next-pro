@@ -2,8 +2,11 @@
 abstract final class AppRoutes {
   static const String splash = '/splash';
   static const String activate = '/activate';
-  static const String setup = '/setup';
   static const String lock = '/lock';
+
+  // Platform super admin
+  static const String admin = '/admin';
+  static const String adminNewRestaurant = '/admin/new';
 
   static const String dashboard = '/';
   static const String floor = '/floor';
@@ -22,15 +25,24 @@ abstract final class AppRoutes {
   static String customer(String id) => '$customers/$id';
   static String bill(String id) => '$billing/$id';
 
-  static String newReservationWith({String? tableId, DateTime? date, String? customerId}) {
+  static String newReservationWith({
+    String? tableId,
+    DateTime? date,
+    String? customerId,
+  }) {
     final params = <String, String>{
       'table': ?tableId,
       if (date != null) 'date': date.toIso8601String(),
       'customer': ?customerId,
     };
-    return Uri(path: newReservation, queryParameters: params.isEmpty ? null : params)
-        .toString();
+    return Uri(
+      path: newReservation,
+      queryParameters: params.isEmpty ? null : params,
+    ).toString();
   }
 
-  static const Set<String> publicRoutes = {activate, setup};
+  static const Set<String> publicRoutes = {activate};
+
+  static bool isAdminRoute(String location) =>
+      location == admin || location.startsWith('$admin/');
 }
