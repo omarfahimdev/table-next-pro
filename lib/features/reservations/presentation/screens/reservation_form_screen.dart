@@ -7,12 +7,15 @@ import '../../../../core/responsive/breakpoints.dart';
 import '../../../../core/responsive/responsive_layout.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/phone/phone_editing_controller.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/phone_utils.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/common_widgets.dart';
 import '../../../../core/widgets/dialogs.dart';
+import '../../../../core/widgets/phone_input_field.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../auth/presentation/controllers/business_region_provider.dart';
 import '../../../auth/presentation/controllers/session_controller.dart';
 import '../../../customers/data/repositories/customer_repository_impl.dart';
 import '../../../customers/domain/entities/customer.dart';
@@ -53,7 +56,9 @@ class ReservationFormScreen extends ConsumerStatefulWidget {
 
 class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _phone = TextEditingController();
+  late final PhoneEditingController _phone = PhoneEditingController(
+    region: ref.read(defaultPhoneRegionProvider),
+  );
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _notes = TextEditingController();
@@ -110,7 +115,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
         _source = r.source;
         _occasion = r.occasion;
         _notes.text = r.notes;
-        _phone.text = r.customerPhone;
+        _phone.setStored(r.customerPhone);
         _name.text = r.customerName;
         _customer = await ref.read(customerRepositoryProvider).getById(r.customerId);
         _email.text = _customer?.email ?? '';
@@ -135,7 +140,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
 
   void _applyCustomer(Customer c, {bool notify = true}) {
     _customer = c;
-    _phone.text = c.phone;
+    _phone.setStored(c.phone);
     _name.text = c.name;
     _email.text = c.email;
     if (notify) setState(() {});
@@ -144,7 +149,8 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
   void _onContactEdited(String _) {
     final c = _customer;
     if (c == null) return;
-    if (PhoneUtils.normalize(_phone.text) != PhoneUtils.normalize(c.phone)) {
+    final region = ref.read(defaultPhoneRegionProvider);
+    if (_phone.e164 != PhoneUtils.toE164(c.phone, region: region)) {
       setState(() => _customer = null);
     }
   }
@@ -179,9 +185,9 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
       final labels = tables.where((t) => clashing.contains(t.id)).map((t) => t.label).join(', ');
       final ok = await showConfirmDialog(
         context,
-        title: 'Double booking',
-        message: 'Table $labels is already booked in this time window. Save anyway?',
-        confirmLabel: 'Save anyway',
+        title: context.l10n.doubleBooking,
+        message: context.l10n.tableIsAlreadyBookedInThis(labels),
+        confirmLabel: context.l10n.saveAnyway,
         destructive: true,
       );
       if (!ok) return;
@@ -189,9 +195,9 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
     if (_tableIds.isEmpty && mounted) {
       final ok = await showConfirmDialog(
         context,
-        title: 'No table assigned',
-        message: 'Save this reservation without a table? You can assign one later.',
-        confirmLabel: 'Save',
+        title: context.l10n.noTableAssigned,
+        message: context.l10n.saveThisReservationWithoutATable,
+        confirmLabel: context.l10n.save,
       );
       if (!ok) return;
     }
@@ -203,7 +209,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
       final customer = _customer ??
           await customers.upsertByPhone(
             name: _name.text.trim(),
-            phone: _phone.text.trim(),
+            phone: _phone.e164 ?? _phone.text.trim(),
             email: _email.text.trim(),
           );
       final selectedTables = tables.where((t) => _tableIds.contains(t.id)).toList()
@@ -245,7 +251,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
       ref.invalidate(customerReservationsProvider(customer.id));
       ref.read(selectedReservationDateProvider.notifier).set(_date);
       if (!mounted) return;
-      context.showSnack(_isEdit ? 'Reservation updated' : 'Reservation booked for ${customer.name}');
+      context.showSnack(_isEdit ? context.l10n.reservationUpdated : context.l10n.reservationBookedFor(customer.name));
       context.go(AppRoutes.reservations);
     } catch (e) {
       if (mounted) context.showError(e);
@@ -282,41 +288,41 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
     final wide = context.screenSize.width >= Breakpoints.twoPane;
 
     final guestSection = SectionCard(
-      title: 'Guest',
-      subtitle: 'Search by phone or name — details fill in automatically',
+      title: context.l10n.guest,
+      subtitle: context.l10n.searchByPhoneOrNameDetails,
       icon: Icons.person_search_rounded,
       child: Column(
         children: [
           CustomerAutocompleteField(
             controller: _phone,
-            label: 'Phone *',
+            label: context.l10n.phone2,
             phoneMode: true,
             autofocus: !_isEdit && _customer == null,
             onSelected: _applyCustomer,
             onChanged: _onContactEdited,
             textInputAction: TextInputAction.next,
-            validator: (v) => PhoneUtils.isValid(v ?? '') ? null : 'Enter a valid phone number',
+            validator: (_) => validatePhone(context, _phone),
           ),
           const SizedBox(height: AppSpacing.md),
           CustomerAutocompleteField(
             controller: _name,
-            label: 'Guest name *',
+            label: context.l10n.guestName,
             icon: Icons.person_outline_rounded,
             phoneMode: false,
             onSelected: _applyCustomer,
             textInputAction: TextInputAction.next,
-            validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+            validator: (v) => (v == null || v.trim().isEmpty) ? context.l10n.requiredLabel : null,
           ),
           const SizedBox(height: AppSpacing.md),
           TextFormField(
             controller: _email,
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(
-              labelText: 'Email (optional)',
-              prefixIcon: Icon(Icons.mail_outline_rounded),
+            decoration: InputDecoration(
+              labelText: context.l10n.emailOptional,
+              prefixIcon: const Icon(Icons.mail_outline_rounded),
             ),
           ),
-          if (_customer == null && PhoneUtils.isValid(_phone.text)) ...[
+          if (_customer == null && _phone.isValid) ...[
             const SizedBox(height: AppSpacing.md),
             Row(
               children: [
@@ -324,7 +330,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'A new customer profile will be created (or matched by phone) on save.',
+                    context.l10n.aNewCustomerProfileWillBe,
                     style: context.text.bodySmall?.copyWith(color: context.palette.info),
                   ),
                 ),
@@ -341,14 +347,14 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
     ];
 
     final bookingSection = SectionCard(
-      title: 'Booking',
+      title: context.l10n.booking,
       icon: Icons.event_rounded,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Expanded(child: Text('Party size', style: context.text.titleSmall)),
+              Expanded(child: Text(context.l10n.partySize, style: context.text.titleSmall)),
               QuantityStepper(
                 value: _partySize,
                 max: 200,
@@ -403,7 +409,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text('Duration', style: context.text.titleSmall),
+          Text(context.l10n.duration, style: context.text.titleSmall),
           const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: AppSpacing.sm,
@@ -427,8 +433,8 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
     );
 
     final tableSection = SectionCard(
-      title: 'Tables',
-      subtitle: 'Availability checked for the selected time',
+      title: context.l10n.tables,
+      subtitle: context.l10n.availabilityCheckedForTheSelectedTime,
       icon: Icons.table_restaurant_rounded,
       trailing: TextButton.icon(
         onPressed: () {
@@ -438,20 +444,20 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
             partySize: _partySize,
           );
           if (suggestion.isEmpty) {
-            context.showSnack('No free table fits $_partySize guests at this time.', error: true);
+            context.showSnack(context.l10n.noFreeTableFitsAtThis(context.l10n.guestsCount(_partySize)), error: true);
           } else {
             setState(() => _tableIds = suggestion.map((t) => t.id).toSet());
           }
         },
         icon: const Icon(Icons.auto_awesome_rounded, size: 18),
-        label: const Text('Auto'),
+        label: Text(context.l10n.auto),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (selectedTables.isEmpty)
             Text(
-              'No table selected',
+              context.l10n.noTableSelected,
               style: context.text.bodyMedium?.copyWith(color: context.palette.textMuted),
             )
           else
@@ -474,7 +480,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
           const SizedBox(height: AppSpacing.md),
           if (selectedTables.isNotEmpty)
             Text(
-              '$seats seats for $_partySize guests',
+              context.l10n.forLabel(context.l10n.seatsCount(seats), context.l10n.guestsCount(_partySize)),
               style: context.text.bodySmall?.copyWith(
                 color: seats >= _partySize ? context.palette.success : context.palette.warning,
                 fontWeight: FontWeight.w700,
@@ -484,9 +490,11 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.sm),
               child: Text(
-                '${clashing.map((t) => t.label).join(', ')} already booked at '
-                '${Formatters.time(conflicts[clashing.first.id]!.startAt)} '
-                '(${conflicts[clashing.first.id]!.customerName}).',
+                context.l10n.tableAlreadyBooked(
+                  clashing.map((t) => t.label).join(', '),
+                  Formatters.time(conflicts[clashing.first.id]!.startAt),
+                  conflicts[clashing.first.id]!.customerName,
+                ),
                 style: context.text.bodySmall?.copyWith(color: context.palette.danger),
               ),
             ),
@@ -494,34 +502,34 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
           OutlinedButton.icon(
             onPressed: () => _pickTables(conflicts),
             icon: const Icon(Icons.map_rounded),
-            label: const Text('Choose on floor plan'),
+            label: Text(context.l10n.chooseOnFloorPlan),
           ),
         ],
       ),
     );
 
     final detailsSection = SectionCard(
-      title: 'Details',
+      title: context.l10n.details,
       icon: Icons.tune_rounded,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Status', style: context.text.titleSmall),
+          Text(context.l10n.status, style: context.text.titleSmall),
           const SizedBox(height: AppSpacing.sm),
           if ((_isEdit && _status.isFinal) || _status == ReservationStatus.seated)
             StatusBadge(label: _status.label, color: _status.color(context))
           else
             SegmentedButton<ReservationStatus>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: ReservationStatus.pending, label: Text('Pending')),
-                ButtonSegment(value: ReservationStatus.confirmed, label: Text('Confirmed')),
+              segments: [
+                ButtonSegment(value: ReservationStatus.pending, label: Text(context.l10n.pending)),
+                ButtonSegment(value: ReservationStatus.confirmed, label: Text(context.l10n.confirmed)),
               ],
               selected: {_status},
               onSelectionChanged: (s) => setState(() => _status = s.first),
             ),
           const SizedBox(height: AppSpacing.lg),
-          Text('Source', style: context.text.titleSmall),
+          Text(context.l10n.source, style: context.text.titleSmall),
           const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: AppSpacing.sm,
@@ -536,7 +544,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text('Occasion', style: context.text.titleSmall),
+          Text(context.l10n.occasion, style: context.text.titleSmall),
           const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: AppSpacing.sm,
@@ -555,8 +563,8 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
             controller: _notes,
             minLines: 2,
             maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'Notes / special requests',
+            decoration: InputDecoration(
+              labelText: context.l10n.notesSpecialRequests,
               alignLabelWithHint: true,
             ),
           ),
@@ -572,7 +580,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Text(
-                    'Select a returning guest to see their visits and previous reservations.',
+                    context.l10n.selectAReturningGuestToSee,
                     style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
                   ),
                 ),
@@ -585,11 +593,11 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isEdit ? 'Edit reservation' : 'New reservation'),
+        title: Text(_isEdit ? context.l10n.editReservation : context.l10n.newReservation),
         actions: [
           if (_existing != null)
             PopupMenuButton<ReservationStatus>(
-              tooltip: 'Change status',
+              tooltip: context.l10n.changeStatus,
               icon: const Icon(Icons.more_vert_rounded),
               onSelected: (s) => applyReservationStatus(context, ref, _existing!, s),
               itemBuilder: (_) => [
@@ -600,15 +608,15 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
                       dense: true,
                       contentPadding: EdgeInsets.zero,
                       leading: Icon(s.icon, color: s.color(context)),
-                      title: Text('Mark ${s.label.toLowerCase()}'),
+                      title: Text(context.l10n.mark(s.label.toLowerCase())),
                     ),
                   ),
               ],
             ),
           Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.md),
+            padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
             child: LoadingButton(
-              label: _isEdit ? 'Save' : 'Book',
+              label: _isEdit ? context.l10n.save : context.l10n.book,
               icon: Icons.check_rounded,
               loading: _saving,
               onPressed: () => _save(conflicts, tables),

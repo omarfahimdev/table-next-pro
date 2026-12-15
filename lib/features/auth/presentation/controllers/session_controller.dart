@@ -13,6 +13,7 @@ import '../../data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/app_user.dart';
 import '../../domain/entities/session_state.dart';
 import '../../domain/entities/user_role.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'session_controller.g.dart';
 
@@ -88,8 +89,8 @@ class SessionController extends _$SessionController {
 
       final business = await businessRepo.getBusiness(user.businessId);
       if (!business.active) {
-        throw const PermissionDeniedException(
-          'This business account is inactive. Please contact support.',
+        throw PermissionDeniedException(
+          appL10n.thisBusinessAccountIsInactivePlease,
         );
       }
       await auth.saveActivation(
@@ -137,7 +138,7 @@ class SessionController extends _$SessionController {
 
     final business = current?.businessOrNull;
     if (business == null) {
-      throw const AuthenticationException('Device is not activated.');
+      throw AuthenticationException(appL10n.deviceIsNotActivated);
     }
     try {
       final user = await ref
@@ -148,8 +149,8 @@ class SessionController extends _$SessionController {
           .read(businessRepositoryProvider)
           .getBusiness(business.id);
       if (!fresh.active) {
-        throw const PermissionDeniedException(
-          'This business account is inactive. Please contact support.',
+        throw PermissionDeniedException(
+          appL10n.thisBusinessAccountIsInactivePlease,
         );
       }
       _resetAttempts();
@@ -227,10 +228,10 @@ class SessionController extends _$SessionController {
   }) async {
     if (AppConfig.provisioningCode.isNotEmpty &&
         provisioningCode.trim() != AppConfig.provisioningCode) {
-      throw const AuthenticationException('Invalid provisioning code.');
+      throw AuthenticationException(appL10n.invalidProvisioningCode);
     }
     if (!AppConfig.canProvision) {
-      throw const PermissionDeniedException('Provisioning is disabled.');
+      throw PermissionDeniedException(appL10n.provisioningIsDisabled);
     }
     final auth = ref.read(authRepositoryProvider);
     final owner = await auth.provisionBusiness(
@@ -333,7 +334,7 @@ class SessionController extends _$SessionController {
     final left = remainingCooldown;
     if (left != null) {
       throw ValidationException(
-        'Too many attempts. Try again in ${left.inSeconds + 1}s.',
+        appL10n.tooManyAttemptsTryAgainIn(left.inSeconds + 1),
       );
     }
   }

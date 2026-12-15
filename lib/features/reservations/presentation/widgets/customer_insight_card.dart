@@ -72,20 +72,20 @@ class CustomerInsightCard extends ConsumerWidget {
                   ],
                 ),
               ),
-              StatusBadge(label: 'Returning guest', color: context.palette.success, dense: true),
+              StatusBadge(label: context.l10n.returningGuest, color: context.palette.success, dense: true),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
-              stat('${c.visitCount}', 'Visits'),
-              stat('${c.reservationCount}', 'Bookings'),
+              stat('${c.visitCount}', context.l10n.visits),
+              stat('${c.reservationCount}', context.l10n.bookings),
               stat(
                 '${c.noShowCount}',
-                'No-shows',
+                context.l10n.noShows,
                 color: c.noShowCount > 0 ? context.palette.danger : null,
               ),
-              stat(business?.money(c.totalSpent) ?? c.totalSpent.toStringAsFixed(0), 'Spent'),
+              stat(business?.money(c.totalSpent) ?? c.totalSpent.toStringAsFixed(0), context.l10n.spent),
             ],
           ),
           if (c.tags.isNotEmpty || c.notes.isNotEmpty) ...[
@@ -111,19 +111,19 @@ class CustomerInsightCard extends ConsumerWidget {
               ),
           ],
           const SizedBox(height: AppSpacing.lg),
-          Text('Previous reservations', style: context.text.titleSmall),
+          Text(context.l10n.previousReservations, style: context.text.titleSmall),
           const SizedBox(height: AppSpacing.sm),
           history.when(
             loading: () => const LinearProgressIndicator(),
             error: (e, _) => Text(
-              'Could not load history',
+              context.l10n.couldNotLoadHistory,
               style: context.text.bodySmall?.copyWith(color: context.palette.danger),
             ),
             data: (list) {
               final past = list.where((r) => r.id != excludeReservationId).take(6).toList();
               if (past.isEmpty) {
                 return Text(
-                  'First reservation for this guest.',
+                  context.l10n.firstReservationForThisGuest,
                   style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
                 );
               }
@@ -157,7 +157,7 @@ class _HistoryRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
-              '${Formatters.dayNumeric(r.startAt)} · ${Formatters.time(r.startAt)} · ${r.partySize} pax · ${r.tablesLabel}',
+              context.l10n.pax(Formatters.dayNumeric(r.startAt), Formatters.time(r.startAt), r.partySize, r.tablesLabel),
               style: context.text.bodySmall,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

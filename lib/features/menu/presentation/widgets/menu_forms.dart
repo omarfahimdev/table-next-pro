@@ -96,7 +96,7 @@ class _MenuItemFormSheetState extends ConsumerState<MenuItemFormSheet> {
           );
       if (!mounted) return;
       Navigator.of(context).pop();
-      context.showSnack(widget.item == null ? 'Item added' : 'Item updated');
+      context.showSnack(widget.item == null ? context.l10n.itemAdded : context.l10n.itemUpdated);
     } catch (e) {
       if (mounted) context.showError(e);
     } finally {
@@ -107,9 +107,9 @@ class _MenuItemFormSheetState extends ConsumerState<MenuItemFormSheet> {
   Future<void> _delete() async {
     final ok = await showConfirmDialog(
       context,
-      title: 'Delete ${widget.item!.name}?',
-      message: 'Existing bills keep the item name and price.',
-      confirmLabel: 'Delete',
+      title: context.l10n.delete5(widget.item!.name),
+      message: context.l10n.existingBillsKeepTheItemName,
+      confirmLabel: context.l10n.delete2,
       destructive: true,
     );
     if (!ok) return;
@@ -125,16 +125,16 @@ class _MenuItemFormSheetState extends ConsumerState<MenuItemFormSheet> {
   Widget build(BuildContext context) {
     const gap = SizedBox(height: AppSpacing.md);
     return SheetScaffold(
-      title: widget.item == null ? 'New menu item' : 'Edit menu item',
+      title: widget.item == null ? context.l10n.newMenuItem : context.l10n.editMenuItem,
       actions: [
         if (widget.item != null)
           TextButton(
             style: TextButton.styleFrom(foregroundColor: context.palette.danger),
             onPressed: _saving ? null : _delete,
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete2),
           ),
-        OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
-        LoadingButton(label: 'Save', loading: _saving, onPressed: _save),
+        OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: Text(context.l10n.cancel)),
+        LoadingButton(label: context.l10n.save, loading: _saving, onPressed: _save),
       ],
       body: Form(
         key: _formKey,
@@ -143,20 +143,20 @@ class _MenuItemFormSheetState extends ConsumerState<MenuItemFormSheet> {
           children: [
             DropdownButtonFormField<String>(
               initialValue: _categoryId,
-              decoration: const InputDecoration(labelText: 'Category'),
+              decoration: InputDecoration(labelText: context.l10n.category),
               items: [
                 for (final c in widget.categories)
                   DropdownMenuItem(value: c.id, child: Text(c.name)),
               ],
-              validator: (v) => v == null ? 'Choose a category' : null,
+              validator: (v) => v == null ? context.l10n.chooseACategory : null,
               onChanged: (v) => setState(() => _categoryId = v),
             ),
             gap,
             TextFormField(
               controller: _name,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: 'Name'),
-              validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+              decoration: InputDecoration(labelText: context.l10n.name),
+              validator: (v) => (v == null || v.trim().isEmpty) ? context.l10n.requiredLabel : null,
             ),
             gap,
             Row(
@@ -167,8 +167,8 @@ class _MenuItemFormSheetState extends ConsumerState<MenuItemFormSheet> {
                     controller: _price,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}'))],
-                    decoration: const InputDecoration(labelText: 'Price'),
-                    validator: (v) => double.tryParse(v ?? '') == null ? 'Enter a price' : null,
+                    decoration: InputDecoration(labelText: context.l10n.price),
+                    validator: (v) => double.tryParse(v ?? '') == null ? context.l10n.enterAPrice : null,
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -176,7 +176,7 @@ class _MenuItemFormSheetState extends ConsumerState<MenuItemFormSheet> {
                   child: TextFormField(
                     controller: _code,
                     textCapitalization: TextCapitalization.characters,
-                    decoration: const InputDecoration(labelText: 'Short code (optional)'),
+                    decoration: InputDecoration(labelText: context.l10n.shortCodeOptional),
                   ),
                 ),
               ],
@@ -186,7 +186,7 @@ class _MenuItemFormSheetState extends ConsumerState<MenuItemFormSheet> {
               controller: _description,
               minLines: 1,
               maxLines: 3,
-              decoration: const InputDecoration(labelText: 'Description'),
+              decoration: InputDecoration(labelText: context.l10n.description),
             ),
             gap,
             Wrap(
@@ -194,19 +194,19 @@ class _MenuItemFormSheetState extends ConsumerState<MenuItemFormSheet> {
               runSpacing: AppSpacing.sm,
               children: [
                 FilterChip(
-                  label: const Text('Available'),
+                  label: Text(context.l10n.available),
                   selected: _available,
                   onSelected: (v) => setState(() => _available = v),
                 ),
                 FilterChip(
                   avatar: Icon(Icons.eco_rounded, size: 16, color: context.palette.success),
-                  label: const Text('Vegetarian'),
+                  label: Text(context.l10n.vegetarian),
                   selected: _veg,
                   onSelected: (v) => setState(() => _veg = v),
                 ),
                 FilterChip(
                   avatar: Icon(Icons.local_fire_department_rounded, size: 16, color: context.palette.danger),
-                  label: const Text('Spicy'),
+                  label: Text(context.l10n.spicy),
                   selected: _spicy,
                   onSelected: (v) => setState(() => _spicy = v),
                 ),

@@ -58,7 +58,7 @@ class _ReservationsScreenState extends ConsumerState<ReservationsScreen> {
           ? FloatingActionButton.extended(
               onPressed: () => context.go(AppRoutes.newReservationWith(date: day)),
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Book'),
+              label: Text(context.l10n.book),
             )
           : null,
       body: SafeArea(
@@ -67,17 +67,17 @@ class _ReservationsScreenState extends ConsumerState<ReservationsScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right, AppSpacing.md),
+              padding: EdgeInsetsDirectional.fromSTEB(padding.left, padding.top, padding.right, AppSpacing.md),
               child: PageHeader(
-                title: 'Reservations',
-                subtitle: '${active.length} bookings · $covers covers',
+                title: context.l10n.reservations,
+                subtitle: context.l10n.msg9(context.l10n.bookingsCount(active.length), context.l10n.coversCount(covers)),
                 actions: [
                   if (canTimeline)
                     SegmentedButton<_ViewMode>(
                       showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(value: _ViewMode.list, icon: Icon(Icons.view_agenda_rounded), label: Text('List')),
-                        ButtonSegment(value: _ViewMode.timeline, icon: Icon(Icons.view_timeline_rounded), label: Text('Timeline')),
+                      segments: [
+                        ButtonSegment(value: _ViewMode.list, icon: const Icon(Icons.view_agenda_rounded), label: Text(context.l10n.list)),
+                        ButtonSegment(value: _ViewMode.timeline, icon: const Icon(Icons.view_timeline_rounded), label: Text(context.l10n.timeline)),
                       ],
                       selected: {mode},
                       onSelectionChanged: (s) => setState(() => _mode = s.first),
@@ -86,7 +86,7 @@ class _ReservationsScreenState extends ConsumerState<ReservationsScreen> {
                     FilledButton.icon(
                       onPressed: () => context.go(AppRoutes.newReservationWith(date: day)),
                       icon: const Icon(Icons.add_rounded),
-                      label: const Text('New reservation'),
+                      label: Text(context.l10n.newReservation),
                     ),
                 ],
               ),
@@ -109,7 +109,7 @@ class _ReservationsScreenState extends ConsumerState<ReservationsScreen> {
                   children: [
                     for (final f in ReservationFilter.values)
                       Padding(
-                        padding: const EdgeInsets.only(right: AppSpacing.sm),
+                        padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                         child: ChoiceChip(
                           label: Text(
                             '${switch (f) {
@@ -138,7 +138,7 @@ class _ReservationsScreenState extends ConsumerState<ReservationsScreen> {
                 data: (list) {
                   if (mode == _ViewMode.timeline) {
                     return Padding(
-                      padding: EdgeInsets.fromLTRB(padding.left, 0, padding.right, padding.bottom),
+                      padding: EdgeInsetsDirectional.fromSTEB(padding.left, 0, padding.right, padding.bottom),
                       child: ReservationTimeline(
                         day: day,
                         tables: tables,
@@ -152,12 +152,12 @@ class _ReservationsScreenState extends ConsumerState<ReservationsScreen> {
                   if (filtered.isEmpty) {
                     return EmptyState(
                       icon: Icons.event_busy_rounded,
-                      title: 'No reservations',
-                      message: 'Nothing booked for ${Formatters.relativeDay(day).toLowerCase()} in this view.',
+                      title: context.l10n.noReservations,
+                      message: context.l10n.nothingBookedForInThisView(Formatters.relativeDay(day).toLowerCase()),
                       action: FilledButton.icon(
                         onPressed: () => context.go(AppRoutes.newReservationWith(date: day)),
                         icon: const Icon(Icons.add_rounded),
-                        label: const Text('New reservation'),
+                        label: Text(context.l10n.newReservation),
                       ),
                     );
                   }
@@ -191,7 +191,7 @@ class _GroupedList extends StatelessWidget {
       builder: (context, c) {
         final twoCols = c.maxWidth >= 1000;
         return ListView(
-          padding: EdgeInsets.fromLTRB(padding.left, 0, padding.right, 96),
+          padding: EdgeInsetsDirectional.fromSTEB(padding.left, 0, padding.right, 96),
           children: [
             for (final h in hours) ...[
               Padding(

@@ -40,13 +40,13 @@ class _ElementPaletteState extends ConsumerState<ElementPalette> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
-        Text('Tables', style: context.text.titleSmall),
+        Text(context.l10n.tables, style: context.text.titleSmall),
         const SizedBox(height: AppSpacing.sm),
         Row(
           children: [
             Expanded(
               child: Text(
-                'Seats for new table',
+                context.l10n.seatsForNewTable,
                 style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
               ),
             ),
@@ -73,7 +73,7 @@ class _ElementPaletteState extends ConsumerState<ElementPalette> {
           ],
         ),
         const SizedBox(height: AppSpacing.xl),
-        Text('Structures', style: context.text.titleSmall),
+        Text(context.l10n.structures, style: context.text.titleSmall),
         const SizedBox(height: AppSpacing.sm),
         GridView.count(
           crossAxisCount: 3,
@@ -115,7 +115,7 @@ class _PaletteTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: 'Add $label',
+      message: context.l10n.add2(label),
       child: Material(
         color: color.withValues(alpha: context.isDark ? 0.14 : 0.08),
         borderRadius: AppRadius.mdAll,
@@ -206,7 +206,7 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
-                e.isTable ? 'Table' : (e.structureType?.label ?? 'Structure'),
+                e.isTable ? context.l10n.table : (e.structureType?.label ?? context.l10n.structure),
                 style: context.text.titleMedium,
               ),
             ),
@@ -221,7 +221,7 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
             controller: _label,
             textCapitalization: TextCapitalization.characters,
             decoration: InputDecoration(
-              labelText: e.isTable ? 'Table label' : 'Label',
+              labelText: e.isTable ? context.l10n.tableLabel : context.l10n.label,
               errorText: _labelError,
               isDense: true,
             ),
@@ -230,14 +230,14 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
         ),
         gap,
         if (e.isTable) ...[
-          Text('Shape', style: context.text.labelLarge),
+          Text(context.l10n.shape, style: context.text.labelLarge),
           const SizedBox(height: AppSpacing.sm),
           SegmentedButton<TableShape>(
             showSelectedIcon: false,
-            segments: const [
-              ButtonSegment(value: TableShape.round, icon: Icon(Icons.circle_outlined), label: Text('Round')),
-              ButtonSegment(value: TableShape.rectangle, icon: Icon(Icons.rectangle_outlined), label: Text('Rect')),
-              ButtonSegment(value: TableShape.square, icon: Icon(Icons.crop_square_rounded), label: Text('Square')),
+            segments: [
+              ButtonSegment(value: TableShape.round, icon: const Icon(Icons.circle_outlined), label: Text(context.l10n.round)),
+              ButtonSegment(value: TableShape.rectangle, icon: const Icon(Icons.rectangle_outlined), label: Text(context.l10n.rect)),
+              ButtonSegment(value: TableShape.square, icon: const Icon(Icons.crop_square_rounded), label: Text(context.l10n.square)),
             ],
             selected: {e.tableShape},
             onSelectionChanged: (s) => controller.update(e.copyWith(tableShape: s.first)),
@@ -245,7 +245,7 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
           gap,
           Row(
             children: [
-              Expanded(child: Text('Chairs', style: context.text.labelLarge)),
+              Expanded(child: Text(context.l10n.chairs, style: context.text.labelLarge)),
               QuantityStepper(
                 value: e.seats,
                 min: 1,
@@ -256,14 +256,14 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'The table grows automatically with the number of chairs.',
+            context.l10n.theTableGrowsAutomaticallyWithThe,
             style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
           ),
           if (e.tableShape == TableShape.rectangle) ...[
             gap,
             Row(
               children: [
-                Expanded(child: Text('Orientation', style: context.text.labelLarge)),
+                Expanded(child: Text(context.l10n.orientation, style: context.text.labelLarge)),
                 SegmentedButton<bool>(
                   showSelectedIcon: false,
                   segments: const [
@@ -277,7 +277,7 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
             ),
           ],
         ] else ...[
-          Text('Type', style: context.text.labelLarge),
+          Text(context.l10n.type, style: context.text.labelLarge),
           const SizedBox(height: AppSpacing.sm),
           DropdownButtonFormField<StructureType>(
             key: ValueKey(e.id),
@@ -309,13 +309,13 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
           ),
           gap,
           _DimensionSlider(
-            label: 'Width',
+            label: context.l10n.width,
             value: e.width,
             onChanged: (v) => controller.update(e.copyWith(width: v), recordUndo: false),
             onChangeStart: controller.beginInteraction,
           ),
           _DimensionSlider(
-            label: 'Height',
+            label: context.l10n.height,
             value: e.height,
             onChanged: (v) => controller.update(e.copyWith(height: v), recordUndo: false),
             onChangeStart: controller.beginInteraction,
@@ -324,7 +324,7 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
           OutlinedButton.icon(
             onPressed: controller.rotateSelected,
             icon: const Icon(Icons.rotate_90_degrees_cw_rounded),
-            label: const Text('Rotate 90°'),
+            label: Text(context.l10n.rotate90),
           ),
         ],
         const SizedBox(height: AppSpacing.xl),
@@ -336,7 +336,7 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
               child: OutlinedButton.icon(
                 onPressed: controller.duplicateSelected,
                 icon: const Icon(Icons.copy_rounded, size: 18),
-                label: const Text('Duplicate'),
+                label: Text(context.l10n.duplicate),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -348,14 +348,14 @@ class _ElementInspectorState extends ConsumerState<ElementInspector> {
                 ),
                 onPressed: controller.deleteSelected,
                 icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                label: const Text('Delete'),
+                label: Text(context.l10n.delete2),
               ),
             ),
           ],
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
-          'Position ${e.x.round()}, ${e.y.round()} · Size ${e.size.width.round()}×${e.size.height.round()}',
+          context.l10n.positionSize(e.x.round(), e.y.round(), e.size.width.round(), e.size.height.round()),
           style: context.text.labelSmall?.copyWith(color: context.palette.textMuted),
         ),
       ],

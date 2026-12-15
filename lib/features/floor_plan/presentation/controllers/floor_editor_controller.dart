@@ -9,6 +9,7 @@ import '../../domain/entities/floor_element.dart';
 import '../../domain/entities/floor_enums.dart';
 import '../../domain/services/table_geometry.dart';
 import 'floor_providers.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'floor_editor_controller.freezed.dart';
 part 'floor_editor_controller.g.dart';
@@ -252,7 +253,7 @@ class FloorEditorController extends _$FloorEditorController {
   /// Returns null when the label is unique on all floors, else an error.
   String? validateLabel(String id, String label) {
     final trimmed = label.trim();
-    if (trimmed.isEmpty) return 'Label is required';
+    if (trimmed.isEmpty) return appL10n.labelIsRequired;
     final others = [
       ...state.elements,
       ...(ref.read(floorElementsProvider).value ?? const <FloorElement>[])
@@ -261,7 +262,7 @@ class FloorEditorController extends _$FloorEditorController {
     final clash = others.any(
       (e) => e.isTable && e.id != id && e.label.toLowerCase() == trimmed.toLowerCase(),
     );
-    return clash ? 'Another table already uses "$trimmed"' : null;
+    return clash ? appL10n.anotherTableAlreadyUses(trimmed) : null;
   }
 
   Future<void> save() async {

@@ -1,35 +1,46 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'bill.freezed.dart';
 
 enum BillStatus {
-  open('Open'),
-  paid('Paid'),
-  voided('Void');
+  open,
+  paid,
+  voided;
+  String get label => switch (this) {
+    BillStatus.open => appL10n.open,
+    BillStatus.paid => appL10n.paid,
+    BillStatus.voided => appL10n.voidLabel,
+  };
 
-  const BillStatus(this.label);
-  final String label;
 }
 
 enum OrderType {
-  dineIn('Dine-in'),
-  takeaway('Takeaway'),
-  delivery('Delivery');
+  dineIn,
+  takeaway,
+  delivery;
+  String get label => switch (this) {
+    OrderType.dineIn => appL10n.dineIn,
+    OrderType.takeaway => appL10n.takeaway,
+    OrderType.delivery => appL10n.delivery,
+  };
 
-  const OrderType(this.label);
-  final String label;
 }
 
 enum DiscountType { none, percent, amount }
 
 enum PaymentMethod {
-  cash('Cash'),
-  card('Card'),
-  mobile('Mobile banking'),
-  other('Other');
+  cash,
+  card,
+  mobile,
+  other;
+  String get label => switch (this) {
+    PaymentMethod.cash => appL10n.cash,
+    PaymentMethod.card => appL10n.card,
+    PaymentMethod.mobile => appL10n.mobileBanking,
+    PaymentMethod.other => appL10n.other,
+  };
 
-  const PaymentMethod(this.label);
-  final String label;
 }
 
 @freezed
@@ -118,6 +129,6 @@ abstract class Bill with _$Bill {
     if (orderType != OrderType.dineIn) {
       return customerName.isNotEmpty ? '${orderType.label} · $customerName' : orderType.label;
     }
-    return tableLabels.isEmpty ? 'Dine-in' : 'Table ${tableLabels.join(', ')}';
+    return tableLabels.isEmpty ? appL10n.dineIn : appL10n.billTableLabel(tableLabels.join(', '));
   }
 }

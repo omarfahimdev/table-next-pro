@@ -5,13 +5,16 @@ import '../../../../core/errors/app_exception.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/formatters.dart';
-import '../../../../core/utils/phone_utils.dart';
 import '../../../../core/widgets/common_widgets.dart';
 import '../../../../core/widgets/dialogs.dart';
+import '../../../../core/phone/phone_editing_controller.dart';
+import '../../../../core/widgets/phone_input_field.dart';
+import '../../../auth/presentation/controllers/business_region_provider.dart';
 import '../../../auth/presentation/controllers/session_controller.dart';
 import '../../data/repositories/customer_repository_impl.dart';
 import '../../domain/entities/customer.dart';
 import '../controllers/customer_list_controller.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 /// Create / edit a customer. Pops with the saved [Customer].
 class CustomerFormSheet extends ConsumerStatefulWidget {
@@ -59,8 +62,9 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
   late final TextEditingController _name = TextEditingController(
     text: widget.customer?.name ?? widget.initialName,
   );
-  late final TextEditingController _phone = TextEditingController(
-    text: widget.customer?.phone ?? widget.initialPhone,
+  late final PhoneEditingController _phone = PhoneEditingController(
+    region: ref.read(defaultPhoneRegionProvider),
+    stored: widget.customer?.phone ?? widget.initialPhone,
   );
   late final TextEditingController _email = TextEditingController(
     text: widget.customer?.email,
@@ -95,8 +99,9 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
           final count = await repo.count();
           if (!access.canAddCustomer(count)) {
             throw ValidationException(
-              'This restaurant can have at most ${access.maxCustomers} '
-              'customers. Ask the platform admin to raise the limit.',
+              appL10n.thisRestaurantCanHaveAtMost(
+                appL10n.customersCount(access.maxCustomers),
+              ),
             );
           }
         }
@@ -105,7 +110,7 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
           widget.customer ?? const Customer(id: '', name: '', phone: '');
       final draft = base.copyWith(
         name: _name.text.trim(),
-        phone: _phone.text.trim(),
+        phone: _phone.e164 ?? _phone.text.trim(),
         email: _email.text.trim(),
         notes: _notes.text.trim(),
         tags: _tags.toList(),
@@ -124,7 +129,7 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
       }
       if (!mounted) return;
       Navigator.of(context).pop(saved);
-      context.showSnack(_isEdit ? 'Customer updated' : 'Customer added');
+      context.showSnack(_isEdit ? context.l10n.customerUpdated : context.l10n.customerAdded);
     } catch (e) {
       if (mounted) context.showError(e);
     } finally {
@@ -136,15 +141,15 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
   Widget build(BuildContext context) {
     const gap = SizedBox(height: AppSpacing.md);
     return SheetScaffold(
-      title: _isEdit ? 'Edit customer' : 'New customer',
-      subtitle: 'Phone number is required and must be unique',
+      title: _isEdit ? context.l10n.editCustomer : context.l10n.newCustomer,
+      subtitle: context.l10n.phoneNumberIsRequiredAndMust,
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         LoadingButton(
-          label: 'Save customer',
+          label: context.l10n.saveCustomer,
           loading: _saving,
           onPressed: _save,
         ),
@@ -154,43 +159,36 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TextFormField(
+            PhoneInputField(
               controller: _phone,
-              keyboardType: TextInputType.phone,
               autofocus: !_isEdit && (widget.initialPhone?.isEmpty ?? true),
-              decoration: const InputDecoration(
-                labelText: 'Phone *',
-                prefixIcon: Icon(Icons.call_outlined),
-              ),
-              validator: (v) => PhoneUtils.isValid(v ?? '')
-                  ? null
-                  : 'Enter a valid phone number',
+              textInputAction: TextInputAction.next,
             ),
             gap,
             TextFormField(
               controller: _name,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(
-                labelText: 'Full name *',
-                prefixIcon: Icon(Icons.person_outline_rounded),
+              decoration: InputDecoration(
+                labelText: context.l10n.fullName2,
+                prefixIcon: const Icon(Icons.person_outline_rounded),
               ),
               validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  (v == null || v.trim().isEmpty) ? context.l10n.requiredLabel : null,
             ),
             gap,
             TextFormField(
               controller: _email,
               keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.mail_outline_rounded),
+              decoration: InputDecoration(
+                labelText: context.l10n.email,
+                prefixIcon: const Icon(Icons.mail_outline_rounded),
               ),
               validator: (v) {
                 final value = v?.trim() ?? '';
                 if (value.isEmpty) return null;
                 return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)
                     ? null
-                    : 'Invalid email';
+                    : context.l10n.invalidEmail;
               },
             ),
             gap,
@@ -205,14 +203,14 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
                         initialDate: _birthday ?? DateTime(now.year - 30),
                         firstDate: DateTime(1920),
                         lastDate: now,
-                        helpText: 'Birthday',
+                        helpText: context.l10n.birthday2,
                       );
                       if (picked != null) setState(() => _birthday = picked);
                     },
                     icon: const Icon(Icons.cake_outlined),
                     label: Text(
                       _birthday == null
-                          ? 'Add birthday'
+                          ? context.l10n.addBirthday
                           : Formatters.dayShort(_birthday!),
                     ),
                   ),
@@ -227,7 +225,7 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
                           ? context.palette.warning
                           : context.palette.textMuted,
                     ),
-                    label: const Text('VIP guest'),
+                    label: Text(context.l10n.vipGuest),
                     selected: _vip,
                     showCheckmark: false,
                     onSelected: (v) => setState(() => _vip = v),
@@ -236,7 +234,7 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
               ],
             ),
             const SizedBox(height: AppSpacing.lg),
-            Text('Tags', style: context.text.titleSmall),
+            Text(context.l10n.tags, style: context.text.titleSmall),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
@@ -254,13 +252,13 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
                   ),
                 ActionChip(
                   avatar: const Icon(Icons.add_rounded, size: 18),
-                  label: const Text('Custom'),
+                  label: Text(context.l10n.custom),
                   onPressed: () async {
                     final tag = await showTextPrompt(
                       context,
-                      title: 'Add tag',
-                      confirmLabel: 'Add',
-                      validator: (v) => v.trim().isEmpty ? 'Required' : null,
+                      title: context.l10n.addTag,
+                      confirmLabel: context.l10n.add,
+                      validator: (v) => v.trim().isEmpty ? context.l10n.requiredLabel : null,
                     );
                     if (tag != null) setState(() => _tags = {..._tags, tag});
                   },
@@ -272,8 +270,8 @@ class _CustomerFormSheetState extends ConsumerState<CustomerFormSheet> {
               controller: _notes,
               minLines: 2,
               maxLines: 4,
-              decoration: const InputDecoration(
-                labelText: 'Notes (allergies, preferences…)',
+              decoration: InputDecoration(
+                labelText: context.l10n.notesAllergiesPreferences,
                 alignLabelWithHint: true,
               ),
             ),

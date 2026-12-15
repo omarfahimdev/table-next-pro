@@ -79,9 +79,9 @@ class _TableDetailsPanelState extends ConsumerState<TableDetailsPanel> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Table ${t.label}', style: context.text.titleLarge),
+                  Text(context.l10n.table2(t.label), style: context.text.titleLarge),
                   Text(
-                    '${t.seats} seats · ${t.tableShape.label}',
+                    context.l10n.msg6(context.l10n.seatsCount(t.seats), t.tableShape.label),
                     style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
                   ),
                 ],
@@ -93,7 +93,7 @@ class _TableDetailsPanelState extends ConsumerState<TableDetailsPanel> {
         ),
         const SizedBox(height: AppSpacing.md),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: StatusBadge(label: live.status.label, color: color),
         ),
         const SizedBox(height: AppSpacing.lg),
@@ -102,11 +102,11 @@ class _TableDetailsPanelState extends ConsumerState<TableDetailsPanel> {
         if (live.bill != null) ...[
           _InfoCard(
             icon: Icons.receipt_long_rounded,
-            title: 'Bill #${live.bill!.billNumber}',
+            title: context.l10n.bill(live.bill!.billNumber),
             lines: [
-              '${live.bill!.itemCount} items · ${live.bill!.guests} guests',
+              context.l10n.msg2(context.l10n.itemsCount(live.bill!.itemCount), context.l10n.guestsCount(live.bill!.guests)),
               if (live.bill!.createdAt != null)
-                'Opened ${Formatters.timeAgo(live.bill!.createdAt!)} by ${live.bill!.openedByName}',
+                context.l10n.openedBy(Formatters.timeAgo(live.bill!.createdAt!), live.bill!.openedByName),
               if (live.bill!.customerName.isNotEmpty) live.bill!.customerName,
             ],
             trailing: business?.money(live.bill!.totals.total),
@@ -115,13 +115,13 @@ class _TableDetailsPanelState extends ConsumerState<TableDetailsPanel> {
           FilledButton.icon(
             onPressed: () => context.go(AppRoutes.bill(live.bill!.id)),
             icon: const Icon(Icons.point_of_sale_rounded),
-            label: const Text('Open bill'),
+            label: Text(context.l10n.openBill),
           ),
         ] else if (live.currentReservation?.status == ReservationStatus.seated) ...[
           _ReservationTile(reservation: live.currentReservation!),
           const SizedBox(height: AppSpacing.md),
           LoadingButton(
-            label: 'Start bill',
+            label: context.l10n.startBill,
             icon: Icons.point_of_sale_rounded,
             loading: _busy,
             onPressed: () => _run(() async {
@@ -132,12 +132,14 @@ class _TableDetailsPanelState extends ConsumerState<TableDetailsPanel> {
         ] else ...[
           // Available / reserved
           if (live.status == TableStatus.reserved && live.currentReservation != null) ...[
-            Text('Arriving soon', style: context.text.titleSmall),
+            Text(context.l10n.arrivingSoon, style: context.text.titleSmall),
             const SizedBox(height: AppSpacing.sm),
             _ReservationTile(reservation: live.currentReservation!),
             const SizedBox(height: AppSpacing.md),
             LoadingButton(
-              label: 'Seat ${live.currentReservation!.customerName.split(' ').first}',
+              label: context.l10n.seatGuestName(
+                live.currentReservation!.customerName.split(' ').first,
+              ),
               icon: Icons.event_seat_rounded,
               loading: _busy,
               onPressed: () => _run(() async {
@@ -147,13 +149,13 @@ class _TableDetailsPanelState extends ConsumerState<TableDetailsPanel> {
             ),
             const SizedBox(height: AppSpacing.xl),
           ],
-          Text('Walk-in', style: context.text.titleSmall),
+          Text(context.l10n.walkIn, style: context.text.titleSmall),
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  'Guests',
+                  context.l10n.guests,
                   style: context.text.bodyMedium?.copyWith(color: context.palette.textMuted),
                 ),
               ),
@@ -167,7 +169,7 @@ class _TableDetailsPanelState extends ConsumerState<TableDetailsPanel> {
           ),
           const SizedBox(height: AppSpacing.md),
           LoadingButton(
-            label: 'Seat walk-in & start bill',
+            label: context.l10n.seatWalkInStartBill,
             icon: Icons.directions_walk_rounded,
             loading: _busy,
             tonal: live.status == TableStatus.reserved,
@@ -181,14 +183,14 @@ class _TableDetailsPanelState extends ConsumerState<TableDetailsPanel> {
         OutlinedButton.icon(
           onPressed: () => context.go(AppRoutes.newReservationWith(tableId: t.id)),
           icon: const Icon(Icons.event_available_rounded),
-          label: const Text('New reservation'),
+          label: Text(context.l10n.newReservation),
         ),
         const SizedBox(height: AppSpacing.xl),
-        Text("Today's bookings", style: context.text.titleSmall),
+        Text(context.l10n.todaySBookings, style: context.text.titleSmall),
         const SizedBox(height: AppSpacing.sm),
         if (live.upcoming.isEmpty)
           Text(
-            'No more reservations today.',
+            context.l10n.noMoreReservationsToday,
             style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
           )
         else
@@ -285,7 +287,7 @@ class _ReservationTile extends StatelessWidget {
                   children: [
                     Text(r.customerName, style: context.text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                     Text(
-                      '${r.partySize} guests · ${r.status.label}',
+                      context.l10n.msg7(context.l10n.guestsCount(r.partySize), r.status.label),
                       style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
                     ),
                   ],

@@ -261,7 +261,7 @@ class StructureView extends StatelessWidget {
         ),
         padding: const EdgeInsets.all(6),
         child: Align(
-          alignment: isZone ? Alignment.topLeft : Alignment.center,
+          alignment: isZone ? AlignmentDirectional.topStart : Alignment.center,
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: isZone

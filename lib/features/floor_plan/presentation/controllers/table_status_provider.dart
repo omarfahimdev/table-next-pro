@@ -4,16 +4,20 @@ import '../../../billing/domain/entities/bill.dart';
 import '../../../billing/presentation/controllers/billing_providers.dart';
 import '../../../reservations/domain/entities/reservation.dart';
 import '../../../reservations/presentation/controllers/reservation_providers.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'table_status_provider.g.dart';
 
 enum TableStatus {
-  available('Available'),
-  reserved('Reserved soon'),
-  occupied('Occupied');
+  available,
+  reserved,
+  occupied;
+  String get label => switch (this) {
+    TableStatus.available => appL10n.available,
+    TableStatus.reserved => appL10n.reservedSoon,
+    TableStatus.occupied => appL10n.occupied,
+  };
 
-  const TableStatus(this.label);
-  final String label;
 }
 
 /// Live state of a single table.

@@ -10,6 +10,7 @@ import '../../auth/domain/repositories/user_repository.dart';
 import '../../business/data/repositories/business_repository_impl.dart';
 import '../../business/domain/entities/business.dart';
 import '../../business/domain/repositories/business_repository.dart';
+import '../../../core/l10n/app_l10n.dart';
 
 /// Platform-level operations available only to a super admin.
 class AdminService {
@@ -61,9 +62,7 @@ class AdminService {
       if (user.active) break;
     }
     if (owner == null) {
-      throw const NotFoundException(
-        'No owner account was found for this restaurant.',
-      );
+      throw NotFoundException(appL10n.noOwnerAccountWasFoundFor);
     }
     await _users.updateUser(owner, newPin: newPin);
   }

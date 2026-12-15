@@ -7,6 +7,7 @@ import '../../../reservations/data/repositories/reservation_repository_impl.dart
 import '../../../reservations/domain/entities/reservation.dart';
 import '../../data/repositories/bill_repository_impl.dart';
 import '../../domain/entities/bill.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'bill_actions.g.dart';
 
@@ -29,10 +30,10 @@ class BillActions {
     final business = _ref.read(currentBusinessProvider);
     final user = _ref.read(currentUserProvider);
     if (business == null || user == null) {
-      throw const AuthenticationException('Session expired. Unlock again.');
+      throw AuthenticationException(appL10n.sessionExpiredUnlockAgain);
     }
     if (type == OrderType.dineIn && tables.isEmpty && reservation == null) {
-      throw const ValidationException('Select at least one table for dine-in.');
+      throw ValidationException(appL10n.selectAtLeastOneTableFor);
     }
 
     final bill = await _ref.read(billRepositoryProvider).open(

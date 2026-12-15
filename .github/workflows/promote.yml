@@ -1,0 +1,110 @@
+# Manual promotion of an ALREADY BUILT release to closed testing or production.
+# Nothing is rebuilt: the signed AAB attached to the tag's GitHub Release (the exact
+# bytes testers ran on internal) is uploaded to the destination track.
+#
+#   internal --(this workflow)--> alpha (closed testing) --(this workflow)--> production
+#
+# Raising, halting or completing a staged rollout is done in Play Console
+# (Release > Production > Release dashboard).
+# Runs only from main, so only reviewed workflow code touches the Play credentials.
+name: promote
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to promote, e.g. v1.0.0+2"
+        type: string
+        required: true
+      track:
+        description: "Destination track (alpha = closed testing)"
+        type: choice
+        default: alpha
+        options: [alpha, production]
+      status:
+        description: "completed = everyone on the track now. inProgress = staged rollout (production). draft = create but do not roll out."
+        type: choice
+        default: inProgress
+        options: [inProgress, completed, draft]
+      user_fraction:
+        description: "Staged rollout fraction for status=inProgress, e.g. 0.05 = 5%"
+        type: string
+        default: '0.05'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+env:
+  PACKAGE_NAME: com.omarfahim.tablenextpro
+
+jobs:
+  promote:
+    name: Promote ${{ inputs.tag }} to ${{ inputs.track }}
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # production needs the reviewer approval configured on the environment
+    environment: ${{ inputs.track == 'production' && 'play-production' || 'play-closed' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Contract: inputs are sane for this track"
+        env:
+          TRACK: ${{ inputs.track }}
+          STATUS: ${{ inputs.status }}
+          FRACTION: ${{ inputs.user_fraction }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          case "$TAG" in
+            v[0-9]*.[0-9]*.[0-9]*+[0-9]*) ;;
+            *) echo "::error::tag must look like v1.2.3+4 (got '$TAG')"; exit 1 ;;
+          esac
+          if [ "$STATUS" = inProgress ]; then
+            python3 -c "import sys; f=float(sys.argv[1]); sys.exit(0 if 0 < f < 1 else 1)" "$FRACTION" \
+              || { echo "::error::user_fraction must be between 0 and 1 (exclusive) for a staged rollout; use status=completed for 100%."; exit 1; }
+          fi
+          if [ "$TRACK" = production ] && [ "$STATUS" = completed ]; then
+            echo "::warning::Releasing to 100% of production users at once (no staged rollout)."
+          fi
+
+      - name: Download the built bundle from the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p dist
+          gh release download "$TAG" --pattern '*.aab' --pattern 'mapping.txt' --dir dist
+          ls -l dist
+          test "$(ls dist/*.aab | wc -l)" -eq 1 || { echo "::error::Expected exactly one .aab on release $TAG"; exit 1; }
+          echo "AAB=$(ls dist/*.aab)" >> "$GITHUB_ENV"
+          if [ -f dist/mapping.txt ]; then echo "MAPPING=dist/mapping.txt" >> "$GITHUB_ENV"; else echo "MAPPING=" >> "$GITHUB_ENV"; fi
+
+      - name: Restore Play service account key
+        env:
+          PLAY_STORE_JSON_KEY_BASE64: ${{ secrets.PLAY_STORE_JSON_KEY_BASE64 }}
+        run: |
+          umask 077
+          printf '%s' "$PLAY_STORE_JSON_KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/play-service-account.json"
+          jq empty "$RUNNER_TEMP/play-service-account.json"
+
+      - name: Upload to Google Play
+        # VERIFY: confirm the current major of this third-party action, then
+        # pin it to a full commit SHA. It receives the service-account key.
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: ${{ runner.temp }}/play-service-account.json
+          packageName: ${{ env.PACKAGE_NAME }}
+          releaseFiles: ${{ env.AAB }}
+          releaseName: ${{ inputs.tag }}
+          track: ${{ inputs.track }}
+          status: ${{ inputs.status }}
+          userFraction: ${{ inputs.status == 'inProgress' && inputs.user_fraction || '' }}
+          mappingFile: ${{ env.MAPPING }}
+
+      - name: Remove service account key from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/play-service-account.json"

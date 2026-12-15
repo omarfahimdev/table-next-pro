@@ -1,37 +1,58 @@
+import '../../../../core/l10n/app_l10n.dart';
+
 /// What a floor element represents.
 enum ElementKind { table, structure }
 
 /// Table footprint.
 enum TableShape {
-  round('Round'),
-  rectangle('Rectangle'),
-  square('Square');
+  round,
+  rectangle,
+  square;
+  String get label => switch (this) {
+    TableShape.round => appL10n.round,
+    TableShape.rectangle => appL10n.rectangle,
+    TableShape.square => appL10n.square,
+  };
 
-  const TableShape(this.label);
-  final String label;
 }
 
 /// Non-seating structures used to describe the restaurant layout.
 enum StructureType {
-  kitchen('Kitchen', 220, 160),
-  bar('Bar counter', 240, 70),
-  register('Register', 120, 70),
-  hostStand('Host stand', 96, 60),
-  entrance('Entrance', 130, 24),
-  restroom('Restroom', 120, 100),
-  stage('Stage', 260, 140),
-  buffet('Buffet', 220, 70),
-  storage('Storage', 140, 100),
-  stairs('Stairs', 110, 120),
-  wall('Wall', 260, 12),
-  window('Window', 200, 10),
-  pillar('Pillar', 40, 40),
-  plant('Plant', 48, 48),
-  zone('Zone / Area', 320, 220);
+  kitchen(220, 160),
+  bar(240, 70),
+  register(120, 70),
+  hostStand(96, 60),
+  entrance(130, 24),
+  restroom(120, 100),
+  stage(260, 140),
+  buffet(220, 70),
+  storage(140, 100),
+  stairs(110, 120),
+  wall(260, 12),
+  window(200, 10),
+  pillar(40, 40),
+  plant(48, 48),
+  zone(320, 220);
+  String get label => switch (this) {
+    StructureType.kitchen => appL10n.kitchen,
+    StructureType.bar => appL10n.barCounter,
+    StructureType.register => appL10n.register,
+    StructureType.hostStand => appL10n.hostStand,
+    StructureType.entrance => appL10n.entrance,
+    StructureType.restroom => appL10n.restroom,
+    StructureType.stage => appL10n.stage,
+    StructureType.buffet => appL10n.buffet,
+    StructureType.storage => appL10n.storage,
+    StructureType.stairs => appL10n.stairs,
+    StructureType.wall => appL10n.wall,
+    StructureType.window => appL10n.window,
+    StructureType.pillar => appL10n.pillar,
+    StructureType.plant => appL10n.plant,
+    StructureType.zone => appL10n.zoneArea,
+  };
 
-  const StructureType(this.label, this.defaultWidth, this.defaultHeight);
 
-  final String label;
+  const StructureType(this.defaultWidth, this.defaultHeight);
   final double defaultWidth;
   final double defaultHeight;
 

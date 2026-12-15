@@ -12,6 +12,7 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/formatters.dart';
 import '../controllers/session_controller.dart';
 import '../widgets/pin_pad.dart';
+import '../../../../core/widgets/language_menu_button.dart';
 
 /// PIN lock screen. Any active staff member of the linked business can
 /// unlock with their own PIN; the PIN is verified against Firestore.
@@ -83,7 +84,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     final shortScreen = MediaQuery.sizeOf(context).height < 700;
 
     return Scaffold(
-      body: Container(
+      body: Stack(
+        children: [
+          Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -145,8 +148,8 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     isAdmin
-                        ? 'Super admin · Enter your ${AppConfig.pinLength}-digit PIN'
-                        : 'Enter your ${AppConfig.pinLength}-digit PIN',
+                        ? context.l10n.superAdminEnterYourDigitPin(AppConfig.pinLength)
+                        : context.l10n.enterYourDigitPin(AppConfig.pinLength),
                     style: context.text.bodyMedium?.copyWith(
                       color: context.palette.textMuted,
                     ),
@@ -191,6 +194,17 @@ class _LockScreenState extends ConsumerState<LockScreen> {
             ),
           ),
         ),
+      ),
+          const SafeArea(
+            child: Align(
+              alignment: AlignmentDirectional.topEnd,
+              child: Padding(
+                padding: EdgeInsets.all(AppSpacing.sm),
+                child: LanguageMenuButton(),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -46,11 +46,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     if (!active) {
       final ok = await showConfirmDialog(
         context,
-        title: 'Suspend ${business.name}?',
+        title: context.l10n.suspend(business.name),
         message:
-            'Staff at this restaurant will not be able to unlock their device '
-            'until it is enabled again. No data is deleted.',
-        confirmLabel: 'Suspend',
+            context.l10n.staffAtThisRestaurantWillNot,
+        confirmLabel: context.l10n.suspend2,
         destructive: true,
       );
       if (!ok || !mounted) return;
@@ -61,7 +60,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           .setActive(business.id, active: active);
       if (mounted) {
         context.showSnack(
-          active ? '${business.name} enabled' : '${business.name} suspended',
+          active
+              ? context.l10n.restaurantEnabled(business.name)
+              : context.l10n.restaurantSuspended(business.name),
         );
       }
     } catch (e) {
@@ -77,7 +78,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     if (updated == null || !mounted) return;
     try {
       await ref.read(adminServiceProvider).updateAccess(updated);
-      if (mounted) context.showSnack('Access updated for ${business.name}');
+      if (mounted) context.showSnack(context.l10n.accessUpdatedFor(business.name));
     } catch (e) {
       if (mounted) context.showError(e);
     }
@@ -93,7 +94,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       await ref
           .read(adminServiceProvider)
           .resetOwnerPin(business.id, newPin: pin);
-      if (mounted) context.showSnack('Owner PIN updated');
+      if (mounted) context.showSnack(context.l10n.ownerPinUpdated);
     } catch (e) {
       if (mounted) context.showError(e);
     }
@@ -104,14 +105,14 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     if (user == null) return;
     final pin = await showNewPinDialog(
       context,
-      title: 'Change my PIN',
-      message: 'This is the PIN you use to unlock this super admin device.',
-      confirmLabel: 'Update PIN',
+      title: context.l10n.changeMyPin,
+      message: context.l10n.thisIsThePinYouUse,
+      confirmLabel: context.l10n.updatePin,
     );
     if (pin == null || !mounted) return;
     try {
       await ref.read(userRepositoryProvider).updateUser(user, newPin: pin);
-      if (mounted) context.showSnack('Super admin PIN updated');
+      if (mounted) context.showSnack(context.l10n.superAdminPinUpdated);
     } catch (e) {
       if (mounted) context.showError(e);
     }
@@ -120,11 +121,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   Future<void> _signOut() async {
     final ok = await showConfirmDialog(
       context,
-      title: 'Sign out of the platform?',
+      title: context.l10n.signOutOfThePlatform,
       message:
-          'This device will be unlinked from your super admin account. '
-          'You can sign in again with your username and PIN.',
-      confirmLabel: 'Sign out',
+          context.l10n.thisDeviceWillBeUnlinkedFrom,
+      confirmLabel: context.l10n.signOut,
       destructive: true,
     );
     if (ok) {
@@ -142,7 +142,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: EdgeInsets.fromLTRB(
+          padding: EdgeInsetsDirectional.fromSTEB(
             padding.left,
             padding.top,
             padding.right,
@@ -155,24 +155,24 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   PageHeader(
-                    title: 'Restaurants',
+                    title: context.l10n.restaurants,
                     subtitle: user == null
-                        ? 'Platform administration'
-                        : 'Signed in as ${user.name} · Super Admin',
+                        ? context.l10n.platformAdministration
+                        : context.l10n.signedInAsSuperAdmin(user.name),
                     actions: [
                       IconButton.outlined(
-                        tooltip: 'Change my PIN',
+                        tooltip: context.l10n.changeMyPin,
                         onPressed: _changePin,
                         icon: const Icon(Icons.pin_outlined),
                       ),
                       IconButton.filledTonal(
-                        tooltip: 'Lock screen',
+                        tooltip: context.l10n.lockScreen,
                         onPressed: () =>
                             ref.read(sessionControllerProvider.notifier).lock(),
                         icon: const Icon(Icons.lock_rounded),
                       ),
                       IconButton.outlined(
-                        tooltip: 'Sign out',
+                        tooltip: context.l10n.signOut,
                         onPressed: _signOut,
                         icon: const Icon(Icons.logout_rounded),
                       ),
@@ -180,7 +180,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         onPressed: () =>
                             context.push(AppRoutes.adminNewRestaurant),
                         icon: const Icon(Icons.add_business_rounded),
-                        label: const Text('New restaurant'),
+                        label: Text(context.l10n.newRestaurant),
                       ),
                     ],
                   ),
@@ -189,12 +189,12 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     controller: _search,
                     onChanged: (v) => setState(() => _query = v.trim()),
                     decoration: InputDecoration(
-                      hintText: 'Search by name, phone or address',
+                      hintText: context.l10n.searchByNamePhoneOrAddress,
                       prefixIcon: const Icon(Icons.search_rounded),
                       suffixIcon: _query.isEmpty
                           ? null
                           : IconButton(
-                              tooltip: 'Clear',
+                              tooltip: context.l10n.clear,
                               onPressed: () {
                                 _search.clear();
                                 setState(() => _query = '');
@@ -234,8 +234,16 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(
-                            '${all.length} restaurants · $active active'
-                            '${filtered.length == all.length ? '' : ' · ${filtered.length} shown'}',
+                            filtered.length == all.length
+                                ? context.l10n.adminRestaurantsSummary(
+                                    context.l10n.restaurantsCount(all.length),
+                                    active,
+                                  )
+                                : context.l10n.adminRestaurantsShownSummary(
+                                    context.l10n.restaurantsCount(all.length),
+                                    active,
+                                    filtered.length,
+                                  ),
                             style: context.text.bodySmall?.copyWith(
                               color: context.palette.textMuted,
                             ),
@@ -246,7 +254,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                               child: Padding(
                                 padding: const EdgeInsets.all(AppSpacing.lg),
                                 child: Text(
-                                  'No restaurant matches "$_query".',
+                                  context.l10n.noRestaurantMatches(_query),
                                   style: context.text.bodyMedium,
                                 ),
                               ),
@@ -337,7 +345,7 @@ class _RestaurantTile extends StatelessWidget {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         StatusBadge(
-                          label: business.active ? 'Active' : 'Suspended',
+                          label: business.active ? context.l10n.active : context.l10n.suspended,
                           color: business.active
                               ? context.palette.success
                               : context.palette.danger,
@@ -357,10 +365,20 @@ class _RestaurantTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Layout ${business.ownerCanEditLayout ? 'on' : 'off'}'
-                      ' · ${_limit(business.maxFloors, 'floor')}'
-                      ' · Menu ${business.ownerCanManageMenu ? 'on' : 'off'}'
-                      ' · ${_limit(business.maxCustomers, 'customer')}',
+                      context.l10n.adminAccessSummary(
+                        business.ownerCanEditLayout
+                            ? context.l10n.stateOn
+                            : context.l10n.stateOff,
+                        business.maxFloors == 0
+                            ? context.l10n.unlimitedFloors
+                            : context.l10n.floorsCount(business.maxFloors),
+                        business.ownerCanManageMenu
+                            ? context.l10n.stateOn
+                            : context.l10n.stateOff,
+                        business.maxCustomers == 0
+                            ? context.l10n.unlimitedCustomers
+                            : context.l10n.customersCount(business.maxCustomers),
+                      ),
                       style: context.text.labelSmall?.copyWith(color: muted),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -371,7 +389,7 @@ class _RestaurantTile extends StatelessWidget {
               const SizedBox(width: AppSpacing.md),
               Switch(value: business.active, onChanged: onToggleActive),
               PopupMenuButton<String>(
-                tooltip: 'More',
+                tooltip: context.l10n.more,
                 onSelected: (value) {
                   switch (value) {
                     case 'open':
@@ -382,14 +400,14 @@ class _RestaurantTile extends StatelessWidget {
                       onResetPin();
                   }
                 },
-                itemBuilder: (_) => const [
+                itemBuilder: (_) => [
                   PopupMenuItem(
                     value: 'open',
                     child: ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: Icon(Icons.open_in_new_rounded),
-                      title: Text('Open dashboard'),
+                      leading: const Icon(Icons.open_in_new_rounded),
+                      title: Text(context.l10n.openDashboard),
                     ),
                   ),
                   PopupMenuItem(
@@ -397,8 +415,8 @@ class _RestaurantTile extends StatelessWidget {
                     child: ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: Icon(Icons.tune_rounded),
-                      title: Text('Access & limits'),
+                      leading: const Icon(Icons.tune_rounded),
+                      title: Text(context.l10n.accessLimits),
                     ),
                   ),
                   PopupMenuItem(
@@ -406,8 +424,8 @@ class _RestaurantTile extends StatelessWidget {
                     child: ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: Icon(Icons.pin_outlined),
-                      title: Text('Reset owner PIN'),
+                      leading: const Icon(Icons.pin_outlined),
+                      title: Text(context.l10n.resetOwnerPin),
                     ),
                   ),
                 ],
@@ -419,10 +437,6 @@ class _RestaurantTile extends StatelessWidget {
     );
   }
 }
-
-String _limit(int value, String noun) => value == 0
-    ? 'Unlimited $noun${noun.endsWith('s') ? '' : 's'}'
-    : '$value $noun${value == 1 ? '' : 's'}';
 
 class _EmptyCard extends StatelessWidget {
   const _EmptyCard({required this.onCreate});
@@ -442,10 +456,10 @@ class _EmptyCard extends StatelessWidget {
               color: context.palette.textMuted,
             ),
             const SizedBox(height: AppSpacing.md),
-            Text('No restaurants yet', style: context.text.titleLarge),
+            Text(context.l10n.noRestaurantsYet, style: context.text.titleLarge),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Create the first restaurant and its owner account.',
+              context.l10n.createTheFirstRestaurantAndIts,
               textAlign: TextAlign.center,
               style: context.text.bodyMedium?.copyWith(
                 color: context.palette.textMuted,
@@ -455,7 +469,7 @@ class _EmptyCard extends StatelessWidget {
             FilledButton.icon(
               onPressed: onCreate,
               icon: const Icon(Icons.add_business_rounded),
-              label: const Text('New restaurant'),
+              label: Text(context.l10n.newRestaurant),
             ),
           ],
         ),
@@ -478,7 +492,7 @@ class _ErrorCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Could not load restaurants', style: context.text.titleMedium),
+            Text(context.l10n.couldNotLoadRestaurants, style: context.text.titleMedium),
             const SizedBox(height: AppSpacing.xs),
             Text(
               message,
@@ -490,7 +504,7 @@ class _ErrorCard extends StatelessWidget {
             FilledButton.tonalIcon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Retry'),
+              label: Text(context.l10n.retry),
             ),
           ],
         ),

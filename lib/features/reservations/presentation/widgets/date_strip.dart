@@ -26,7 +26,7 @@ class DateStrip extends StatelessWidget {
     final nav = Row(
       children: [
         IconButton.outlined(
-          tooltip: 'Previous day',
+          tooltip: context.l10n.previousDay,
           onPressed: () => onChanged(selected.subtract(const Duration(days: 1))),
           icon: const Icon(Icons.chevron_left_rounded),
         ),
@@ -59,11 +59,11 @@ class DateStrip extends StatelessWidget {
         ),
         const SizedBox(width: AppSpacing.sm),
         if (!isToday) ...[
-          TextButton(onPressed: () => onChanged(today), child: const Text('Today')),
+          TextButton(onPressed: () => onChanged(today), child: Text(context.l10n.today)),
           const SizedBox(width: AppSpacing.xs),
         ],
         IconButton.outlined(
-          tooltip: 'Next day',
+          tooltip: context.l10n.nextDay,
           onPressed: () => onChanged(selected.add(const Duration(days: 1))),
           icon: const Icon(Icons.chevron_right_rounded),
         ),

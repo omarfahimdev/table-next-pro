@@ -75,7 +75,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
 
   Future<void> _settle() async {
     if (_paid + 0.009 < _total) {
-      context.showSnack('Payments do not cover the total yet.', error: true);
+      context.showSnack(context.l10n.paymentsDoNotCoverTheTotal, error: true);
       return;
     }
     setState(() => _saving = true);
@@ -106,12 +106,12 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
     final covered = _paid + 0.009 >= _total;
 
     return SheetScaffold(
-      title: 'Take payment',
-      subtitle: 'Bill #${widget.bill.billNumber} · ${widget.bill.title}',
+      title: context.l10n.takePayment,
+      subtitle: context.l10n.bill2(widget.bill.billNumber, widget.bill.title),
       actions: [
-        OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: Text(context.l10n.cancel)),
         LoadingButton(
-          label: covered ? 'Complete · ${money(_total)}' : 'Remaining ${money(_remaining)}',
+          label: covered ? context.l10n.complete(money(_total)) : context.l10n.remaining(money(_remaining)),
           icon: Icons.check_circle_rounded,
           loading: _saving,
           onPressed: covered ? _settle : null,
@@ -132,7 +132,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Amount due', style: context.text.labelLarge?.copyWith(color: context.palette.textMuted)),
+                      Text(context.l10n.amountDue, style: context.text.labelLarge?.copyWith(color: context.palette.textMuted)),
                       Text(
                         money(_total),
                         style: context.text.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
@@ -144,7 +144,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('Change', style: context.text.labelLarge?.copyWith(color: context.palette.textMuted)),
+                      Text(context.l10n.change, style: context.text.labelLarge?.copyWith(color: context.palette.textMuted)),
                       Text(
                         money(_change),
                         style: context.text.titleLarge?.copyWith(
@@ -169,7 +169,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
             const SizedBox(height: AppSpacing.md),
           ],
           if (_lines.first.method == PaymentMethod.cash) ...[
-            Text('Quick cash', style: context.text.labelLarge),
+            Text(context.l10n.quickCash, style: context.text.labelLarge),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
@@ -177,7 +177,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
               children: [
                 for (final v in _quickCash())
                   ActionChip(
-                    label: Text(v == _total ? 'Exact' : money(v)),
+                    label: Text(v == _total ? context.l10n.exact : money(v)),
                     onPressed: () => setState(() => _lines.first.controller.text = v.toStringAsFixed(2)),
                   ),
               ],
@@ -185,11 +185,11 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
             const SizedBox(height: AppSpacing.md),
           ],
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               onPressed: _addLine,
               icon: const Icon(Icons.call_split_rounded),
-              label: const Text('Split payment'),
+              label: Text(context.l10n.splitPayment),
             ),
           ),
         ],
@@ -255,7 +255,7 @@ class _PaymentLineEditor extends StatelessWidget {
                   controller: line.controller,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}'))],
-                  decoration: const InputDecoration(labelText: 'Amount', isDense: true),
+                  decoration: InputDecoration(labelText: context.l10n.amount2, isDense: true),
                   onChanged: (_) => onChanged(),
                 ),
               ),
@@ -264,7 +264,7 @@ class _PaymentLineEditor extends StatelessWidget {
                 Expanded(
                   child: TextField(
                     controller: line.reference,
-                    decoration: const InputDecoration(labelText: 'Reference / TrxID', isDense: true),
+                    decoration: InputDecoration(labelText: context.l10n.referenceTrxid, isDense: true),
                   ),
                 ),
               ],

@@ -87,14 +87,14 @@ class ErrorState extends StatelessWidget {
     final isOffline = mapToAppException(error) is NetworkException;
     return EmptyState(
       icon: isOffline ? Icons.wifi_off_rounded : Icons.error_outline_rounded,
-      title: isOffline ? 'You are offline' : 'Something went wrong',
+      title: isOffline ? context.l10n.youAreOffline : context.l10n.somethingWentWrong,
       message: errorMessageOf(error),
       action: onRetry == null
           ? null
           : OutlinedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Try again'),
+              label: Text(context.l10n.tryAgain),
             ),
     );
   }

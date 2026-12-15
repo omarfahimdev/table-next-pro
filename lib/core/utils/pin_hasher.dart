@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 
 import '../config/app_config.dart';
+import '../l10n/app_l10n.dart';
 
 /// Hashes staff PINs before they are stored in Firestore.
 ///
@@ -34,16 +35,16 @@ abstract final class PinHasher {
   /// Returns a validation message, or null when the PIN is acceptable.
   static String? validate(String pin) {
     if (pin.length != AppConfig.pinLength) {
-      return 'PIN must be ${AppConfig.pinLength} digits';
+      return appL10n.pinMustBeDigits(AppConfig.pinLength);
     }
     if (!RegExp(r'^\d+$').hasMatch(pin)) return 'PIN must contain digits only';
     if (RegExp(r'^(\d)\1+$').hasMatch(pin)) {
-      return 'PIN cannot be the same digit repeated';
+      return appL10n.pinCannotBeTheSameDigit;
     }
     const sequences = '0123456789012';
     const reversed = '9876543210987';
     if (sequences.contains(pin) || reversed.contains(pin)) {
-      return 'PIN cannot be a simple sequence';
+      return appL10n.pinCannotBeASimpleSequence;
     }
     return null;
   }

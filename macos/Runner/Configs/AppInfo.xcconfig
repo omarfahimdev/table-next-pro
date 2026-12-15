@@ -8,7 +8,7 @@
 PRODUCT_NAME = table_next_pro
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.omarfahim.tableNextPro
+PRODUCT_BUNDLE_IDENTIFIER = com.omarfahim.tablenextpro
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 com.omarfahim. All rights reserved.

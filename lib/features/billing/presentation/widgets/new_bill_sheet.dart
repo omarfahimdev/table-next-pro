@@ -68,11 +68,11 @@ class _NewBillSheetState extends ConsumerState<NewBillSheet> {
     final busy = {for (final b in openBills) ...b.tableIds};
 
     return SheetScaffold(
-      title: 'New bill',
+      title: context.l10n.newBill,
       actions: [
-        OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: Text(context.l10n.cancel)),
         LoadingButton(
-          label: 'Start bill',
+          label: context.l10n.startBill,
           icon: Icons.point_of_sale_rounded,
           loading: _saving,
           onPressed: _type == OrderType.dineIn && _tableIds.isEmpty ? null : () => _create(tables),
@@ -82,21 +82,21 @@ class _NewBillSheetState extends ConsumerState<NewBillSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SegmentedButton<OrderType>(
-            segments: const [
-              ButtonSegment(value: OrderType.dineIn, icon: Icon(Icons.table_restaurant_rounded), label: Text('Dine-in')),
-              ButtonSegment(value: OrderType.takeaway, icon: Icon(Icons.takeout_dining_rounded), label: Text('Takeaway')),
-              ButtonSegment(value: OrderType.delivery, icon: Icon(Icons.delivery_dining_rounded), label: Text('Delivery')),
+            segments: [
+              ButtonSegment(value: OrderType.dineIn, icon: const Icon(Icons.table_restaurant_rounded), label: Text(context.l10n.dineIn)),
+              ButtonSegment(value: OrderType.takeaway, icon: const Icon(Icons.takeout_dining_rounded), label: Text(context.l10n.takeaway)),
+              ButtonSegment(value: OrderType.delivery, icon: const Icon(Icons.delivery_dining_rounded), label: Text(context.l10n.delivery)),
             ],
             selected: {_type},
             onSelectionChanged: (s) => setState(() => _type = s.first),
           ),
           const SizedBox(height: AppSpacing.lg),
           if (_type == OrderType.dineIn) ...[
-            Text('Tables', style: context.text.titleSmall),
+            Text(context.l10n.tables, style: context.text.titleSmall),
             const SizedBox(height: AppSpacing.sm),
             if (tables.isEmpty)
               Text(
-                'No tables configured yet — use the floor plan editor.',
+                context.l10n.noTablesConfiguredYetUseThe,
                 style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
               )
             else
@@ -111,7 +111,7 @@ class _NewBillSheetState extends ConsumerState<NewBillSheet> {
                       avatar: busy.contains(t.id)
                           ? Icon(Icons.restaurant_rounded, size: 16, color: context.palette.tableOccupied)
                           : null,
-                      tooltip: busy.contains(t.id) ? 'Has an open bill' : null,
+                      tooltip: busy.contains(t.id) ? context.l10n.hasAnOpenBill : null,
                       onSelected: busy.contains(t.id)
                           ? null
                           : (v) => setState(() => v ? _tableIds.add(t.id) : _tableIds.remove(t.id)),
@@ -122,14 +122,14 @@ class _NewBillSheetState extends ConsumerState<NewBillSheet> {
           ],
           Row(
             children: [
-              Expanded(child: Text('Guests', style: context.text.titleSmall)),
+              Expanded(child: Text(context.l10n.guests, style: context.text.titleSmall)),
               QuantityStepper(value: _guests, max: 200, onChanged: (v) => setState(() => _guests = v)),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
           CustomerAutocompleteField(
             controller: _phone,
-            label: 'Customer phone (optional)',
+            label: context.l10n.customerPhoneOptional,
             onSelected: (c) => setState(() => _customer = c),
             onChanged: (_) {
               if (_customer != null) setState(() => _customer = null);
@@ -142,7 +142,7 @@ class _NewBillSheetState extends ConsumerState<NewBillSheet> {
                 children: [
                   Icon(Icons.check_circle_rounded, size: 18, color: context.palette.success),
                   const SizedBox(width: AppSpacing.sm),
-                  Text('${_customer!.name} · ${_customer!.visitCount} visits'),
+                  Text(context.l10n.msg3(_customer!.name, context.l10n.visitsCount(_customer!.visitCount))),
                 ],
               ),
             ),

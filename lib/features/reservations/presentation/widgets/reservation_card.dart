@@ -12,6 +12,7 @@ import '../../../../core/widgets/common_widgets.dart';
 import '../../domain/entities/reservation.dart';
 import '../controllers/reservation_actions.dart';
 import 'reservation_status_style.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 /// Rich reservation row with quick status actions.
 class ReservationCard extends ConsumerWidget {
@@ -86,7 +87,7 @@ class ReservationCard extends ConsumerWidget {
                           ],
                           if (r.isLate) ...[
                             const SizedBox(width: 6),
-                            StatusBadge(label: 'Late', color: context.palette.danger, dense: true),
+                            StatusBadge(label: context.l10n.lateLabel, color: context.palette.danger, dense: true),
                           ],
                         ],
                       ),
@@ -117,7 +118,7 @@ class ReservationCard extends ConsumerWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(right: AppSpacing.sm),
+                padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -138,7 +139,7 @@ class ReservationCard extends ConsumerWidget {
                             child: Text(_actionLabel(primary)),
                           ),
                         PopupMenuButton<String>(
-                          tooltip: 'More',
+                          tooltip: context.l10n.more,
                           icon: const Icon(Icons.more_vert_rounded, size: 20),
                           onSelected: (v) {
                             if (v == 'call') {
@@ -162,22 +163,22 @@ class ReservationCard extends ConsumerWidget {
                                 ),
                               ),
                             if (next.isNotEmpty) const PopupMenuDivider(),
-                            const PopupMenuItem(
+                            PopupMenuItem(
                               value: 'call',
                               child: ListTile(
                                 dense: true,
                                 contentPadding: EdgeInsets.zero,
-                                leading: Icon(Icons.call_rounded),
-                                title: Text('Call guest'),
+                                leading: const Icon(Icons.call_rounded),
+                                title: Text(context.l10n.callGuest),
                               ),
                             ),
-                            const PopupMenuItem(
+                            PopupMenuItem(
                               value: 'edit',
                               child: ListTile(
                                 dense: true,
                                 contentPadding: EdgeInsets.zero,
-                                leading: Icon(Icons.edit_rounded),
-                                title: Text('Edit'),
+                                leading: const Icon(Icons.edit_rounded),
+                                title: Text(context.l10n.edit),
                               ),
                             ),
                           ],
@@ -195,12 +196,12 @@ class ReservationCard extends ConsumerWidget {
   }
 
   static String _actionLabel(ReservationStatus s) => switch (s) {
-        ReservationStatus.confirmed => 'Confirm',
-        ReservationStatus.seated => 'Seat',
-        ReservationStatus.completed => 'Complete',
-        ReservationStatus.cancelled => 'Cancel',
-        ReservationStatus.noShow => 'No-show',
-        ReservationStatus.pending => 'Pending',
+        ReservationStatus.confirmed => appL10n.confirm,
+        ReservationStatus.seated => appL10n.seat,
+        ReservationStatus.completed => appL10n.complete2,
+        ReservationStatus.cancelled => appL10n.cancel,
+        ReservationStatus.noShow => appL10n.noShow,
+        ReservationStatus.pending => appL10n.pending,
       };
 }
 

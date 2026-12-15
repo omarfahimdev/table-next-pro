@@ -1,0 +1,119 @@
+# CI gates. Each step enforces one named contract (see the `name:` of the step).
+# Reusable: release.yml calls this workflow so a tag can never ship past red gates.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # Pinned to the Flutter version the project is built with locally
+  # (.dart_tool/version). Bump in a dedicated PR, never implicitly.
+  FLUTTER_VERSION: '3.47.4'
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Resolve dependencies (lockfile is authoritative)
+        run: flutter pub get --enforce-lockfile
+
+      - name: "Contract: no signing material or service-account keys in git"
+        run: |
+          leaked=$(git ls-files | grep -Ei '(^|/)(key\.properties|[^/]*\.(jks|keystore|p12|p8|pfx)|service-account[^/]*\.json|[^/]*-firebase-adminsdk-[^/]*\.json)$' || true)
+          if [ -n "$leaked" ]; then
+            echo "::error::Signing material or service-account keys are tracked by git:"
+            echo "$leaked"
+            echo "::error::Remove them, rotate the credentials, and purge history."
+            exit 1
+          fi
+
+      - name: "Contract: committed localization code is fresh"
+        # `flutter pub get` above ran gen-l10n from lib/l10n/*.arb. If the
+        # generated Dart differs from what is committed, an ARB file changed
+        # without regenerating (run `flutter pub get` locally and commit).
+        run: |
+          changes=$(git status --porcelain -- lib/l10n)
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            echo "::error::Localization code is stale. Run 'flutter pub get' locally and commit lib/l10n."
+            exit 1
+          fi
+
+      - name: "Contract: code is formatted"
+        # gen-l10n output is machine-generated and not dart-formatted, so it is
+        # excluded here (the freshness contract above covers it).
+        run: |
+          dart format --output=none --set-exit-if-changed \
+            $(git ls-files 'lib/*.dart' 'test/*.dart' | grep -v '^lib/l10n/app_localizations')
+
+      - name: "Contract: committed generated code is fresh"
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          changes=$(git status --porcelain -- '*.g.dart' '*.freezed.dart')
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            echo "::error::Generated code is stale. Run 'dart run build_runner build --delete-conflicting-outputs' locally and commit the result."
+            exit 1
+          fi
+
+      - name: "Contract: no analyzer findings (errors, warnings or infos)"
+        run: flutter analyze --fatal-infos
+
+      - name: "Contract: tests pass in any order"
+        run: flutter test --test-randomize-ordering-seed random --reporter expanded
+
+
+  # The release configuration (R8, tree-shaking, obfuscation) only runs in a
+  # release build, so prove it still compiles after every merge to main.
+  # Signed with debug keys: this artifact is never uploaded anywhere.
+  release-build:
+    name: Release build (smoke)
+    needs: verify
+    if: github.event_name == 'push' && github.ref_type == 'branch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            android/*.gradle*
+            android/**/gradle-wrapper.properties
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Build release app bundle
+        run: flutter build appbundle --release --obfuscate --split-debug-info=build/symbols/ci
+
+      - name: Bundle exists
+        run: test -s build/app/outputs/bundle/release/app-release.aab

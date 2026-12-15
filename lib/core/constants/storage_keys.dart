@@ -7,6 +7,7 @@ abstract final class HiveBoxes {
 abstract final class StorageKeys {
   // Settings box
   static const String themeMode = 'theme_mode';
+  static const String localeCode = 'locale_code';
   static const String autoLockMinutes = 'auto_lock_minutes';
   static const String floorSnapToGrid = 'floor_snap_to_grid';
   static const String lastFloorId = 'last_floor_id';

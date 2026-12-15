@@ -14,8 +14,12 @@ abstract class Business with _$Business {
     @Default('') String phone,
     @Default('') String email,
     @Default('') String address,
-    @Default('BDT') String currencyCode,
-    @Default('৳') String currencySymbol,
+    @Default('USD') String currencyCode,
+    @Default('\$') String currencySymbol,
+
+    // ISO 3166-1 alpha-2 country; empty on restaurants saved before countries
+    // were stored (see PhoneRegions.forBusiness).
+    @Default('') String countryCode,
 
     /// VAT / tax percentage applied to bills (e.g. 5 = 5%).
     @Default(0.0) double taxRate,

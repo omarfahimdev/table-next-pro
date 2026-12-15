@@ -9,6 +9,7 @@ import '../../../auth/presentation/controllers/session_controller.dart';
 import '../../domain/entities/menu_entities.dart';
 import '../../domain/repositories/menu_repository.dart';
 import '../models/menu_models.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'menu_repository_impl.g.dart';
 
@@ -46,7 +47,7 @@ class MenuRepositoryImpl implements MenuRepository {
   @override
   Future<void> saveCategory(MenuCategory category) {
     if (category.name.trim().isEmpty) {
-      throw const ValidationException('Category name is required.');
+      throw ValidationException(appL10n.categoryNameIsRequired);
     }
     final model = MenuCategoryModel.fromEntity(category);
     if (category.id.isEmpty) {
@@ -63,8 +64,8 @@ class MenuRepositoryImpl implements MenuRepository {
   Future<void> deleteCategory(String id) => FirestoreGuard.write(() async {
         final items = await _items.where('categoryId', isEqualTo: id).limit(1).get();
         if (items.docs.isNotEmpty) {
-          throw const ConflictException(
-            'Move or delete the items in this category first.',
+          throw ConflictException(
+            appL10n.moveOrDeleteTheItemsIn,
           );
         }
         await _categories.doc(id).delete();
@@ -72,8 +73,8 @@ class MenuRepositoryImpl implements MenuRepository {
 
   @override
   Future<void> saveItem(MenuProduct item) {
-    if (item.name.trim().isEmpty) throw const ValidationException('Item name is required.');
-    if (item.price < 0) throw const ValidationException('Price cannot be negative.');
+    if (item.name.trim().isEmpty) throw ValidationException(appL10n.itemNameIsRequired);
+    if (item.price < 0) throw ValidationException(appL10n.priceCannotBeNegative);
     final model = MenuProductModel.fromEntity(item);
     if (item.id.isEmpty) {
       return FirestoreGuard.write(

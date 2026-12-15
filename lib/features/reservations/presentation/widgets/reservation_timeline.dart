@@ -101,7 +101,7 @@ class _ReservationTimelineState extends State<ReservationTimeline> {
                   for (final t in widget.tables)
                     Container(
                       height: _rowHeight,
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                       decoration: BoxDecoration(
                         border: Border(top: BorderSide(color: context.palette.border)),

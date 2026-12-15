@@ -5,19 +5,24 @@ import '../../../../core/domain/page_result.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/services/firebase_providers.dart';
 import '../../../../core/utils/phone_utils.dart';
+import '../../../auth/presentation/controllers/business_region_provider.dart';
 import '../../../auth/presentation/controllers/session_controller.dart';
 import '../../domain/entities/customer.dart';
 import '../../domain/repositories/customer_repository.dart';
 import '../datasources/customer_maintenance_data_source.dart';
 import '../datasources/customer_remote_data_source.dart';
 import '../models/customer_model.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'customer_repository_impl.g.dart';
 
 class CustomerRepositoryImpl implements CustomerRepository {
-  CustomerRepositoryImpl(this._remote);
+  CustomerRepositoryImpl(this._remote, {required this._defaultRegion});
 
   final CustomerRemoteDataSource _remote;
+
+  /// Country that numbers typed without a `+` are read as.
+  final String _defaultRegion;
 
   @override
   Future<PageResult<Customer>> fetchPage({
@@ -36,18 +41,27 @@ class CustomerRepositoryImpl implements CustomerRepository {
   Future<List<Customer>> search(
     String query, {
     int limit = AppConfig.searchResultLimit,
+    String? region,
   }) async {
     final q = query.trim();
     if (q.isEmpty) return const [];
     final List<CustomerModel> results;
     if (PhoneUtils.looksLikePhone(q)) {
-      final digits = PhoneUtils.normalize(q);
-      if (digits.isEmpty) return const [];
-      results = await _remote.prefixSearch(
-        field: 'phoneNormalized',
-        prefix: digits,
-        limit: limit,
-      );
+      final keys = PhoneUtils.searchKeys(q, region: region ?? _defaultRegion);
+      if (keys.isEmpty) return const [];
+      // One query per key: the E.164 key, plus the legacy local-format key
+      // for Bangladeshi numbers saved before multi-country support.
+      final seen = <String>{};
+      final merged = <CustomerModel>[];
+      for (final key in keys) {
+        final hits = await _remote.prefixSearch(
+          field: 'phoneNormalized',
+          prefix: key,
+          limit: limit,
+        );
+        merged.addAll(hits.where((m) => seen.add(m.id)));
+      }
+      results = merged.take(limit).toList();
     } else {
       results = await _remote.prefixSearch(
         field: 'nameLower',
@@ -68,9 +82,9 @@ class CustomerRepositoryImpl implements CustomerRepository {
 
   @override
   Future<Customer?> findByPhone(String phone) async {
-    final normalized = PhoneUtils.normalize(phone);
-    if (normalized.isEmpty) return null;
-    return (await _remote.findByPhone(normalized))?.toEntity();
+    final keys = PhoneUtils.lookupKeys(phone, region: _defaultRegion);
+    if (keys.isEmpty) return null;
+    return (await _remote.findByPhoneKeys(keys))?.toEntity();
   }
 
   @override
@@ -78,25 +92,31 @@ class CustomerRepositoryImpl implements CustomerRepository {
 
   void _validate(Customer c) {
     if (c.name.trim().isEmpty) {
-      throw const ValidationException('Customer name is required.');
+      throw ValidationException(appL10n.customerNameIsRequired);
     }
-    if (!PhoneUtils.isValid(c.phone)) {
-      throw const ValidationException('Enter a valid phone number.');
+    if (!PhoneUtils.isValid(c.phone, region: _defaultRegion)) {
+      throw ValidationException(appL10n.enterAValidPhoneNumber);
     }
   }
+
+  /// [c] with its phone rewritten as E.164, the stored format.
+  Customer _canonical(Customer c) => c.copyWith(
+    phone: PhoneUtils.toE164(c.phone, region: _defaultRegion) ?? c.phone,
+  );
 
   @override
   Future<Customer> create(Customer customer) async {
     _validate(customer);
-    final existing = await findByPhone(customer.phone);
+    final canonical = _canonical(customer);
+    final existing = await findByPhone(canonical.phone);
     if (existing != null) {
       throw ConflictException(
-        'A customer with this phone already exists (${existing.name}).',
+        appL10n.aCustomerWithThisPhoneAlready(existing.name),
       );
     }
-    final id = customer.id.isEmpty ? _remote.newId() : customer.id;
+    final id = canonical.id.isEmpty ? _remote.newId() : canonical.id;
     final now = DateTime.now();
-    final entity = customer.copyWith(id: id, createdAt: now, updatedAt: now);
+    final entity = canonical.copyWith(id: id, createdAt: now, updatedAt: now);
     await _remote.create(CustomerModel.fromEntity(entity));
     return entity;
   }
@@ -104,11 +124,12 @@ class CustomerRepositoryImpl implements CustomerRepository {
   @override
   Future<void> update(Customer customer) async {
     _validate(customer);
-    final existing = await findByPhone(customer.phone);
-    if (existing != null && existing.id != customer.id) {
-      throw ConflictException('Phone already belongs to ${existing.name}.');
+    final canonical = _canonical(customer);
+    final existing = await findByPhone(canonical.phone);
+    if (existing != null && existing.id != canonical.id) {
+      throw ConflictException(appL10n.phoneAlreadyBelongsTo(existing.name));
     }
-    await _remote.update(CustomerModel.fromEntity(customer));
+    await _remote.update(CustomerModel.fromEntity(canonical));
   }
 
   @override
@@ -146,6 +167,7 @@ CustomerRepository customerRepository(Ref ref) => CustomerRepositoryImpl(
     ref.watch(firestoreProvider),
     ref.watch(requireBusinessIdProvider),
   ),
+  defaultRegion: ref.watch(defaultPhoneRegionProvider),
 );
 
 @riverpod
@@ -153,4 +175,5 @@ CustomerMaintenanceDataSource customerMaintenance(Ref ref) =>
     CustomerMaintenanceDataSource(
       ref.watch(firestoreProvider),
       ref.watch(requireBusinessIdProvider),
+      defaultRegion: ref.watch(defaultPhoneRegionProvider),
     );

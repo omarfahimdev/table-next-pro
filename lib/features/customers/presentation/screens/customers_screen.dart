@@ -69,8 +69,7 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
         if (!mounted) return;
         if (!access.canAddCustomer(count)) {
           context.showSnack(
-            'This restaurant can have at most ${access.maxCustomers} '
-            'customers. Ask the platform admin to raise the limit.',
+            context.l10n.thisRestaurantCanHaveAtMost(context.l10n.customersCount(access.maxCustomers)),
             error: true,
           );
           return;
@@ -103,7 +102,7 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
       floatingActionButton: context.isCompact
           ? FloatingActionButton(
               onPressed: _create,
-              tooltip: 'Add customer',
+              tooltip: context.l10n.addCustomer,
               child: const Icon(Icons.person_add_alt_1_rounded),
             )
           : null,
@@ -119,10 +118,10 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
                   const VerticalDivider(width: 1),
                   Expanded(
                     child: selectedId == null
-                        ? const EmptyState(
+                        ? EmptyState(
                             icon: Icons.person_search_rounded,
-                            title: 'Select a customer',
-                            message: 'See contact details, visit stats and past reservations.',
+                            title: context.l10n.selectACustomer,
+                            message: context.l10n.seeContactDetailsVisitStatsAnd,
                           )
                         : CustomerDetailView(
                             key: ValueKey(selectedId),
@@ -165,23 +164,23 @@ class _CustomerListPane extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: EdgeInsets.fromLTRB(
+          padding: EdgeInsetsDirectional.fromSTEB(
             padding.left,
             padding.top,
             padding.right,
             AppSpacing.md,
           ),
           child: PageHeader(
-            title: 'Customers',
+            title: context.l10n.customers,
             subtitle: access.maxCustomers == 0
-                ? 'Recently active first'
-                : 'Recently active first · max ${access.maxCustomers}',
+                ? context.l10n.recentlyActiveFirst
+                : context.l10n.recentlyActiveFirstMax(access.maxCustomers),
             actions: [
               if (!context.isCompact)
                 FilledButton.icon(
                   onPressed: onCreate,
                   icon: const Icon(Icons.person_add_alt_1_rounded),
-                  label: const Text('Add'),
+                  label: Text(context.l10n.add),
                 ),
             ],
           ),
@@ -189,7 +188,7 @@ class _CustomerListPane extends ConsumerWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: padding.left),
           child: AppSearchField(
-            hint: 'Search phone or name…',
+            hint: context.l10n.searchPhoneOrName,
             onChanged: onSearch,
           ),
         ),
@@ -209,15 +208,15 @@ class _CustomerListPane extends ConsumerWidget {
                       ? Icons.people_outline_rounded
                       : Icons.search_off_rounded,
                   title: s.query.isEmpty
-                      ? 'No customers yet'
-                      : 'No match for “${s.query}”',
+                      ? context.l10n.noCustomersYet
+                      : context.l10n.noMatchFor(s.query),
                   message: s.query.isEmpty
-                      ? 'Customers are created automatically with reservations, or add one now.'
-                      : 'Search matches the start of a phone number or name.',
+                      ? context.l10n.customersAreCreatedAutomaticallyWithReservations
+                      : context.l10n.searchMatchesTheStartOfA,
                   action: FilledButton.icon(
                     onPressed: onCreate,
                     icon: const Icon(Icons.add_rounded),
-                    label: const Text('Add customer'),
+                    label: Text(context.l10n.addCustomer),
                   ),
                 );
               }
@@ -226,7 +225,7 @@ class _CustomerListPane extends ConsumerWidget {
                 child: ListView.builder(
                   controller: scroll,
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: EdgeInsets.fromLTRB(
+                  padding: EdgeInsetsDirectional.fromSTEB(
                     padding.left - AppSpacing.sm,
                     0,
                     padding.right - AppSpacing.sm,

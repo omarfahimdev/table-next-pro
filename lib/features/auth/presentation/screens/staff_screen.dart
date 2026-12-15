@@ -27,19 +27,19 @@ class StaffScreen extends ConsumerWidget {
     final staff = ref.watch(staffUsersProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Staff & PINs')),
+      appBar: AppBar(title: Text(context.l10n.staffPins)),
       floatingActionButton: canManage
           ? FloatingActionButton.extended(
               onPressed: () => StaffFormSheet.show(context),
               icon: const Icon(Icons.person_add_alt_1_rounded),
-              label: const Text('Add staff'),
+              label: Text(context.l10n.addStaff),
             )
           : null,
       body: !canManage
-          ? const EmptyState(
+          ? EmptyState(
               icon: Icons.lock_outline_rounded,
-              title: 'Restricted',
-              message: 'Only owners and managers can manage staff.',
+              title: context.l10n.restricted,
+              message: context.l10n.onlyOwnersAndManagersCanManage,
             )
           : AsyncValueView<List<AppUser>>(
               value: staff,
@@ -47,10 +47,10 @@ class StaffScreen extends ConsumerWidget {
               loading: const SkeletonList(),
               data: (users) {
                 if (users.isEmpty) {
-                  return const EmptyState(
+                  return EmptyState(
                     icon: Icons.groups_rounded,
-                    title: 'No staff yet',
-                    message: 'Add your team so everyone can unlock with their own PIN.',
+                    title: context.l10n.noStaffYet,
+                    message: context.l10n.addYourTeamSoEveryoneCan,
                   );
                 }
                 return MaxWidthBox(
@@ -132,7 +132,7 @@ class _StaffCard extends ConsumerWidget {
                     if (isMe) ...[
                       const SizedBox(width: AppSpacing.xs),
                       StatusBadge(
-                        label: 'You',
+                        label: context.l10n.you,
                         color: context.palette.info,
                         dense: true,
                       ),
@@ -157,13 +157,13 @@ class _StaffCard extends ConsumerWidget {
                     ),
                     if (!user.active)
                       StatusBadge(
-                        label: 'Disabled',
+                        label: context.l10n.disabled,
                         color: context.palette.danger,
                         dense: true,
                       ),
                     if (user.lastLoginAt != null)
                       Text(
-                        'Last in ${Formatters.timeAgo(user.lastLoginAt!)}',
+                        context.l10n.lastIn(Formatters.timeAgo(user.lastLoginAt!)),
                         style: context.text.labelSmall?.copyWith(
                           color: context.palette.textMuted,
                         ),
@@ -180,9 +180,9 @@ class _StaffCard extends ConsumerWidget {
                 if (!value) {
                   final ok = await showConfirmDialog(
                     context,
-                    title: 'Disable ${user.firstName}?',
-                    message: 'They will no longer be able to unlock the app with their PIN.',
-                    confirmLabel: 'Disable',
+                    title: context.l10n.disable(user.firstName),
+                    message: context.l10n.theyWillNoLongerBeAble,
+                    confirmLabel: context.l10n.disable2,
                     destructive: true,
                   );
                   if (!ok) return;

@@ -10,14 +10,14 @@ Future<String?> showNewPinDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Save',
+  String? confirmLabel,
 }) {
   return showDialog<String>(
     context: context,
     builder: (_) => _NewPinDialog(
       title: title,
       message: message,
-      confirmLabel: confirmLabel,
+      confirmLabel: confirmLabel ?? context.l10n.save,
     ),
   );
 }
@@ -29,11 +29,10 @@ Future<String?> showResetOwnerPinDialog(
 }) {
   return showNewPinDialog(
     context,
-    title: 'Reset owner PIN',
+    title: context.l10n.resetOwnerPin,
     message:
-        'A new PIN for the owner of $restaurantName. They can use it to unlock '
-        'their device immediately.',
-    confirmLabel: 'Reset PIN',
+        context.l10n.aNewPinForTheOwner(restaurantName),
+    confirmLabel: context.l10n.resetPin,
   );
 }
 
@@ -96,8 +95,8 @@ class _NewPinDialogState extends State<_NewPinDialog> {
                 keyboardType: TextInputType.number,
                 maxLength: AppConfig.pinLength,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: const InputDecoration(
-                  labelText: 'New PIN',
+                decoration: InputDecoration(
+                  labelText: context.l10n.newPin,
                   counterText: '',
                 ),
                 validator: (v) => PinHasher.validate(v ?? ''),
@@ -109,11 +108,11 @@ class _NewPinDialogState extends State<_NewPinDialog> {
                 keyboardType: TextInputType.number,
                 maxLength: AppConfig.pinLength,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: const InputDecoration(
-                  labelText: 'Confirm PIN',
+                decoration: InputDecoration(
+                  labelText: context.l10n.confirmPin,
                   counterText: '',
                 ),
-                validator: (v) => v != _pin.text ? 'PINs do not match' : null,
+                validator: (v) => v != _pin.text ? context.l10n.pinsDoNotMatch : null,
                 onFieldSubmitted: (_) => _submit(),
               ),
             ],
@@ -123,7 +122,7 @@ class _NewPinDialogState extends State<_NewPinDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(onPressed: _submit, child: Text(widget.confirmLabel)),
       ],

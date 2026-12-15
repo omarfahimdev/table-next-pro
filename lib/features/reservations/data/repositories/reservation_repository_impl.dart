@@ -9,6 +9,7 @@ import '../../domain/entities/reservation.dart';
 import '../../domain/repositories/reservation_repository.dart';
 import '../datasources/reservation_remote_data_source.dart';
 import '../models/reservation_model.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'reservation_repository_impl.g.dart';
 
@@ -37,9 +38,9 @@ class ReservationRepositoryImpl implements ReservationRepository {
       _toEntities(await _remote.fetchByCustomer(customerId, limit));
 
   void _validate(Reservation r) {
-    if (r.partySize < 1) throw const ValidationException('Party size must be at least 1.');
-    if (r.durationMinutes < 15) throw const ValidationException('Duration is too short.');
-    if (r.customerId.isEmpty) throw const ValidationException('Select a customer.');
+    if (r.partySize < 1) throw ValidationException(appL10n.partySizeMustBeAtLeast);
+    if (r.durationMinutes < 15) throw ValidationException(appL10n.durationIsTooShort);
+    if (r.customerId.isEmpty) throw ValidationException(appL10n.selectACustomer2);
   }
 
   @override

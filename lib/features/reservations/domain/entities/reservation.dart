@@ -1,17 +1,24 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'reservation.freezed.dart';
 
 enum ReservationStatus {
-  pending('Pending'),
-  confirmed('Confirmed'),
-  seated('Seated'),
-  completed('Completed'),
-  cancelled('Cancelled'),
-  noShow('No-show');
+  pending,
+  confirmed,
+  seated,
+  completed,
+  cancelled,
+  noShow;
+  String get label => switch (this) {
+    ReservationStatus.pending => appL10n.pending,
+    ReservationStatus.confirmed => appL10n.confirmed,
+    ReservationStatus.seated => appL10n.seated,
+    ReservationStatus.completed => appL10n.completed,
+    ReservationStatus.cancelled => appL10n.cancelled,
+    ReservationStatus.noShow => appL10n.noShow,
+  };
 
-  const ReservationStatus(this.label);
-  final String label;
 
   /// Statuses that hold the table.
   bool get isActive =>
@@ -21,27 +28,39 @@ enum ReservationStatus {
 }
 
 enum ReservationSource {
-  phone('Phone'),
-  walkIn('Walk-in'),
-  online('Online'),
-  social('Social media'),
-  other('Other');
+  phone,
+  walkIn,
+  online,
+  social,
+  other;
+  String get label => switch (this) {
+    ReservationSource.phone => appL10n.phone,
+    ReservationSource.walkIn => appL10n.walkIn,
+    ReservationSource.online => appL10n.online,
+    ReservationSource.social => appL10n.socialMedia,
+    ReservationSource.other => appL10n.other,
+  };
 
-  const ReservationSource(this.label);
-  final String label;
 }
 
 enum ReservationOccasion {
-  none('None'),
-  birthday('Birthday'),
-  anniversary('Anniversary'),
-  business('Business'),
-  date('Date night'),
-  family('Family'),
-  celebration('Celebration');
+  none,
+  birthday,
+  anniversary,
+  business,
+  date,
+  family,
+  celebration;
+  String get label => switch (this) {
+    ReservationOccasion.none => appL10n.none,
+    ReservationOccasion.birthday => appL10n.birthday2,
+    ReservationOccasion.anniversary => appL10n.anniversary,
+    ReservationOccasion.business => appL10n.business,
+    ReservationOccasion.date => appL10n.dateNight,
+    ReservationOccasion.family => appL10n.family,
+    ReservationOccasion.celebration => appL10n.celebration,
+  };
 
-  const ReservationOccasion(this.label);
-  final String label;
 }
 
 @freezed
@@ -74,7 +93,7 @@ abstract class Reservation with _$Reservation {
 
   DateTime get endAt => startAt.add(Duration(minutes: durationMinutes));
 
-  String get tablesLabel => tableLabels.isEmpty ? 'No table' : tableLabels.join(', ');
+  String get tablesLabel => tableLabels.isEmpty ? appL10n.noTable : tableLabels.join(', ');
 
   bool overlaps(DateTime start, DateTime end) => startAt.isBefore(end) && start.isBefore(endAt);
 

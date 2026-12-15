@@ -3,11 +3,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/phone/phone_editing_controller.dart';
+import '../../../../core/phone/phone_region.dart';
 import '../../../../core/responsive/breakpoints.dart';
 import '../../../../core/responsive/responsive_layout.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../../../core/utils/currency_catalog.dart';
 import '../../../../core/widgets/common_widgets.dart';
+import '../../../../core/widgets/country_select_field.dart';
+import '../../../../core/widgets/phone_input_field.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../auth/domain/entities/user_role.dart';
 import '../../../auth/presentation/controllers/session_controller.dart';
@@ -26,7 +31,9 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   Business? _initial;
   final _name = TextEditingController();
-  final _phone = TextEditingController();
+  final _phone = PhoneEditingController(region: PhoneRegions.fallbackCode);
+  String _country = PhoneRegions.fallbackCode;
+  bool _currencyEdited = false;
   final _email = TextEditingController();
   final _address = TextEditingController();
   final _currencyCode = TextEditingController();
@@ -48,7 +55,12 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
   void _fill(Business b) {
     _initial = b;
     _name.text = b.name;
-    _phone.text = b.phone;
+    _country = PhoneRegions.forBusiness(
+      countryCode: b.countryCode,
+      currencyCode: b.currencyCode,
+    );
+    _phone.region = _country;
+    if (b.phone.trim().isNotEmpty) _phone.setStored(b.phone);
     _email.text = b.email;
     _address.text = b.address;
     _currencyCode.text = b.currencyCode;
@@ -58,6 +70,18 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
     _footer.text = b.billFooter;
     _duration = b.defaultReservationMinutes;
     _hours = RangeValues(b.openingHour.toDouble(), b.closingHour.toDouble());
+  }
+
+  void _onCountryChanged(String code) {
+    setState(() {
+      _country = code;
+      _phone.region = code;
+      if (!_currencyEdited) {
+        final currency = CurrencyCatalog.forRegion(code);
+        _currencyCode.text = currency.code;
+        _currencySymbol.text = currency.symbol;
+      }
+    });
   }
 
   String _trim(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toString();
@@ -86,7 +110,8 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
     setState(() => _saving = true);
     final updated = initial.copyWith(
       name: _name.text.trim(),
-      phone: _phone.text.trim(),
+      phone: _phone.e164 ?? _phone.text.trim(),
+      countryCode: _country,
       email: _email.text.trim(),
       address: _address.text.trim(),
       currencyCode: _currencyCode.text.trim().toUpperCase(),
@@ -101,7 +126,7 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
     try {
       await ref.read(businessRepositoryProvider).updateBusiness(updated);
       ref.read(sessionControllerProvider.notifier).replaceBusiness(updated);
-      if (mounted) context.showSnack('Restaurant profile saved');
+      if (mounted) context.showSnack(context.l10n.restaurantProfileSaved);
     } catch (e) {
       if (mounted) context.showError(e);
     } finally {
@@ -123,11 +148,11 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
     }
     if (!canEdit) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Restaurant profile')),
-        body: const EmptyState(
+        appBar: AppBar(title: Text(context.l10n.restaurantProfile)),
+        body: EmptyState(
           icon: Icons.lock_outline_rounded,
-          title: 'Restricted',
-          message: 'Only owners and managers can edit the restaurant profile.',
+          title: context.l10n.restricted,
+          message: context.l10n.onlyOwnersAndManagersCanEdit,
         ),
       );
     }
@@ -136,42 +161,48 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
     final decimal = [FilteringTextInputFormatter.allow(RegExp(r'^\d{0,3}(\.\d{0,2})?'))];
 
     final profile = SectionCard(
-      title: 'Restaurant',
-      subtitle: 'Shown on receipts and the lock screen',
+      title: context.l10n.restaurant,
+      subtitle: context.l10n.shownOnReceiptsAndTheLock,
       icon: Icons.storefront_rounded,
       child: Column(
         children: [
           TextFormField(
             controller: _name,
-            decoration: const InputDecoration(labelText: 'Name'),
-            validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+            decoration: InputDecoration(labelText: context.l10n.name),
+            validator: (v) => (v == null || v.trim().isEmpty) ? context.l10n.requiredLabel : null,
           ),
           gap,
-          TextFormField(
+          CountrySelectField(
+            value: _country,
+            onChanged: _onCountryChanged,
+            helperText: context.l10n.countryHelper,
+          ),
+          gap,
+          PhoneInputField(
             controller: _phone,
-            keyboardType: TextInputType.phone,
-            decoration: const InputDecoration(labelText: 'Phone'),
+            label: context.l10n.phone,
+            required: false,
           ),
           gap,
           TextFormField(
             controller: _email,
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(labelText: 'Email'),
+            decoration: InputDecoration(labelText: context.l10n.email),
           ),
           gap,
           TextFormField(
             controller: _address,
             minLines: 1,
             maxLines: 3,
-            decoration: const InputDecoration(labelText: 'Address'),
+            decoration: InputDecoration(labelText: context.l10n.address),
           ),
         ],
       ),
     );
 
     final billing = SectionCard(
-      title: 'Billing',
-      subtitle: 'Currency, VAT and service charge',
+      title: context.l10n.billing,
+      subtitle: context.l10n.currencyVatAndServiceCharge,
       icon: Icons.payments_rounded,
       child: Column(
         children: [
@@ -180,14 +211,16 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
               Expanded(
                 child: TextFormField(
                   controller: _currencyCode,
-                  decoration: const InputDecoration(labelText: 'Currency code'),
+                  onChanged: (_) => _currencyEdited = true,
+                  decoration: InputDecoration(labelText: context.l10n.currencyCode),
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: TextFormField(
                   controller: _currencySymbol,
-                  decoration: const InputDecoration(labelText: 'Symbol'),
+                  onChanged: (_) => _currencyEdited = true,
+                  decoration: InputDecoration(labelText: context.l10n.symbol),
                 ),
               ),
             ],
@@ -200,7 +233,7 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
                   controller: _tax,
                   inputFormatters: decimal,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(labelText: 'VAT / Tax %'),
+                  decoration: InputDecoration(labelText: context.l10n.vatTax),
                   validator: _percent,
                 ),
               ),
@@ -210,7 +243,7 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
                   controller: _service,
                   inputFormatters: decimal,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(labelText: 'Service charge %'),
+                  decoration: InputDecoration(labelText: context.l10n.serviceCharge),
                   validator: _percent,
                 ),
               ),
@@ -221,20 +254,20 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
             controller: _footer,
             minLines: 1,
             maxLines: 3,
-            decoration: const InputDecoration(labelText: 'Receipt footer'),
+            decoration: InputDecoration(labelText: context.l10n.receiptFooter),
           ),
         ],
       ),
     );
 
     final reservations = SectionCard(
-      title: 'Reservations',
-      subtitle: 'Defaults for new bookings',
+      title: context.l10n.reservations,
+      subtitle: context.l10n.defaultsForNewBookings,
       icon: Icons.event_available_rounded,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Default duration', style: context.text.titleSmall),
+          Text(context.l10n.defaultDuration, style: context.text.titleSmall),
           const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: AppSpacing.sm,
@@ -250,7 +283,7 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            'Opening hours: ${_hours.start.round()}:00 – ${_hours.end.round()}:00',
+            context.l10n.openingHours0000(_hours.start.round(), _hours.end.round()),
             style: context.text.titleSmall,
           ),
           RangeSlider(
@@ -269,12 +302,12 @@ class _BusinessProfileScreenState extends ConsumerState<BusinessProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Restaurant profile'),
+        title: Text(context.l10n.restaurantProfile),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.md),
+            padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
             child: LoadingButton(
-              label: 'Save',
+              label: context.l10n.save,
               icon: Icons.check_rounded,
               loading: _saving,
               onPressed: _save,

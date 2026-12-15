@@ -67,20 +67,20 @@ class _BillScreenState extends ConsumerState<BillScreen> {
 
   Future<void> _pay(Bill bill, Business business) async {
     if (bill.items.isEmpty) {
-      context.showSnack('Add items before taking payment.', error: true);
+      context.showSnack(context.l10n.addItemsBeforeTakingPayment, error: true);
       return;
     }
     await _queue; // Make sure every edit is persisted first.
     if (!mounted) return;
     final settled = await PaymentSheet.show(context, _current ?? bill);
     if (settled == null || !mounted) return;
-    context.showSnack('Payment complete · ${business.money(settled.totals.total)}');
+    context.showSnack(context.l10n.paymentComplete(business.money(settled.totals.total)));
     final shouldPrint = await showConfirmDialog(
       context,
-      title: 'Print receipt?',
-      message: 'Bill #${settled.billNumber} has been settled.',
-      confirmLabel: 'Print',
-      cancelLabel: 'Not now',
+      title: context.l10n.printReceipt,
+      message: context.l10n.billHasBeenSettled(settled.billNumber),
+      confirmLabel: context.l10n.print,
+      cancelLabel: context.l10n.notNow,
     );
     if (shouldPrint) await const InvoicePdfService().printBill(settled, business);
   }
@@ -93,7 +93,7 @@ class _BillScreenState extends ConsumerState<BillScreen> {
     if (result == null) return;
     final (t, v) = result;
     if (t == DiscountType.percent && v > 100) {
-      if (mounted) context.showSnack('Discount cannot exceed 100%', error: true);
+      if (mounted) context.showSnack(context.l10n.discountCannotExceed100, error: true);
       return;
     }
     _apply((b) => BillEditing.setDiscount(b, v <= 0 ? DiscountType.none : t, v));
@@ -102,8 +102,8 @@ class _BillScreenState extends ConsumerState<BillScreen> {
   Future<void> _editNote(BillItem item) async {
     final note = await showTextPrompt(
       context,
-      title: 'Note for ${item.name}',
-      label: 'e.g. no onion, extra spicy',
+      title: context.l10n.noteFor(item.name),
+      label: context.l10n.eGNoOnionExtraSpicy,
       initialValue: item.note,
     );
     if (note != null) _apply((b) => BillEditing.setNote(b, item.lineId, note));
@@ -112,16 +112,16 @@ class _BillScreenState extends ConsumerState<BillScreen> {
   Future<void> _void(Bill bill) async {
     final reason = await showTextPrompt(
       context,
-      title: 'Void bill #${bill.billNumber}?',
-      label: 'Reason',
-      confirmLabel: 'Void bill',
-      validator: (v) => v.trim().length < 3 ? 'Please give a reason' : null,
+      title: context.l10n.voidBill(bill.billNumber),
+      label: context.l10n.reason,
+      confirmLabel: context.l10n.voidBill2,
+      validator: (v) => v.trim().length < 3 ? context.l10n.pleaseGiveAReason : null,
     );
     if (reason == null) return;
     try {
       await ref.read(billActionsProvider).voidBill(bill, reason);
       if (mounted) {
-        context.showSnack('Bill voided');
+        context.showSnack(context.l10n.billVoided);
         context.go(AppRoutes.billing);
       }
     } catch (e) {
@@ -146,7 +146,7 @@ class _BillScreenState extends ConsumerState<BillScreen> {
         if (live == null) {
           return Scaffold(
             appBar: AppBar(),
-            body: const EmptyState(icon: Icons.receipt_long_rounded, title: 'Bill not found'),
+            body: EmptyState(icon: Icons.receipt_long_rounded, title: context.l10n.billNotFound),
           );
         }
         final bill = (_local != null && live.isOpen) ? _local! : live;
@@ -182,7 +182,7 @@ class _BillScreenState extends ConsumerState<BillScreen> {
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Bill #${bill.billNumber}'),
+              Text(context.l10n.bill(bill.billNumber)),
               Text(
                 '${bill.title} · ${bill.status.label}',
                 style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
@@ -191,14 +191,14 @@ class _BillScreenState extends ConsumerState<BillScreen> {
           ),
           actions: [
             IconButton(
-              tooltip: 'Print',
+              tooltip: context.l10n.print,
               onPressed: () => pdf.printBill(bill, business).catchError((Object e) {
                 if (context.mounted) context.showError(e);
               }),
               icon: const Icon(Icons.print_rounded),
             ),
             IconButton(
-              tooltip: 'Share PDF',
+              tooltip: context.l10n.sharePdf,
               onPressed: () => pdf.shareBill(bill, business).catchError((Object e) {
                 if (context.mounted) context.showError(e);
               }),
@@ -216,7 +216,7 @@ class _BillScreenState extends ConsumerState<BillScreen> {
                       dense: true,
                       contentPadding: EdgeInsets.zero,
                       leading: Icon(Icons.block_rounded, color: context.palette.danger),
-                      title: const Text('Void bill'),
+                      title: Text(context.l10n.voidBill2),
                     ),
                   ),
                 ],
@@ -254,8 +254,8 @@ class _BillScreenState extends ConsumerState<BillScreen> {
               bottom: TabBar(
                 tabAlignment: TabAlignment.fill,
                 tabs: [
-                  const Tab(text: 'Menu'),
-                  Tab(text: 'Ticket (${bill.itemCount})'),
+                  Tab(text: context.l10n.menu),
+                  Tab(text: context.l10n.ticket(bill.itemCount)),
                 ],
               ),
             ),
@@ -294,7 +294,7 @@ class _DiscountDialogState extends State<_DiscountDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Discount'),
+      title: Text(context.l10n.discount),
       content: SizedBox(
         width: 380,
         child: Column(
@@ -303,8 +303,8 @@ class _DiscountDialogState extends State<_DiscountDialog> {
           children: [
             SegmentedButton<DiscountType>(
               segments: [
-                const ButtonSegment(value: DiscountType.percent, label: Text('Percent %')),
-                ButtonSegment(value: DiscountType.amount, label: Text('Amount ${widget.currencySymbol}')),
+                ButtonSegment(value: DiscountType.percent, label: Text(context.l10n.percent)),
+                ButtonSegment(value: DiscountType.amount, label: Text(context.l10n.amount(widget.currencySymbol))),
               ],
               selected: {_type},
               onSelectionChanged: (s) => setState(() => _type = s.first),
@@ -316,7 +316,7 @@ class _DiscountDialogState extends State<_DiscountDialog> {
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}'))],
               decoration: InputDecoration(
-                labelText: _type == DiscountType.percent ? 'Percentage' : 'Amount',
+                labelText: _type == DiscountType.percent ? context.l10n.percentage : context.l10n.amount2,
                 suffixText: _type == DiscountType.percent ? '%' : widget.currencySymbol,
               ),
             ),
@@ -340,11 +340,11 @@ class _DiscountDialogState extends State<_DiscountDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop((DiscountType.none, 0.0)),
-          child: const Text('Remove'),
+          child: Text(context.l10n.remove),
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop((_type, double.tryParse(_controller.text) ?? 0.0)),
-          child: const Text('Apply'),
+          child: Text(context.l10n.apply),
         ),
       ],
     );
@@ -387,9 +387,9 @@ class _MenuPanelState extends ConsumerState<_MenuPanel> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
+          padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
           child: AppSearchField(
-            hint: 'Search menu or type code…',
+            hint: context.l10n.searchMenuOrTypeCode,
             onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
           ),
         ),
@@ -400,16 +400,16 @@ class _MenuPanelState extends ConsumerState<_MenuPanel> {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             children: [
               Padding(
-                padding: const EdgeInsets.only(right: AppSpacing.sm),
+                padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                 child: ChoiceChip(
-                  label: const Text('All'),
+                  label: Text(context.l10n.all),
                   selected: selected == null,
                   onSelected: (_) => setState(() => _categoryId = null),
                 ),
               ),
               for (final c in categories)
                 Padding(
-                  padding: const EdgeInsets.only(right: AppSpacing.sm),
+                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                   child: ChoiceChip(
                     label: Text(c.name),
                     selected: selected == c.id,
@@ -421,10 +421,10 @@ class _MenuPanelState extends ConsumerState<_MenuPanel> {
         ),
         Expanded(
           child: visible.isEmpty
-              ? const EmptyState(
+              ? EmptyState(
                   icon: Icons.restaurant_menu_rounded,
-                  title: 'No menu items',
-                  message: 'Add items in the Menu section.',
+                  title: context.l10n.noMenuItems,
+                  message: context.l10n.addItemsInTheMenuSection,
                   compact: true,
                 )
               : LayoutBuilder(
@@ -500,7 +500,7 @@ class _ProductTile extends StatelessWidget {
                       ),
                     ),
                     if (!product.available)
-                      Text('Sold out', style: context.text.labelSmall?.copyWith(color: context.palette.danger))
+                      Text(context.l10n.soldOut, style: context.text.labelSmall?.copyWith(color: context.palette.danger))
                     else
                       Icon(Icons.add_circle_rounded, color: context.colors.primary, size: 22),
                   ],
@@ -566,7 +566,7 @@ class _TicketPanel extends StatelessWidget {
                       Text(
                         [
                           if (bill.customerName.isNotEmpty) bill.customerName,
-                          if (bill.createdAt != null) 'Opened ${Formatters.time(bill.createdAt!)}',
+                          if (bill.createdAt != null) context.l10n.opened(Formatters.time(bill.createdAt!)),
                           if (bill.openedByName.isNotEmpty) bill.openedByName,
                         ].join(' · '),
                         style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
@@ -576,7 +576,7 @@ class _TicketPanel extends StatelessWidget {
                 ),
                 if (syncing)
                   Tooltip(
-                    message: 'Saving…',
+                    message: context.l10n.saving,
                     child: Icon(Icons.cloud_upload_outlined, size: 18, color: context.palette.textMuted),
                   ),
                 if (!open)
@@ -594,7 +594,7 @@ class _TicketPanel extends StatelessWidget {
                 children: [
                   Icon(Icons.people_alt_rounded, size: 18, color: context.palette.textMuted),
                   const SizedBox(width: AppSpacing.sm),
-                  const Expanded(child: Text('Guests')),
+                  Expanded(child: Text(context.l10n.guests)),
                   QuantityStepper(value: bill.guests, max: 200, compact: true, onChanged: onGuests),
                 ],
               ),
@@ -602,10 +602,10 @@ class _TicketPanel extends StatelessWidget {
           const Divider(height: AppSpacing.xl),
           Expanded(
             child: bill.items.isEmpty
-                ? const EmptyState(
+                ? EmptyState(
                     icon: Icons.shopping_basket_outlined,
-                    title: 'No items yet',
-                    message: 'Tap menu items to add them to this bill.',
+                    title: context.l10n.noItemsYet,
+                    message: context.l10n.tapMenuItemsToAddThem,
                     compact: true,
                   )
                 : ListView.separated(
@@ -674,14 +674,14 @@ class _TicketPanel extends StatelessWidget {
               top: false,
               child: Column(
                 children: [
-                  KeyValueRow(label: 'Subtotal', value: money(t.subtotal)),
+                  KeyValueRow(label: context.l10n.subtotal, value: money(t.subtotal)),
                   InkWell(
                     onTap: open ? onDiscount : null,
                     child: KeyValueRow(
                       label: bill.discountType == DiscountType.percent
-                          ? 'Discount (${bill.discountValue.toStringAsFixed(bill.discountValue % 1 == 0 ? 0 : 1)}%)'
-                          : 'Discount',
-                      value: t.discount > 0 ? '-${money(t.discount)}' : (open ? 'Add' : money(0)),
+                          ? context.l10n.discount2(bill.discountValue.toStringAsFixed(bill.discountValue % 1 == 0 ? 0 : 1))
+                          : context.l10n.discount,
+                      value: t.discount > 0 ? '-${money(t.discount)}' : (open ? context.l10n.add : money(0)),
                       valueColor: t.discount > 0 ? context.palette.success : context.colors.primary,
                     ),
                   ),
@@ -690,7 +690,7 @@ class _TicketPanel extends StatelessWidget {
                       children: [
                         Expanded(
                           child: KeyValueRow(
-                            label: 'Service charge (${bill.serviceChargeRate.toStringAsFixed(0)}%)',
+                            label: context.l10n.serviceCharge2(bill.serviceChargeRate.toStringAsFixed(0)),
                             value: money(t.serviceCharge),
                           ),
                         ),
@@ -703,21 +703,21 @@ class _TicketPanel extends StatelessWidget {
                     ),
                   if (bill.taxRate > 0)
                     KeyValueRow(
-                      label: 'VAT (${bill.taxRate.toStringAsFixed(bill.taxRate % 1 == 0 ? 0 : 1)}%)',
+                      label: context.l10n.vat(bill.taxRate.toStringAsFixed(bill.taxRate % 1 == 0 ? 0 : 1)),
                       value: money(t.tax),
                     ),
                   const Divider(height: AppSpacing.lg),
-                  KeyValueRow(label: 'Total', value: money(t.total), emphasize: true),
+                  KeyValueRow(label: context.l10n.total, value: money(t.total), emphasize: true),
                   if (!open && bill.payments.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.sm),
                     for (final p in bill.payments)
-                      KeyValueRow(label: 'Paid · ${p.method.label}', value: money(p.amount)),
+                      KeyValueRow(label: context.l10n.paid2(p.method.label), value: money(p.amount)),
                   ],
                   if (bill.status == BillStatus.voided && bill.voidReason.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.sm),
                       child: Text(
-                        'Void reason: ${bill.voidReason}',
+                        context.l10n.voidReason(bill.voidReason),
                         style: context.text.bodySmall?.copyWith(color: context.palette.danger),
                       ),
                     ),
@@ -728,14 +728,14 @@ class _TicketPanel extends StatelessWidget {
                         OutlinedButton.icon(
                           onPressed: onDiscount,
                           icon: const Icon(Icons.percent_rounded, size: 18),
-                          label: const Text('Discount'),
+                          label: Text(context.l10n.discount),
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: FilledButton.icon(
                             onPressed: bill.items.isEmpty ? null : onPay,
                             icon: const Icon(Icons.payments_rounded),
-                            label: Text(onPay == null ? 'No permission to settle' : 'Pay ${money(t.total)}'),
+                            label: Text(onPay == null ? context.l10n.noPermissionToSettle : context.l10n.pay(money(t.total))),
                           ),
                         ),
                       ],
@@ -744,7 +744,7 @@ class _TicketPanel extends StatelessWidget {
                     FilledButton.tonalIcon(
                       onPressed: onPrint,
                       icon: const Icon(Icons.print_rounded),
-                      label: const Text('Print receipt'),
+                      label: Text(context.l10n.printReceipt2),
                     ),
                 ],
               ),

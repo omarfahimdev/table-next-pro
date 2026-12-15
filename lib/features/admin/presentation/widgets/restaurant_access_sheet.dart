@@ -70,47 +70,46 @@ class _RestaurantAccessSheetState extends State<_RestaurantAccessSheet> {
   Widget build(BuildContext context) {
     const gap = SizedBox(height: AppSpacing.md);
     return SheetScaffold(
-      title: 'Access & limits',
+      title: context.l10n.accessLimits,
       subtitle:
-          '${widget.business.name} · these limits apply to the restaurant '
-          'owner and staff. Super admins are never limited.',
+          context.l10n.theseLimitsApplyToTheRestaurant(widget.business.name),
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton.icon(
           onPressed: _save,
           icon: const Icon(Icons.save_rounded),
-          label: const Text('Save'),
+          label: Text(context.l10n.save),
         ),
       ],
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _SectionLabel('Floor plan'),
+          _SectionLabel(context.l10n.floorPlan),
           SwitchListTile.adaptive(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Allow floor plan editing'),
-            subtitle: const Text(
-              'Turn off to make the layout read-only for this restaurant.',
+            title: Text(context.l10n.allowFloorPlanEditing),
+            subtitle: Text(
+              context.l10n.turnOffToMakeTheLayout,
             ),
             value: _canEditLayout,
             onChanged: (v) => setState(() => _canEditLayout = v),
           ),
           _LimitField(
             controller: _maxFloors,
-            label: 'Maximum floors',
-            hint: 'e.g. 2',
-            helper: 'Includes adding and accessing floors.',
+            label: context.l10n.maximumFloors,
+            hint: context.l10n.eG2,
+            helper: context.l10n.includesAddingAndAccessingFloors,
           ),
           const SizedBox(height: AppSpacing.lg),
-          const _SectionLabel('Menu'),
+          _SectionLabel(context.l10n.menu),
           SwitchListTile.adaptive(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Allow menu editing'),
-            subtitle: const Text(
-              'Turn off to make categories and items read-only.',
+            title: Text(context.l10n.allowMenuEditing),
+            subtitle: Text(
+              context.l10n.turnOffToMakeCategoriesAnd,
             ),
             value: _canManageMenu,
             onChanged: (v) => setState(() => _canManageMenu = v),
@@ -121,36 +120,35 @@ class _RestaurantAccessSheetState extends State<_RestaurantAccessSheet> {
               Expanded(
                 child: _LimitField(
                   controller: _maxCategories,
-                  label: 'Max categories',
-                  hint: 'e.g. 10',
+                  label: context.l10n.maxCategories,
+                  hint: context.l10n.eG10,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: _LimitField(
                   controller: _maxItems,
-                  label: 'Max items',
-                  hint: 'e.g. 120',
+                  label: context.l10n.maxItems,
+                  hint: context.l10n.eG120,
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
-          const _SectionLabel('Customers'),
+          _SectionLabel(context.l10n.customers),
           _LimitField(
             controller: _maxCustomers,
-            label: 'Maximum customers',
-            hint: 'e.g. 500',
+            label: context.l10n.maximumCustomers,
+            hint: context.l10n.eG500,
             helper:
-                'Blocks manually adding customers once the limit is reached.',
+                context.l10n.blocksManuallyAddingCustomersOnceThe,
           ),
           gap,
           SwitchListTile.adaptive(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Show “Rebuild customer search index”'),
-            subtitle: const Text(
-              'If off, only a super admin can rebuild the search index. '
-              'Diagnostics & logs are always super-admin only.',
+            title: Text(context.l10n.showRebuildCustomerSearchIndex),
+            subtitle: Text(
+              context.l10n.ifOffOnlyASuperAdmin,
             ),
             value: _canRebuildIndex,
             onChanged: (v) => setState(() => _canRebuildIndex = v),
@@ -185,7 +183,7 @@ class _LimitField extends StatelessWidget {
         decoration: InputDecoration(
           labelText: label,
           hintText: hint,
-          helperText: helper ?? 'Leave empty for unlimited',
+          helperText: helper ?? context.l10n.leaveEmptyForUnlimited,
         ),
       ),
     );

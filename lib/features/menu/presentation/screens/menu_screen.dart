@@ -34,8 +34,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
     if (!access.canAddCategory(categories.length)) {
       if (mounted) {
         context.showSnack(
-          'This restaurant can have at most ${access.maxMenuCategories} '
-          'menu categories. Ask the platform admin to raise the limit.',
+          context.l10n.thisRestaurantCanHaveAtMost3(access.maxMenuCategories),
           error: true,
         );
       }
@@ -43,10 +42,10 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
     }
     final name = await showTextPrompt(
       context,
-      title: 'New category',
-      label: 'Name (e.g. Starters)',
-      confirmLabel: 'Create',
-      validator: (v) => v.trim().isEmpty ? 'Required' : null,
+      title: context.l10n.newCategory,
+      label: context.l10n.nameEGStarters,
+      confirmLabel: context.l10n.create,
+      validator: (v) => v.trim().isEmpty ? context.l10n.requiredLabel : null,
     );
     if (name == null) return;
     try {
@@ -64,8 +63,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
     if (!access.canAddItem(items.length)) {
       if (mounted) {
         context.showSnack(
-          'This restaurant can have at most ${access.maxMenuItems} menu items. '
-          'Ask the platform admin to raise the limit.',
+          context.l10n.thisRestaurantCanHaveAtMost4(access.maxMenuItems),
           error: true,
         );
       }
@@ -86,17 +84,17 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
       if (action == 'rename') {
         final name = await showTextPrompt(
           context,
-          title: 'Rename category',
+          title: context.l10n.renameCategory,
           initialValue: c.name,
-          validator: (v) => v.trim().isEmpty ? 'Required' : null,
+          validator: (v) => v.trim().isEmpty ? context.l10n.requiredLabel : null,
         );
         if (name != null) await repo.saveCategory(c.copyWith(name: name));
       } else if (action == 'delete') {
         final ok = await showConfirmDialog(
           context,
-          title: 'Delete "${c.name}"?',
-          message: 'Only empty categories can be deleted.',
-          confirmLabel: 'Delete',
+          title: context.l10n.delete4(c.name),
+          message: context.l10n.onlyEmptyCategoriesCanBeDeleted,
+          confirmLabel: context.l10n.delete2,
           destructive: true,
         );
         if (ok) {
@@ -155,9 +153,9 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
               trailing: canEdit
                   ? PopupMenuButton<String>(
                       onSelected: (a) => _categoryAction(c, a),
-                      itemBuilder: (_) => const [
-                        PopupMenuItem(value: 'rename', child: Text('Rename')),
-                        PopupMenuItem(value: 'delete', child: Text('Delete')),
+                      itemBuilder: (_) => [
+                        PopupMenuItem(value: 'rename', child: Text(context.l10n.rename)),
+                        PopupMenuItem(value: 'delete', child: Text(context.l10n.delete2)),
                       ],
                     )
                   : null,
@@ -167,7 +165,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
           TextButton.icon(
             onPressed: () => _addCategory(categories.length),
             icon: const Icon(Icons.add_rounded),
-            label: const Text('Add category'),
+            label: Text(context.l10n.addCategory),
           ),
       ],
     );
@@ -176,13 +174,13 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
       if (categories.isEmpty) {
         return EmptyState(
           icon: Icons.restaurant_menu_rounded,
-          title: 'Build your menu',
-          message: 'Create categories (Starters, Mains, Drinks…) and add items with prices.',
+          title: context.l10n.buildYourMenu,
+          message: context.l10n.createCategoriesStartersMainsDrinksAnd,
           action: canEdit && canAddCategory
               ? FilledButton.icon(
                   onPressed: () => _addCategory(0),
                   icon: const Icon(Icons.add_rounded),
-                  label: const Text('Add category'),
+                  label: Text(context.l10n.addCategory),
                 )
               : null,
         );
@@ -191,8 +189,8 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
         return EmptyState(
           icon: Icons.fastfood_outlined,
           title: _query.isEmpty
-              ? 'No items in this category'
-              : 'No items match',
+              ? context.l10n.noItemsInThisCategory
+              : context.l10n.noItemsMatch,
           compact: true,
         );
       }
@@ -204,7 +202,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
             maxColumns: 4,
           );
           return GridView.builder(
-            padding: const EdgeInsets.fromLTRB(
+            padding: const EdgeInsetsDirectional.fromSTEB(
               AppSpacing.md,
               AppSpacing.md,
               AppSpacing.md,
@@ -248,7 +246,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
           ? FloatingActionButton.extended(
               onPressed: () => _addItem(initialCategoryId: selectedId),
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Add item'),
+              label: Text(context.l10n.addItem),
             )
           : null,
       body: SafeArea(
@@ -257,26 +255,26 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(
+              padding: EdgeInsetsDirectional.fromSTEB(
                 padding.left,
                 padding.top,
                 padding.right,
                 AppSpacing.md,
               ),
               child: PageHeader(
-                title: 'Menu',
+                title: context.l10n.menu,
                 subtitle: [
-                  '${items.length} items · ${categories.length} categories',
+                  context.l10n.msg8(context.l10n.itemsCount(items.length), context.l10n.categoriesCount(categories.length)),
                   if (access.maxMenuCategories > 0)
-                    'max ${access.maxMenuCategories} categories',
+                    context.l10n.max(context.l10n.categoriesCount(access.maxMenuCategories)),
                   if (access.maxMenuItems > 0)
-                    'max ${access.maxMenuItems} items',
+                    context.l10n.max2(context.l10n.itemsCount(access.maxMenuItems)),
                 ].join(' · '),
                 actions: [
                   SizedBox(
                     width: context.isCompact ? double.infinity : 280,
                     child: AppSearchField(
-                      hint: 'Search items or code',
+                      hint: context.l10n.searchItemsOrCode,
                       onChanged: (v) =>
                           setState(() => _query = v.trim().toLowerCase()),
                     ),
@@ -293,7 +291,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                   children: [
                     for (final c in categories)
                       Padding(
-                        padding: const EdgeInsets.only(right: AppSpacing.sm),
+                        padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                         child: ChoiceChip(
                           label: Text(c.name),
                           selected: c.id == selectedId && _query.isEmpty,
@@ -306,7 +304,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                     if (canEdit && canAddCategory)
                       ActionChip(
                         avatar: const Icon(Icons.add_rounded, size: 18),
-                        label: const Text('Category'),
+                        label: Text(context.l10n.category),
                         onPressed: () => _addCategory(categories.length),
                       ),
                   ],
@@ -417,7 +415,7 @@ class _MenuItemCard extends ConsumerWidget {
                   )
                 else if (!item.available)
                   StatusBadge(
-                    label: 'Sold out',
+                    label: context.l10n.soldOut,
                     color: context.palette.danger,
                     dense: true,
                   ),

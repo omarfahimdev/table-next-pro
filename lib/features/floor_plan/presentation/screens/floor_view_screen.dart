@@ -86,20 +86,20 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
     final header = Padding(
       padding: context.pagePadding.copyWith(bottom: AppSpacing.md),
       child: PageHeader(
-        title: 'Live floor',
+        title: context.l10n.liveFloor,
         subtitle:
-            '$available available · $reserved reserved · $occupied occupied',
+            context.l10n.availableReservedOccupied(available, reserved, occupied),
         actions: [
           if (canEdit)
             OutlinedButton.icon(
               onPressed: () => context.push(AppRoutes.floorEditor),
               icon: const Icon(Icons.edit_location_alt_rounded),
-              label: const Text('Edit layout'),
+              label: Text(context.l10n.editLayout),
             ),
           FilledButton.icon(
             onPressed: () => context.go(AppRoutes.newReservation),
             icon: const Icon(Icons.add_rounded),
-            label: const Text('Reservation'),
+            label: Text(context.l10n.reservation),
           ),
         ],
       ),
@@ -120,13 +120,13 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
     } else if (floor == null) {
       body = EmptyState(
         icon: Icons.table_restaurant_rounded,
-        title: 'No floor plan yet',
-        message: 'Design your dining room: add tables with chairs, the kitchen, bar and register.',
+        title: context.l10n.noFloorPlanYet,
+        message: context.l10n.designYourDiningRoomAddTables,
         action: canEdit
             ? FilledButton.icon(
                 onPressed: () => context.push(AppRoutes.floorEditor),
                 icon: const Icon(Icons.design_services_rounded),
-                label: const Text('Open floor editor'),
+                label: Text(context.l10n.openFloorEditor),
               )
             : null,
       );
@@ -156,7 +156,7 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
                 } else if (live?.currentReservation != null) {
                   caption = Formatters.time(live!.currentReservation!.startAt);
                 } else if (live?.next != null) {
-                  caption = 'Next ${Formatters.time(live!.next!.startAt)}';
+                  caption = context.l10n.next(Formatters.time(live!.next!.startAt));
                 }
                 return TableVisual(
                   accent: tableStatusColor(context, status),
@@ -166,20 +166,20 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
               },
             ),
           ),
-          Positioned(
-            left: AppSpacing.lg,
+          PositionedDirectional(
+            start: AppSpacing.lg,
             bottom: AppSpacing.lg,
             child: _Legend(),
           ),
-          Positioned(
-            right: AppSpacing.lg,
+          PositionedDirectional(
+            end: AppSpacing.lg,
             bottom: AppSpacing.lg,
             child: Material(
               color: context.colors.surface,
               elevation: 2,
               borderRadius: AppRadius.mdAll,
               child: IconButton(
-                tooltip: 'Fit to screen',
+                tooltip: context.l10n.fitToScreen,
                 onPressed: () => _canvasKey.currentState?.fitToScreen(),
                 icon: const Icon(Icons.fit_screen_rounded),
               ),
@@ -204,7 +204,7 @@ class _FloorViewScreenState extends ConsumerState<FloorViewScreen> {
           const SizedBox(height: AppSpacing.sm),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.fromLTRB(
+              padding: EdgeInsetsDirectional.fromSTEB(
                 context.pagePadding.left,
                 0,
                 context.pagePadding.right,
@@ -286,9 +286,9 @@ class _Legend extends StatelessWidget {
         spacing: 14,
         runSpacing: 6,
         children: [
-          item(context.palette.tableAvailable, 'Available'),
-          item(context.palette.tableReserved, 'Reserved (< 1h)'),
-          item(context.palette.tableOccupied, 'Occupied'),
+          item(context.palette.tableAvailable, context.l10n.available),
+          item(context.palette.tableReserved, context.l10n.reserved1h),
+          item(context.palette.tableOccupied, context.l10n.occupied),
         ],
       ),
     );

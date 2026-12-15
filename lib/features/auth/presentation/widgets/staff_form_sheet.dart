@@ -4,13 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/phone/phone_editing_controller.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/pin_hasher.dart';
 import '../../../../core/widgets/common_widgets.dart';
 import '../../../../core/widgets/dialogs.dart';
+import '../../../../core/widgets/phone_input_field.dart';
 import '../../data/repositories/user_repository_impl.dart';
 import '../../domain/entities/app_user.dart';
 import '../../domain/entities/user_role.dart';
+import '../controllers/business_region_provider.dart';
 import '../controllers/session_controller.dart';
 
 /// Create / edit a staff member.
@@ -37,8 +40,9 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
   late final TextEditingController _username = TextEditingController(
     text: widget.user?.username,
   );
-  late final TextEditingController _phone = TextEditingController(
-    text: widget.user?.phone,
+  late final PhoneEditingController _phone = PhoneEditingController(
+    region: ref.read(defaultPhoneRegionProvider),
+    stored: widget.user?.phone,
   );
   final _pin = TextEditingController();
   late UserRole _role = widget.user?.role ?? UserRole.waiter;
@@ -63,7 +67,7 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
         current?.role != UserRole.owner &&
         !(current?.isSuperAdmin ?? false)) {
       context.showSnack(
-        'Only an owner can assign the Owner role.',
+        context.l10n.onlyAnOwnerCanAssignThe,
         error: true,
       );
       return;
@@ -75,7 +79,7 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
         final updated = widget.user!.copyWith(
           name: _name.text.trim(),
           username: _username.text.trim(),
-          phone: _phone.text.trim(),
+          phone: _phone.e164 ?? _phone.text.trim(),
           role: _role,
         );
         await repo.updateUser(
@@ -90,7 +94,7 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
             businessId: businessId,
             name: _name.text.trim(),
             username: _username.text.trim(),
-            phone: _phone.text.trim(),
+            phone: _phone.e164 ?? _phone.text.trim(),
             role: _role,
           ),
           pin: _pin.text,
@@ -99,7 +103,7 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
       if (!mounted) return;
       Navigator.of(context).pop();
       context.showSnack(
-        _isEdit ? 'Staff member updated' : 'Staff member added',
+        _isEdit ? context.l10n.staffMemberUpdated : context.l10n.staffMemberAdded,
       );
     } catch (e) {
       if (mounted) context.showError(e);
@@ -113,14 +117,14 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
     const gap = SizedBox(height: AppSpacing.md);
     final canManage = ref.watch(hasPermissionProvider(Permission.manageStaff));
     return SheetScaffold(
-      title: _isEdit ? 'Edit staff member' : 'Add staff member',
-      subtitle: 'Each staff member unlocks the app with their own PIN',
+      title: _isEdit ? context.l10n.editStaffMember : context.l10n.addStaffMember,
+      subtitle: context.l10n.eachStaffMemberUnlocksTheApp,
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
-        LoadingButton(label: 'Save', loading: _saving, onPressed: _save),
+        LoadingButton(label: context.l10n.save, loading: _saving, onPressed: _save),
       ],
       body: Form(
         key: _formKey,
@@ -130,9 +134,9 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
             TextFormField(
               controller: _name,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: 'Full name'),
+              decoration: InputDecoration(labelText: context.l10n.fullName),
               validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  (v == null || v.trim().isEmpty) ? context.l10n.requiredLabel : null,
             ),
             gap,
             TextFormField(
@@ -142,24 +146,20 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9._-]')),
               ],
-              decoration: const InputDecoration(
-                labelText: 'Username',
+              decoration: InputDecoration(
+                labelText: context.l10n.username,
                 helperText:
-                    'Unique across all restaurants; used to activate devices',
+                    context.l10n.uniqueAcrossAllRestaurantsUsedTo,
               ),
               validator: (v) => (v == null || v.trim().length < 3)
-                  ? 'At least 3 characters'
+                  ? context.l10n.atLeast3Characters
                   : null,
             ),
             gap,
-            TextFormField(
-              controller: _phone,
-              keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(labelText: 'Phone (optional)'),
-            ),
+            PhoneInputField(controller: _phone, required: false),
             if (canManage) ...[
               const SizedBox(height: AppSpacing.lg),
-              Text('Role', style: context.text.titleSmall),
+              Text(context.l10n.role, style: context.text.titleSmall),
               const SizedBox(height: AppSpacing.sm),
               Wrap(
                 spacing: AppSpacing.sm,
@@ -191,7 +191,7 @@ class _StaffFormSheetState extends ConsumerState<StaffFormSheet> {
               maxLength: AppConfig.pinLength,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               decoration: InputDecoration(
-                labelText: _isEdit ? 'New PIN (leave empty to keep)' : 'PIN',
+                labelText: _isEdit ? context.l10n.newPinLeaveEmptyToKeep : context.l10n.pin,
                 counterText: '',
                 prefixIcon: const Icon(Icons.pin_outlined),
               ),

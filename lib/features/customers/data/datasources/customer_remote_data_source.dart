@@ -63,10 +63,13 @@ class CustomerRemoteDataSource {
     _col.doc(id).snapshots().map((d) => d.exists ? _map(d) : null),
   );
 
-  Future<CustomerModel?> findByPhone(String normalized) =>
+  /// The customer whose `phoneNormalized` is any of [keys] (at most 30, the
+  /// Firestore `whereIn` limit). More than one key is used to also match
+  /// numbers saved in the legacy local format.
+  Future<CustomerModel?> findByPhoneKeys(List<String> keys) =>
       FirestoreGuard.read(() async {
         final snap = await _col
-            .where('phoneNormalized', isEqualTo: normalized)
+            .where('phoneNormalized', whereIn: keys)
             .limit(1)
             .get();
         return snap.docs.isEmpty ? null : _map(snap.docs.first);

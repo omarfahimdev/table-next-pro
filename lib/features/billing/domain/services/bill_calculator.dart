@@ -2,7 +2,7 @@ import '../entities/bill.dart';
 
 /// Pure bill maths.
 ///
-/// Order of operations (common for restaurants in Bangladesh & the region):
+/// Order of operations (service charge before tax, as many restaurants bill):
 /// 1. subtotal       = Σ line totals
 /// 2. discount       = % of subtotal or fixed amount (capped at subtotal)
 /// 3. service charge = rate × (subtotal − discount)

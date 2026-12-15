@@ -1,0 +1,197 @@
+# Tag-driven release: vX.Y.Z+N  ->  gates -> signed bundle -> Play INTERNAL testing.
+# Closed testing and production are promotions (promote.yml) of this exact build.
+#
+# The tag must equal "v" + the `version:` in pubspec.yaml (single source of truth),
+# and must point at a commit on main (or release/*).
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: '3.47.4'   # keep identical to ci.yml
+  PACKAGE_NAME: com.omarfahim.tablenextpro
+
+jobs:
+  gates:
+    name: CI gates
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build signed bundle
+    needs: gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Contract: tag matches pubspec and sits on a release branch"
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -1 | tr -d '[:space:]')
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag '$TAG' does not match pubspec version 'v$version'. Bump pubspec.yaml, merge, then tag."
+            exit 1
+          fi
+          case "$version" in
+            [0-9]*.[0-9]*.[0-9]*+[0-9]*) ;;
+            *) echo "::error::pubspec version must look like x.y.z+N (got '$version')."; exit 1 ;;
+          esac
+          if ! git branch -r --contains "$GITHUB_SHA" | grep -Eq 'origin/(main|release/.+)$'; then
+            echo "::error::Tagged commit is not on main or release/*. Merge first, then tag."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            android/*.gradle*
+            android/**/gradle-wrapper.properties
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Decode upload keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::Secret KEYSTORE_BASE64 is missing."
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload-keystore.jks"
+
+      - name: Build signed app bundle (obfuscated, symbols split out)
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          REQUIRE_RELEASE_SIGNING: 'true'
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload-keystore.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          flutter build appbundle --release \
+            --obfuscate --split-debug-info="build/symbols/$VERSION"
+
+      - name: "Contract: bundle is signed with the upload key, not a debug key"
+        run: |
+          cert="$RUNNER_TEMP/cert.txt"
+          keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab | tee "$cert"
+          if grep -qi 'Android Debug' "$cert"; then
+            echo "::error::Bundle is signed with the Android debug key."
+            exit 1
+          fi
+          {
+            echo '### Upload certificate'
+            echo '```'
+            grep -E 'Owner:|SHA256:' "$cert"
+            echo '```'
+            echo 'Compare SHA256 with the *upload key* certificate in Play Console > App integrity.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stage release files
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p dist
+          cp build/app/outputs/bundle/release/app-release.aab "dist/table_next_pro-$VERSION.aab"
+          (cd build/symbols && zip -qr "../../dist/symbols-$VERSION.zip" "$VERSION")
+          mapping=build/app/outputs/mapping/release/mapping.txt
+          if [ -f "$mapping" ]; then cp "$mapping" dist/mapping.txt; else echo "::notice::No R8 mapping.txt produced."; fi
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Remove keystore from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload-keystore.jks"
+
+  publish-internal:
+    name: Publish to Play internal testing
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: play-internal
+    permissions:
+      contents: write   # create the GitHub Release holding the AAB + symbols
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: dist
+
+      - name: Restore Play service account key
+        env:
+          PLAY_STORE_JSON_KEY_BASE64: ${{ secrets.PLAY_STORE_JSON_KEY_BASE64 }}
+        run: |
+          umask 077
+          printf '%s' "$PLAY_STORE_JSON_KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/play-service-account.json"
+          jq empty "$RUNNER_TEMP/play-service-account.json"   # fails here if the secret is not valid JSON
+
+      - name: Locate R8 mapping file (optional)
+        id: mapping
+        run: |
+          if [ -f dist/mapping.txt ]; then echo "file=dist/mapping.txt" >> "$GITHUB_OUTPUT"; else echo "file=" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Upload to Google Play (internal track)
+        # VERIFY: confirm the current major of this third-party action, then
+        # pin it to a full commit SHA. It receives the service-account key.
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: ${{ runner.temp }}/play-service-account.json
+          packageName: ${{ env.PACKAGE_NAME }}
+          releaseFiles: dist/table_next_pro-${{ env.VERSION }}.aab
+          releaseName: ${{ env.VERSION }}
+          track: internal
+          # Set repository variable PLAY_RELEASE_STATUS=draft while the app is
+          # still in Play's draft state; delete it afterwards.
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
+          mappingFile: ${{ steps.mapping.outputs.file }}
+
+      - name: Remove service account key from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/play-service-account.json"
+
+      - name: GitHub Release (bundle + symbols + mapping, kept with the tag)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; leaving it as is."
+          else
+            gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes --prerelease dist/*
+          fi

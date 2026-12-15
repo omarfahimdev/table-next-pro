@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Firestore / Firebase need network access in release builds. The Flutter
+         template only declares this in the debug and profile manifests. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="table_next_pro"
         android:name="${applicationName}"

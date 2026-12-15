@@ -65,7 +65,7 @@ class SheetScaffold extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: EdgeInsets.fromLTRB(
+          padding: EdgeInsetsDirectional.fromSTEB(
             AppSpacing.xl,
             context.isCompact ? 0 : AppSpacing.xl,
             AppSpacing.md,
@@ -89,7 +89,7 @@ class SheetScaffold extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Close',
+                tooltip: context.l10n.close,
                 onPressed: () => Navigator.of(context).maybePop(),
                 icon: const Icon(Icons.close_rounded),
               ),
@@ -99,7 +99,7 @@ class SheetScaffold extends StatelessWidget {
         Flexible(
           child: scrollable
               ? SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
                     AppSpacing.xl,
                     AppSpacing.sm,
                     AppSpacing.xl,
@@ -137,8 +137,8 @@ Future<bool> showConfirmDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Confirm',
-  String cancelLabel = 'Cancel',
+  String? confirmLabel,
+  String? cancelLabel,
   bool destructive = false,
 }) async {
   final result = await showDialog<bool>(
@@ -152,7 +152,7 @@ Future<bool> showConfirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(cancelLabel),
+          child: Text(cancelLabel ?? ctx.l10n.cancel),
         ),
         FilledButton(
           style: destructive
@@ -162,7 +162,7 @@ Future<bool> showConfirmDialog(
                 )
               : null,
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(confirmLabel),
+          child: Text(confirmLabel ?? ctx.l10n.confirm),
         ),
       ],
     ),
@@ -176,7 +176,7 @@ Future<String?> showTextPrompt(
   required String title,
   String? label,
   String? initialValue,
-  String confirmLabel = 'Save',
+  String? confirmLabel,
   String? Function(String value)? validator,
 }) {
   return showDialog<String>(
@@ -185,7 +185,7 @@ Future<String?> showTextPrompt(
       title: title,
       label: label,
       initialValue: initialValue,
-      confirmLabel: confirmLabel,
+      confirmLabel: confirmLabel ?? context.l10n.save,
       validator: validator,
     ),
   );
@@ -247,7 +247,7 @@ class _TextPromptDialogState extends State<_TextPromptDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(onPressed: _submit, child: Text(widget.confirmLabel)),
       ],

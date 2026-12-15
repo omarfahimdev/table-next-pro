@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../errors/app_exception.dart';
+import '../l10n/app_l10n.dart';
 import '../theme/app_palette.dart';
 
 extension BuildContextX on BuildContext {
+  AppLocalizations get l10n => AppLocalizations.of(this);
   ThemeData get theme => Theme.of(this);
   ColorScheme get colors => Theme.of(this).colorScheme;
   TextTheme get text => Theme.of(this).textTheme;

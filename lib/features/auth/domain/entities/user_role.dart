@@ -1,3 +1,5 @@
+import '../../../../core/l10n/app_l10n.dart';
+
 /// Fine grained capabilities checked by the UI and controllers.
 enum Permission {
   manageBusiness,
@@ -16,19 +18,25 @@ enum Permission {
 
 /// Staff roles. Each role maps to a fixed set of [Permission]s.
 enum UserRole {
-  owner('Owner'),
-  manager('Manager'),
-  host('Host'),
-  cashier('Cashier'),
-  waiter('Waiter'),
+  owner,
+  manager,
+  host,
+  cashier,
+  waiter,
 
   /// Platform owner. Not tied to a single business; manages every restaurant
   /// and can open any of them. Never assignable from the staff screen.
-  superAdmin('Super Admin');
+  superAdmin;
 
-  const UserRole(this.label);
-
-  final String label;
+  /// Localized display name.
+  String get label => switch (this) {
+    UserRole.owner => appL10n.owner,
+    UserRole.manager => appL10n.manager,
+    UserRole.host => appL10n.host,
+    UserRole.cashier => appL10n.cashier,
+    UserRole.waiter => appL10n.waiter,
+    UserRole.superAdmin => appL10n.superAdmin2,
+  };
 
   bool get isSuperAdmin => this == UserRole.superAdmin;
 
@@ -56,11 +64,11 @@ enum UserRole {
   bool can(Permission permission) => permissions.contains(permission);
 
   String get description => switch (this) {
-    UserRole.superAdmin => 'Platform owner: all restaurants and all settings',
-    UserRole.owner => 'Full access except platform diagnostics',
-    UserRole.manager => 'Everything except diagnostics',
-    UserRole.host => 'Reservations, customers and opening tables',
-    UserRole.cashier => 'Billing, payments, reservations and reports',
-    UserRole.waiter => 'Taking orders and reservations',
+    UserRole.superAdmin => appL10n.platformOwnerAllRestaurantsAndAll,
+    UserRole.owner => appL10n.fullAccessExceptPlatformDiagnostics,
+    UserRole.manager => appL10n.everythingExceptDiagnostics,
+    UserRole.host => appL10n.reservationsCustomersAndOpeningTables,
+    UserRole.cashier => appL10n.billingPaymentsReservationsAndReports,
+    UserRole.waiter => appL10n.takingOrdersAndReservations,
   };
 }

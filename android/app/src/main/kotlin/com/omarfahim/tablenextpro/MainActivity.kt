@@ -1,4 +1,4 @@
-package com.omarfahim.table_next_pro
+package com.omarfahim.tablenextpro
 
 import io.flutter.embedding.android.FlutterActivity
 

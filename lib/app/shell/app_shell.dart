@@ -8,6 +8,7 @@ import '../../core/extensions/context_extensions.dart';
 import '../../core/responsive/breakpoints.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../core/widgets/app_logo.dart';
 import '../../core/widgets/common_widgets.dart';
 import '../../core/widgets/offline_banner.dart';
 import '../../features/auth/presentation/controllers/session_controller.dart';
@@ -71,12 +72,12 @@ class AppShell extends ConsumerWidget {
                 NavigationDestination(
                   icon: Icon(d.icon),
                   selectedIcon: Icon(d.selectedIcon),
-                  label: d.label,
+                  label: d.labelOf(context),
                 ),
-              const NavigationDestination(
-                icon: Icon(Icons.grid_view_outlined),
-                selectedIcon: Icon(Icons.grid_view_rounded),
-                label: 'More',
+              NavigationDestination(
+                icon: const Icon(Icons.grid_view_outlined),
+                selectedIcon: const Icon(Icons.grid_view_rounded),
+                label: context.l10n.more,
               ),
             ],
           ),
@@ -100,7 +101,7 @@ class AppShell extends ConsumerWidget {
                       top: AppSpacing.lg,
                       bottom: AppSpacing.md,
                     ),
-                    child: _BrandMark(size: 40),
+                    child: AppLogo(size: 40),
                   ),
                   trailing: const Padding(
                     padding: EdgeInsets.only(
@@ -114,7 +115,7 @@ class AppShell extends ConsumerWidget {
                       NavigationRailDestination(
                         icon: Icon(d.icon),
                         selectedIcon: Icon(d.selectedIcon),
-                        label: Text(d.label),
+                        label: Text(d.labelOf(context)),
                       ),
                   ],
                 ),
@@ -145,7 +146,7 @@ class AppShell extends ConsumerWidget {
         final user = ref.read(currentUserProvider);
         final business = ref.read(currentBusinessProvider);
         return Padding(
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsetsDirectional.fromSTEB(
             AppSpacing.lg,
             0,
             AppSpacing.lg,
@@ -168,7 +169,7 @@ class AppShell extends ConsumerWidget {
                       ref.read(sessionControllerProvider.notifier).lock();
                     },
                     icon: const Icon(Icons.lock_rounded, size: 18),
-                    label: const Text('Lock'),
+                    label: Text(context.l10n.lock),
                   ),
                 ),
               const Divider(height: AppSpacing.xl),
@@ -180,7 +181,7 @@ class AppShell extends ConsumerWidget {
                 ListTile(
                   selected: i == currentIndex,
                   leading: Icon(NavDestination.all[i].icon),
-                  title: Text(NavDestination.all[i].label),
+                  title: Text(NavDestination.all[i].labelOf(context)),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () {
                     Navigator.of(sheetContext).pop();
@@ -224,8 +225,8 @@ class _AdminBanner extends StatelessWidget {
               Expanded(
                 child: Text(
                   business == null
-                      ? 'Super admin'
-                      : 'Super admin · viewing ${business!.name}',
+                      ? context.l10n.superAdmin
+                      : context.l10n.superAdminViewing(business!.name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.text.labelMedium?.copyWith(
@@ -238,38 +239,11 @@ class _AdminBanner extends StatelessWidget {
                 onPressed: onAllRestaurants,
                 style: TextButton.styleFrom(foregroundColor: Colors.white),
                 icon: const Icon(Icons.storefront_rounded, size: 18),
-                label: const Text('All restaurants'),
+                label: Text(context.l10n.allRestaurants),
               ),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _BrandMark extends StatelessWidget {
-  const _BrandMark({this.size = 36});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [context.colors.primary, context.colors.secondary],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(size * 0.3),
-      ),
-      child: Icon(
-        Icons.table_restaurant_rounded,
-        color: Colors.white,
-        size: size * 0.55,
       ),
     );
   }
@@ -285,7 +259,7 @@ class _RailUserButton extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         IconButton.filledTonal(
-          tooltip: 'Lock screen',
+          tooltip: context.l10n.lockScreen,
           onPressed: () => ref.read(sessionControllerProvider.notifier).lock(),
           icon: const Icon(Icons.lock_rounded),
         ),
@@ -320,10 +294,10 @@ class _Sidebar extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 24, 20, 20),
               child: Row(
                 children: [
-                  const _BrandMark(size: 40),
+                  const AppLogo(size: 40),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
@@ -396,7 +370,7 @@ class _Sidebar extends ConsumerWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Lock screen',
+                        tooltip: context.l10n.lockScreen,
                         onPressed: () =>
                             ref.read(sessionControllerProvider.notifier).lock(),
                         icon: const Icon(Icons.lock_rounded),
@@ -447,7 +421,7 @@ class _SidebarItem extends StatelessWidget {
                 ),
                 const SizedBox(width: 14),
                 Text(
-                  destination.label,
+                  destination.labelOf(context),
                   style: context.text.titleSmall?.copyWith(
                     color: selected
                         ? context.colors.primary

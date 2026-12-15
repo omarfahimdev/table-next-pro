@@ -49,7 +49,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
           ? FloatingActionButton.extended(
               onPressed: _newBill,
               icon: const Icon(Icons.add_rounded),
-              label: const Text('New bill'),
+              label: Text(context.l10n.newBill),
             )
           : null,
       body: SafeArea(
@@ -58,16 +58,19 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right, AppSpacing.md),
+              padding: EdgeInsetsDirectional.fromSTEB(padding.left, padding.top, padding.right, AppSpacing.md),
               child: PageHeader(
-                title: 'Billing',
-                subtitle: '${open.value?.length ?? 0} open · ${business?.money(openTotal) ?? ''} pending',
+                title: context.l10n.billing,
+                subtitle: context.l10n.billsPendingSummary(
+                  open.value?.length ?? 0,
+                  business?.money(openTotal) ?? '',
+                ),
                 actions: [
                   SegmentedButton<_BillingTab>(
                     showSelectedIcon: false,
-                    segments: const [
-                      ButtonSegment(value: _BillingTab.open, icon: Icon(Icons.receipt_rounded), label: Text('Open')),
-                      ButtonSegment(value: _BillingTab.history, icon: Icon(Icons.history_rounded), label: Text('History')),
+                    segments: [
+                      ButtonSegment(value: _BillingTab.open, icon: const Icon(Icons.receipt_rounded), label: Text(context.l10n.open)),
+                      ButtonSegment(value: _BillingTab.history, icon: const Icon(Icons.history_rounded), label: Text(context.l10n.history)),
                     ],
                     selected: {_tab},
                     onSelectionChanged: (s) => setState(() => _tab = s.first),
@@ -76,7 +79,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                     FilledButton.icon(
                       onPressed: _newBill,
                       icon: const Icon(Icons.add_rounded),
-                      label: const Text('New bill'),
+                      label: Text(context.l10n.newBill),
                     ),
                 ],
               ),
@@ -115,12 +118,12 @@ class _OpenBills extends ConsumerWidget {
         if (bills.isEmpty) {
           return EmptyState(
             icon: Icons.receipt_long_rounded,
-            title: 'No open bills',
-            message: 'Start a bill from a table on the floor, a seated reservation, or here.',
+            title: context.l10n.noOpenBills,
+            message: context.l10n.startABillFromATable,
             action: FilledButton.icon(
               onPressed: onNew,
               icon: const Icon(Icons.add_rounded),
-              label: const Text('New bill'),
+              label: Text(context.l10n.newBill),
             ),
           );
         }
@@ -128,7 +131,7 @@ class _OpenBills extends ConsumerWidget {
           builder: (context, c) {
             final cols = adaptiveColumns(c.maxWidth, minTileWidth: 280, maxColumns: 4);
             return GridView.builder(
-              padding: EdgeInsets.fromLTRB(padding.left, 0, padding.right, 96),
+              padding: EdgeInsetsDirectional.fromSTEB(padding.left, 0, padding.right, 96),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: cols,
                 mainAxisExtent: 156,
@@ -187,7 +190,7 @@ class _OpenBills extends ConsumerWidget {
                       Row(
                         children: [
                           Text(
-                            '${b.itemCount} items · ${b.guests} guests',
+                            context.l10n.msg2(context.l10n.itemsCount(b.itemCount), context.l10n.guestsCount(b.guests)),
                             style: context.text.bodySmall?.copyWith(color: context.palette.textMuted),
                           ),
                           const Spacer(),
@@ -245,14 +248,14 @@ class _History extends ConsumerWidget {
               final revenue = paid.fold<double>(0, (s, b) => s + b.totals.total);
               final guests = paid.fold<int>(0, (s, b) => s + b.guests);
               if (list.isEmpty) {
-                return const EmptyState(
+                return EmptyState(
                   icon: Icons.history_rounded,
-                  title: 'No closed bills',
-                  message: 'Settled and voided bills for this day appear here.',
+                  title: context.l10n.noClosedBills,
+                  message: context.l10n.settledAndVoidedBillsForThis,
                 );
               }
               return ListView(
-                padding: EdgeInsets.fromLTRB(padding.left, 0, padding.right, 96),
+                padding: EdgeInsetsDirectional.fromSTEB(padding.left, 0, padding.right, 96),
                 children: [
                   LayoutBuilder(
                     builder: (context, c) {
@@ -264,13 +267,13 @@ class _History extends ConsumerWidget {
                         children: [
                           SizedBox(
                             width: w,
-                            child: StatCard(icon: Icons.payments_rounded, label: 'Revenue', value: business.money(revenue)),
+                            child: StatCard(icon: Icons.payments_rounded, label: context.l10n.revenue, value: business.money(revenue)),
                           ),
                           SizedBox(
                             width: w,
                             child: StatCard(
                               icon: Icons.receipt_long_rounded,
-                              label: 'Bills paid',
+                              label: context.l10n.billsPaid,
                               value: '${paid.length}',
                               color: context.colors.secondary,
                             ),
@@ -279,7 +282,7 @@ class _History extends ConsumerWidget {
                             width: w,
                             child: StatCard(
                               icon: Icons.people_alt_rounded,
-                              label: 'Guests',
+                              label: context.l10n.guests,
                               value: '$guests',
                               color: context.palette.info,
                             ),
@@ -288,7 +291,7 @@ class _History extends ConsumerWidget {
                             width: w,
                             child: StatCard(
                               icon: Icons.analytics_rounded,
-                              label: 'Avg. bill',
+                              label: context.l10n.avgBill,
                               value: business.money(paid.isEmpty ? 0 : revenue / paid.length),
                               color: context.palette.violet,
                             ),
@@ -323,7 +326,7 @@ class _History extends ConsumerWidget {
                               ),
                             ),
                             if (b.status == BillStatus.voided)
-                              StatusBadge(label: 'Void', color: context.palette.danger, dense: true)
+                              StatusBadge(label: context.l10n.voidLabel, color: context.palette.danger, dense: true)
                             else
                               Text(
                                 business.money(b.totals.total),

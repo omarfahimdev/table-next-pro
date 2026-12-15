@@ -193,7 +193,7 @@ class StatCard extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               FittedBox(
                 fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(
                   value,
                   style: context.text.headlineSmall?.copyWith(
@@ -274,7 +274,7 @@ class _AppSearchFieldState extends State<AppSearchField> {
           suffixIcon: value.text.isEmpty
               ? null
               : IconButton(
-                  tooltip: 'Clear',
+                  tooltip: context.l10n.clear,
                   icon: const Icon(Icons.close_rounded),
                   onPressed: () {
                     _controller.clear();

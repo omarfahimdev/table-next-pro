@@ -5,6 +5,8 @@ import '../../../../core/config/app_config.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/responsive/breakpoints.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/widgets/app_logo.dart';
+import '../../../../core/widgets/language_menu_button.dart';
 
 /// Split layout for authentication screens: a branded hero panel on
 /// tablets/desktop and a compact header on phones.
@@ -12,18 +14,17 @@ class AuthLayout extends StatelessWidget {
   const AuthLayout({
     super.key,
     required this.child,
-    this.heroTitle = 'Run your floor\nwith confidence.',
-    this.heroSubtitle =
-        'Reservations, live table status, customers and billing — in sync across every device.',
+    this.heroTitle,
+    this.heroSubtitle,
   });
 
   final Widget child;
-  final String heroTitle;
-  final String heroSubtitle;
+  final String? heroTitle;
+  final String? heroSubtitle;
 
   @override
   Widget build(BuildContext context) {
-    final form = Center(
+    final formBody = Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.xl),
         child: ConstrainedBox(
@@ -31,6 +32,19 @@ class AuthLayout extends StatelessWidget {
           child: child.animate().fadeIn(duration: 350.ms).slideY(begin: 0.03, end: 0),
         ),
       ),
+    );
+
+    // The language switcher sits on the form side so it is reachable before
+    // anyone has signed in.
+    final form = Stack(
+      children: [
+        formBody,
+        const PositionedDirectional(
+          top: AppSpacing.sm,
+          end: AppSpacing.sm,
+          child: LanguageMenuButton(),
+        ),
+      ],
     );
 
     if (context.isCompact) {
@@ -42,7 +56,10 @@ class AuthLayout extends StatelessWidget {
         children: [
           Expanded(
             flex: context.screenClass.isExpanded ? 6 : 5,
-            child: _HeroPanel(title: heroTitle, subtitle: heroSubtitle),
+            child: _HeroPanel(
+              title: heroTitle ?? context.l10n.runYourFloorWithConfidence,
+              subtitle: heroSubtitle ?? context.l10n.reservationsLiveTableStatusCustomersAnd,
+            ),
           ),
           Expanded(flex: 5, child: SafeArea(child: form)),
         ],
@@ -71,20 +88,20 @@ class _HeroPanel extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          const Positioned(
-            right: -80,
+          const PositionedDirectional(
+            end: -80,
             top: -60,
             child: _Blob(size: 320, opacity: 0.10),
           ),
-          const Positioned(
-            left: -60,
+          const PositionedDirectional(
+            start: -60,
             bottom: -80,
             child: _Blob(size: 280, opacity: 0.08),
           ),
           // Decorative tables
-          const Positioned(right: 60, bottom: 140, child: _GhostTable(size: 120, round: true)),
-          const Positioned(right: 210, bottom: 70, child: _GhostTable(size: 90, round: false)),
-          const Positioned(right: 140, top: 160, child: _GhostTable(size: 70, round: true)),
+          const PositionedDirectional(end: 60, bottom: 140, child: _GhostTable(size: 120, round: true)),
+          const PositionedDirectional(end: 210, bottom: 70, child: _GhostTable(size: 90, round: false)),
+          const PositionedDirectional(end: 140, top: 160, child: _GhostTable(size: 70, round: true)),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.xxl + 8),
@@ -96,11 +113,12 @@ class _HeroPanel extends StatelessWidget {
                       Container(
                         width: 44,
                         height: 44,
+                        padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.18),
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        child: const Icon(Icons.table_restaurant_rounded, color: Colors.white),
+                        child: const AppLogo(size: 32),
                       ),
                       const SizedBox(width: AppSpacing.md),
                       Text(
@@ -129,14 +147,14 @@ class _HeroPanel extends StatelessWidget {
                     ),
                   ).animate().fadeIn(delay: 150.ms, duration: 500.ms),
                   const SizedBox(height: AppSpacing.xxl),
-                  const Wrap(
+                  Wrap(
                     spacing: AppSpacing.sm,
                     runSpacing: AppSpacing.sm,
                     children: [
-                      _FeatureChip(icon: Icons.event_available_rounded, label: 'Reservations'),
-                      _FeatureChip(icon: Icons.grid_view_rounded, label: 'Floor plans'),
-                      _FeatureChip(icon: Icons.receipt_long_rounded, label: 'Billing'),
-                      _FeatureChip(icon: Icons.cloud_sync_rounded, label: 'Realtime sync'),
+                      _FeatureChip(icon: Icons.event_available_rounded, label: context.l10n.reservations),
+                      _FeatureChip(icon: Icons.grid_view_rounded, label: context.l10n.floorPlans),
+                      _FeatureChip(icon: Icons.receipt_long_rounded, label: context.l10n.billing),
+                      _FeatureChip(icon: Icons.cloud_sync_rounded, label: context.l10n.realtimeSync),
                     ],
                   ).animate().fadeIn(delay: 300.ms, duration: 500.ms),
                 ],

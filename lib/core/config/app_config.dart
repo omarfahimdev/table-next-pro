@@ -9,7 +9,6 @@ import 'package:flutter/foundation.dart';
 /// ```
 abstract final class AppConfig {
   static const String appName = 'TableNext Pro';
-  static const String appTagline = 'Reservations · Floor · Billing';
   static const String appVersion = '1.0.0';
 
   /// Code required to create a brand-new business from the activation
@@ -29,6 +28,11 @@ abstract final class AppConfig {
 
   /// Default inactivity auto-lock in minutes (0 = never).
   static const int defaultAutoLockMinutes = 5;
+
+  /// Minimum time the splash screen stays visible at launch, even when the
+  /// session restores faster. 1.5 s is the usual range for branded splash
+  /// screens: long enough to register, short enough not to feel slow.
+  static const Duration splashMinDuration = Duration(milliseconds: 1500);
 
   /// Page size used for large collections (customers).
   static const int customersPageSize = 25;

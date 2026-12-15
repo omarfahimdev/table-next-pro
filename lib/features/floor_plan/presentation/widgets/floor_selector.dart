@@ -5,6 +5,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../domain/entities/floor_area.dart';
 import '../controllers/floor_providers.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 /// Horizontal list of floor chips.
 class FloorTabs extends ConsumerWidget {
@@ -30,7 +31,7 @@ class FloorTabs extends ConsumerWidget {
         children: [
           for (final f in floors)
             Padding(
-              padding: const EdgeInsets.only(right: AppSpacing.sm),
+              padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
               child: ChoiceChip(
                 avatar: Icon(
                   Icons.layers_rounded,
@@ -58,14 +59,19 @@ class FloorTabs extends ConsumerWidget {
 
 /// Canvas size presets for a floor.
 enum CanvasPreset {
-  small('Small', 1200, 800),
-  medium('Medium', 1600, 1000),
-  large('Large', 2200, 1400),
-  xl('Extra large', 3000, 1800);
+  small(1200, 800),
+  medium(1600, 1000),
+  large(2200, 1400),
+  xl(3000, 1800);
+  String get label => switch (this) {
+    CanvasPreset.small => appL10n.small,
+    CanvasPreset.medium => appL10n.medium,
+    CanvasPreset.large => appL10n.large,
+    CanvasPreset.xl => appL10n.extraLarge,
+  };
 
-  const CanvasPreset(this.label, this.width, this.height);
 
-  final String label;
+  const CanvasPreset(this.width, this.height);
   final double width;
   final double height;
 }

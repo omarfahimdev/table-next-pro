@@ -42,10 +42,10 @@ class CustomerDetailView extends ConsumerWidget {
       onRetry: () => ref.invalidate(customerByIdProvider(customerId)),
       data: (customer) {
         if (customer == null) {
-          return const EmptyState(
+          return EmptyState(
             icon: Icons.person_off_rounded,
-            title: 'Customer not found',
-            message: 'This customer may have been deleted.',
+            title: context.l10n.customerNotFound,
+            message: context.l10n.thisCustomerMayHaveBeenDeleted,
           );
         }
         return _CustomerDetailBody(customer: customer, onDeleted: onDeleted);
@@ -63,9 +63,9 @@ class _CustomerDetailBody extends ConsumerWidget {
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final ok = await showConfirmDialog(
       context,
-      title: 'Delete ${customer.name}?',
-      message: 'The customer profile is removed. Past reservations and bills are kept.',
-      confirmLabel: 'Delete',
+      title: context.l10n.delete(customer.name),
+      message: context.l10n.theCustomerProfileIsRemovedPast,
+      confirmLabel: context.l10n.delete2,
       destructive: true,
     );
     if (!ok) return;
@@ -75,7 +75,7 @@ class _CustomerDetailBody extends ConsumerWidget {
         ref.read(customerListProvider.notifier).removeLocal(customer.id);
       }
       onDeleted?.call();
-      if (context.mounted) context.showSnack('Customer deleted');
+      if (context.mounted) context.showSnack(context.l10n.customerDeleted);
     } catch (e) {
       if (context.mounted) context.showError(e);
     }
@@ -114,7 +114,7 @@ class _CustomerDetailBody extends ConsumerWidget {
                         if (c.isVip) ...[
                           const SizedBox(width: AppSpacing.sm),
                           StatusBadge(
-                            label: 'VIP',
+                            label: context.l10n.vip,
                             color: context.palette.warning,
                             icon: Icons.star_rounded,
                           ),
@@ -145,21 +145,21 @@ class _CustomerDetailBody extends ConsumerWidget {
                 onPressed: () =>
                     context.go(AppRoutes.newReservationWith(customerId: c.id)),
                 icon: const Icon(Icons.event_available_rounded, size: 18),
-                label: const Text('New reservation'),
+                label: Text(context.l10n.newReservation),
               ),
               OutlinedButton.icon(
                 onPressed: () => launchUrl(Uri(scheme: 'tel', path: c.phone)),
                 icon: const Icon(Icons.call_rounded, size: 18),
-                label: const Text('Call'),
+                label: Text(context.l10n.call),
               ),
               OutlinedButton.icon(
                 onPressed: () => CustomerFormSheet.show(context, customer: c),
                 icon: const Icon(Icons.edit_rounded, size: 18),
-                label: const Text('Edit'),
+                label: Text(context.l10n.edit),
               ),
               if (canDelete)
                 IconButton(
-                  tooltip: 'Delete customer',
+                  tooltip: context.l10n.deleteCustomer,
                   onPressed: () => _delete(context, ref),
                   icon: Icon(Icons.delete_outline_rounded, color: context.palette.danger),
                 ),
@@ -179,7 +179,7 @@ class _CustomerDetailBody extends ConsumerWidget {
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
-                      'Frequent no-show: ${c.noShowCount} of ${c.reservationCount} reservations. Consider confirming by phone.',
+                      context.l10n.frequentNoShowOfConsiderConfirming(c.noShowCount, context.l10n.reservationsCount(c.reservationCount)),
                       style: context.text.bodySmall,
                     ),
                   ),
@@ -195,18 +195,18 @@ class _CustomerDetailBody extends ConsumerWidget {
       builder: (context, constraints) {
         final cols = adaptiveColumns(constraints.maxWidth, minTileWidth: 150, maxColumns: 4);
         final tiles = [
-          _MiniStat(label: 'Visits', value: '${c.visitCount}', icon: Icons.restaurant_rounded),
-          _MiniStat(label: 'Reservations', value: '${c.reservationCount}', icon: Icons.event_note_rounded),
-          _MiniStat(label: 'Total spent', value: money(c.totalSpent), icon: Icons.payments_rounded),
-          _MiniStat(label: 'Avg. spend', value: money(c.averageSpend), icon: Icons.trending_up_rounded),
+          _MiniStat(label: context.l10n.visits, value: '${c.visitCount}', icon: Icons.restaurant_rounded),
+          _MiniStat(label: context.l10n.reservations, value: '${c.reservationCount}', icon: Icons.event_note_rounded),
+          _MiniStat(label: context.l10n.totalSpent, value: money(c.totalSpent), icon: Icons.payments_rounded),
+          _MiniStat(label: context.l10n.avgSpend, value: money(c.averageSpend), icon: Icons.trending_up_rounded),
           _MiniStat(
-            label: 'No-shows',
+            label: context.l10n.noShows,
             value: '${c.noShowCount}',
             icon: Icons.person_off_rounded,
             color: c.noShowCount > 0 ? context.palette.danger : null,
           ),
           _MiniStat(
-            label: 'Last visit',
+            label: context.l10n.lastVisit,
             value: c.lastVisitAt == null ? '—' : Formatters.relativeDay(c.lastVisitAt!),
             icon: Icons.schedule_rounded,
           ),
@@ -232,7 +232,7 @@ class _CustomerDetailBody extends ConsumerWidget {
         if (c.tags.isNotEmpty || c.notes.isNotEmpty || c.birthday != null) ...[
           const SizedBox(height: AppSpacing.lg),
           SectionCard(
-            title: 'Preferences',
+            title: context.l10n.preferences,
             icon: Icons.favorite_border_rounded,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -244,7 +244,7 @@ class _CustomerDetailBody extends ConsumerWidget {
                       children: [
                         const Icon(Icons.cake_rounded, size: 18),
                         const SizedBox(width: AppSpacing.sm),
-                        Text('Birthday · ${Formatters.dayShort(c.birthday!)}'),
+                        Text(context.l10n.birthday(Formatters.dayShort(c.birthday!))),
                       ],
                     ),
                   ),
@@ -297,7 +297,7 @@ class _MiniStat extends StatelessWidget {
               children: [
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: Text(
                     value,
                     style: context.text.titleMedium?.copyWith(
@@ -330,10 +330,10 @@ class _ReservationHistory extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final history = ref.watch(customerReservationsProvider(customerId));
     return SectionCard(
-      title: 'Reservation history',
+      title: context.l10n.reservationHistory,
       icon: Icons.history_rounded,
       trailing: IconButton(
-        tooltip: 'Refresh',
+        tooltip: context.l10n.refresh,
         onPressed: () => ref.invalidate(customerReservationsProvider(customerId)),
         icon: const Icon(Icons.refresh_rounded),
       ),
@@ -346,7 +346,7 @@ class _ReservationHistory extends ConsumerWidget {
         data: (list) {
           if (list.isEmpty) {
             return Text(
-              'No reservations yet.',
+              context.l10n.noReservationsYet,
               style: context.text.bodyMedium?.copyWith(color: context.palette.textMuted),
             );
           }
@@ -384,8 +384,11 @@ class _ReservationHistoryTile extends StatelessWidget {
       ),
       title: Text('${Formatters.dayShort(r.startAt)} · ${Formatters.time(r.startAt)}'),
       subtitle: Text(
-        '${r.partySize} guests · ${r.tablesLabel}'
-        '${r.occasion != ReservationOccasion.none ? ' · ${r.occasion.label}' : ''}',
+        [
+          context.l10n.guestsCount(r.partySize),
+          r.tablesLabel,
+          if (r.occasion != ReservationOccasion.none) r.occasion.label,
+        ].join(' · '),
       ),
       trailing: StatusBadge(label: r.status.label, color: color, dense: true),
     );
@@ -402,7 +405,7 @@ class _BillHistory extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bills = ref.watch(customerBillsProvider(customerId));
     return SectionCard(
-      title: 'Bills',
+      title: context.l10n.bills,
       icon: Icons.receipt_long_rounded,
       child: bills.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -411,7 +414,7 @@ class _BillHistory extends ConsumerWidget {
           final paid = list.where((b) => b.status == BillStatus.paid).toList();
           if (paid.isEmpty) {
             return Text(
-              'No bills yet.',
+              context.l10n.noBillsYet,
               style: context.text.bodyMedium?.copyWith(color: context.palette.textMuted),
             );
           }

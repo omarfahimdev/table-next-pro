@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/config/app_config.dart';
 import '../core/extensions/context_extensions.dart';
 import '../core/theme/app_tokens.dart';
+import '../core/widgets/app_logo.dart';
 import '../core/widgets/state_views.dart';
 import '../features/auth/presentation/controllers/session_controller.dart';
 
@@ -20,40 +21,19 @@ class SplashScreen extends ConsumerWidget {
     return Scaffold(
       body: Center(
         child: session.hasError && !session.isLoading
-            ? ErrorState(
-                error: session.error!,
-                onRetry: () => ref.invalidate(sessionControllerProvider),
-              )
+            ? ErrorState(error: session.error!, onRetry: () => ref.invalidate(sessionControllerProvider))
             : Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 84,
-                    height: 84,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [context.colors.primary, context.colors.secondary],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(26),
-                    ),
-                    child: const Icon(
-                      Icons.table_restaurant_rounded,
-                      color: Colors.white,
-                      size: 44,
-                    ),
-                  )
+                  const AppLogo(size: 96)
                       .animate(onPlay: (c) => c.repeat(reverse: true))
                       .scaleXY(begin: 0.94, end: 1.04, duration: 900.ms),
                   const SizedBox(height: AppSpacing.xl),
                   Text(AppConfig.appName, style: context.text.headlineSmall),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    AppConfig.appTagline,
-                    style: context.text.bodyMedium?.copyWith(
-                      color: context.palette.textMuted,
-                    ),
+                    context.l10n.splashTagline,
+                    style: context.text.bodyMedium?.copyWith(color: context.palette.textMuted),
                   ),
                 ],
               ).animate().fadeIn(duration: 350.ms),

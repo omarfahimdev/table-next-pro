@@ -9,6 +9,7 @@ import '../../domain/repositories/bill_repository.dart';
 import '../../domain/services/bill_calculator.dart';
 import '../datasources/bill_remote_data_source.dart';
 import '../models/bill_model.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'bill_repository_impl.g.dart';
 
@@ -45,7 +46,7 @@ class BillRepositoryImpl implements BillRepository {
 
   @override
   Future<void> save(Bill bill) async {
-    if (!bill.isOpen) throw const ValidationException('This bill is already closed.');
+    if (!bill.isOpen) throw ValidationException(appL10n.thisBillIsAlreadyClosed);
     await _remote.update(BillModel.fromEntity(BillCalculator.recalculate(bill)));
   }
 
@@ -56,12 +57,12 @@ class BillRepositoryImpl implements BillRepository {
     required String userId,
     required String userName,
   }) async {
-    if (!bill.isOpen) throw const ValidationException('This bill is already closed.');
-    if (bill.items.isEmpty) throw const ValidationException('Add at least one item.');
+    if (!bill.isOpen) throw ValidationException(appL10n.thisBillIsAlreadyClosed);
+    if (bill.items.isEmpty) throw ValidationException(appL10n.addAtLeastOneItem);
     final calculated = BillCalculator.recalculate(bill);
     final paid = payments.fold(0.0, (s, p) => s + p.amount);
     if (paid + 0.009 < calculated.totals.total) {
-      throw const ValidationException('Payments do not cover the bill total.');
+      throw ValidationException(appL10n.paymentsDoNotCoverTheBill);
     }
 
     // Change returned to the customer is deducted from the cash portion so
@@ -115,7 +116,7 @@ class BillRepositoryImpl implements BillRepository {
     required String userId,
     required String userName,
   }) async {
-    if (!bill.isOpen) throw const ValidationException('Only open bills can be voided.');
+    if (!bill.isOpen) throw ValidationException(appL10n.onlyOpenBillsCanBeVoided);
     final now = DateTime.now();
     await _remote.voidBill(
       model: BillModel.fromEntity(

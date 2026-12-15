@@ -10,7 +10,10 @@ abstract interface class CustomerRepository {
   Future<PageResult<Customer>> fetchPage({required int limit, Object? cursor});
 
   /// Prefix search by phone (when the query is numeric) or by name.
-  Future<List<Customer>> search(String query, {int limit});
+  ///
+  /// A phone query typed without a `+` is read as a number of [region]
+  /// (an ISO country code), defaulting to the restaurant's country.
+  Future<List<Customer>> search(String query, {int limit, String? region});
 
   Future<Customer?> getById(String id);
 

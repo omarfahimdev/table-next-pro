@@ -4,6 +4,7 @@ import '../../../../core/constants/firestore_paths.dart';
 import '../../../../core/data/firestore_guard.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../models/business_model.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 class BusinessRemoteDataSource {
   BusinessRemoteDataSource(this._db);
@@ -15,7 +16,7 @@ class BusinessRemoteDataSource {
 
   Future<BusinessModel> fetch(String id) => FirestoreGuard.read(() async {
     final doc = await _col.doc(id).get();
-    if (!doc.exists) throw const NotFoundException('Business not found.');
+    if (!doc.exists) throw NotFoundException(appL10n.businessNotFound);
     return BusinessModel.fromJson(FirestoreGuard.withId(doc));
   });
 

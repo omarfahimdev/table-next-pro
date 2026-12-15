@@ -6,9 +6,14 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/phone/phone_editing_controller.dart';
+import '../../../../core/phone/phone_region.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/utils/currency_catalog.dart';
 import '../../../../core/utils/pin_hasher.dart';
 import '../../../../core/widgets/common_widgets.dart';
+import '../../../../core/widgets/country_select_field.dart';
+import '../../../../core/widgets/phone_input_field.dart';
 import '../../../admin/data/admin_service.dart';
 import '../../../business/domain/entities/business.dart';
 import '../controllers/session_controller.dart';
@@ -33,10 +38,21 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
   final _formKey = GlobalKey<FormState>();
   final _code = TextEditingController();
   final _name = TextEditingController();
-  final _phone = TextEditingController();
   final _address = TextEditingController();
-  final _currencyCode = TextEditingController(text: 'BDT');
-  final _currencySymbol = TextEditingController(text: '৳');
+
+  /// Country of the restaurant. Starts as the country the device is set up
+  /// for and drives the phone dial code and the default currency.
+  late String _country = PhoneRegions.detectDeviceCode();
+  late final PhoneEditingController _phone = PhoneEditingController(
+    region: _country,
+  );
+  late final TextEditingController _currencyCode = TextEditingController(
+    text: CurrencyCatalog.forRegion(_country).code,
+  );
+  late final TextEditingController _currencySymbol = TextEditingController(
+    text: CurrencyCatalog.forRegion(_country).symbol,
+  );
+  bool _currencyEdited = false;
   final _tax = TextEditingController(text: '5');
   final _service = TextEditingController(text: '0');
   final _ownerName = TextEditingController();
@@ -66,6 +82,18 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
     super.dispose();
   }
 
+  void _onCountryChanged(String code) {
+    setState(() {
+      _country = code;
+      _phone.region = code;
+      if (!_currencyEdited) {
+        final currency = CurrencyCatalog.forRegion(code);
+        _currencyCode.text = currency.code;
+        _currencySymbol.text = currency.symbol;
+      }
+    });
+  }
+
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() => _loading = true);
@@ -73,7 +101,8 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
       final business = Business(
         id: '',
         name: _name.text.trim(),
-        phone: _phone.text.trim(),
+        phone: _phone.e164 ?? _phone.text.trim(),
+        countryCode: _country,
         address: _address.text.trim(),
         currencyCode: _currencyCode.text.trim().toUpperCase(),
         currencySymbol: _currencySymbol.text.trim(),
@@ -92,7 +121,7 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
         if (!mounted) return;
         context.pop();
         context.showSnack(
-          '${business.name} created. The owner can activate their device now.',
+          context.l10n.createdTheOwnerCanActivateTheir(business.name),
         );
         return;
       }
@@ -113,7 +142,7 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
   }
 
   String? _required(String? v) =>
-      (v == null || v.trim().isEmpty) ? 'Required' : null;
+      (v == null || v.trim().isEmpty) ? context.l10n.requiredLabel : null;
 
   String? _percent(String? v) {
     final value = double.tryParse(v ?? '');
@@ -130,11 +159,11 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
 
     return AuthLayout(
       heroTitle: widget.adminMode
-          ? 'Add a new\nrestaurant.'
-          : 'Open your\nrestaurant.',
+          ? context.l10n.addANewRestaurant
+          : context.l10n.openYourRestaurant,
       heroSubtitle: widget.adminMode
-          ? 'Create the restaurant workspace and its owner account. The owner signs in on their own device with the username and PIN you set.'
-          : 'Create the business workspace and the owner account. You can add staff, tables and menu afterwards.',
+          ? context.l10n.createTheRestaurantWorkspaceAndIts
+          : context.l10n.createTheBusinessWorkspaceAndThe,
       child: Form(
         key: _formKey,
         child: Column(
@@ -149,7 +178,7 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: Text(
-                    'New restaurant',
+                    context.l10n.newRestaurant,
                     style: context.text.headlineSmall,
                   ),
                 ),
@@ -157,57 +186,62 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
             ),
             const SizedBox(height: AppSpacing.xl),
             if (!widget.adminMode && AppConfig.provisioningCode.isNotEmpty) ...[
-              const _SectionLabel('Authorisation'),
+              _SectionLabel(context.l10n.authorisation),
               TextFormField(
                 controller: _code,
                 obscureText: true,
-                decoration: const InputDecoration(
-                  labelText: 'Provisioning code',
-                  prefixIcon: Icon(Icons.key_rounded),
+                decoration: InputDecoration(
+                  labelText: context.l10n.provisioningCode,
+                  prefixIcon: const Icon(Icons.key_rounded),
                 ),
                 validator: _required,
               ),
               const SizedBox(height: AppSpacing.xl),
             ],
-            const _SectionLabel('Restaurant'),
+            _SectionLabel(context.l10n.restaurant),
             TextFormField(
               controller: _name,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(
-                labelText: 'Restaurant name',
-                prefixIcon: Icon(Icons.storefront_rounded),
+              decoration: InputDecoration(
+                labelText: context.l10n.restaurantName,
+                prefixIcon: const Icon(Icons.storefront_rounded),
               ),
               validator: _required,
             ),
             gap,
-            TextFormField(
+            CountrySelectField(
+              value: _country,
+              onChanged: _onCountryChanged,
+              helperText: context.l10n.countryHelper,
+            ),
+            gap,
+            PhoneInputField(
               controller: _phone,
-              keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: 'Phone',
-                prefixIcon: Icon(Icons.call_outlined),
-              ),
+              label: context.l10n.phoneOptional,
+              required: false,
+              textInputAction: TextInputAction.next,
             ),
             gap,
             TextFormField(
               controller: _address,
               maxLines: 2,
               minLines: 1,
-              decoration: const InputDecoration(
-                labelText: 'Address',
-                prefixIcon: Icon(Icons.place_outlined),
+              decoration: InputDecoration(
+                labelText: context.l10n.address,
+                prefixIcon: const Icon(Icons.place_outlined),
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
-            const _SectionLabel('Billing'),
+            _SectionLabel(context.l10n.billing),
             Row(
               children: [
                 Expanded(
                   child: TextFormField(
                     controller: _currencyCode,
                     textCapitalization: TextCapitalization.characters,
-                    decoration: const InputDecoration(
-                      labelText: 'Currency code',
+                    onChanged: (_) => _currencyEdited = true,
+                    decoration: InputDecoration(
+                      labelText: context.l10n.currencyCode,
                     ),
                     validator: _required,
                   ),
@@ -216,7 +250,8 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: _currencySymbol,
-                    decoration: const InputDecoration(labelText: 'Symbol'),
+                    onChanged: (_) => _currencyEdited = true,
+                    decoration: InputDecoration(labelText: context.l10n.symbol),
                     validator: _required,
                   ),
                 ),
@@ -232,7 +267,7 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                       decimal: true,
                     ),
                     inputFormatters: [percentFormatter],
-                    decoration: const InputDecoration(labelText: 'VAT / Tax %'),
+                    decoration: InputDecoration(labelText: context.l10n.vatTax),
                     validator: _percent,
                   ),
                 ),
@@ -244,8 +279,8 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                       decimal: true,
                     ),
                     inputFormatters: [percentFormatter],
-                    decoration: const InputDecoration(
-                      labelText: 'Service charge %',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.serviceCharge,
                     ),
                     validator: _percent,
                   ),
@@ -253,13 +288,13 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
               ],
             ),
             const SizedBox(height: AppSpacing.xl),
-            const _SectionLabel('Owner account'),
+            _SectionLabel(context.l10n.ownerAccount),
             TextFormField(
               controller: _ownerName,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(
-                labelText: 'Full name',
-                prefixIcon: Icon(Icons.badge_outlined),
+              decoration: InputDecoration(
+                labelText: context.l10n.fullName,
+                prefixIcon: const Icon(Icons.badge_outlined),
               ),
               validator: _required,
             ),
@@ -270,13 +305,13 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9._-]')),
               ],
-              decoration: const InputDecoration(
-                labelText: 'Username',
-                helperText: 'Used once per device to activate it',
-                prefixIcon: Icon(Icons.alternate_email_rounded),
+              decoration: InputDecoration(
+                labelText: context.l10n.username,
+                helperText: context.l10n.usedOncePerDeviceToActivate,
+                prefixIcon: const Icon(Icons.alternate_email_rounded),
               ),
               validator: (v) => (v == null || v.trim().length < 3)
-                  ? 'At least 3 characters'
+                  ? context.l10n.atLeast3Characters
                   : null,
             ),
             gap,
@@ -290,8 +325,8 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                     keyboardType: TextInputType.number,
                     maxLength: AppConfig.pinLength,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: const InputDecoration(
-                      labelText: 'PIN',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.pin,
                       counterText: '',
                     ),
                     validator: (v) => PinHasher.validate(v ?? ''),
@@ -305,19 +340,19 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
                     keyboardType: TextInputType.number,
                     maxLength: AppConfig.pinLength,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: const InputDecoration(
-                      labelText: 'Confirm PIN',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.confirmPin,
                       counterText: '',
                     ),
                     validator: (v) =>
-                        v != _pin.text ? 'PINs do not match' : null,
+                        v != _pin.text ? context.l10n.pinsDoNotMatch : null,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.xxl),
             LoadingButton(
-              label: 'Create restaurant',
+              label: context.l10n.createRestaurant,
               icon: Icons.rocket_launch_rounded,
               loading: _loading,
               expand: true,

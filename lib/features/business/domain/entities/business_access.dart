@@ -1,4 +1,5 @@
 import 'business.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 /// Restaurant-side permissions and quotas, set by the platform super admin.
 ///
@@ -47,11 +48,11 @@ class BusinessAccess {
   bool get canRebuildCustomerIndex =>
       isSuperAdmin || (business?.ownerCanRebuildCustomerIndex ?? true);
 
-  String get floorLimitLabel => maxFloors == 0 ? 'Unlimited' : '$maxFloors';
+  String get floorLimitLabel => maxFloors == 0 ? appL10n.unlimited : '$maxFloors';
   String get categoryLimitLabel =>
-      maxMenuCategories == 0 ? 'Unlimited' : '$maxMenuCategories';
+      maxMenuCategories == 0 ? appL10n.unlimited : '$maxMenuCategories';
   String get itemLimitLabel =>
-      maxMenuItems == 0 ? 'Unlimited' : '$maxMenuItems';
+      maxMenuItems == 0 ? appL10n.unlimited : '$maxMenuItems';
   String get customerLimitLabel =>
-      maxCustomers == 0 ? 'Unlimited' : '$maxCustomers';
+      maxCustomers == 0 ? appL10n.unlimited : '$maxCustomers';
 }

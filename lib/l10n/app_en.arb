@@ -1,0 +1,1594 @@
+{
+  "@@locale": "en",
+  "more": "More",
+  "lock": "Lock",
+  "superAdmin": "Super admin",
+  "superAdminViewing": "Super admin · viewing {businessName}",
+  "@superAdminViewing": {
+    "placeholders": {
+      "businessName": {
+        "type": "Object"
+      }
+    }
+  },
+  "allRestaurants": "All restaurants",
+  "lockScreen": "Lock screen",
+  "dashboard": "Dashboard",
+  "floor": "Floor",
+  "reservations": "Reservations",
+  "billing": "Billing",
+  "customers": "Customers",
+  "menu": "Menu",
+  "settings": "Settings",
+  "youAppearToBeOfflineChanges": "You appear to be offline. Changes will sync when the connection is back.",
+  "theRequestedRecordWasNotFound": "The requested record was not found.",
+  "youDoNotHavePermissionTo": "You do not have permission to perform this action.",
+  "invalidCredentials": "Invalid credentials.",
+  "somethingWentWrongPleaseTryAgain": "Something went wrong. Please try again.",
+  "thisRecordAlreadyExists": "This record already exists.",
+  "theDatabaseRejectedTheRequestFailed": "The database rejected the request (failed precondition).",
+  "aDatabaseErrorOccurred": "A database error occurred ({code}).",
+  "@aDatabaseErrorOccurred": {
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      }
+    }
+  },
+  "unknownError": "Unknown error",
+  "pinMustBeDigits": "PIN must be {pinLength} digits",
+  "@pinMustBeDigits": {
+    "placeholders": {
+      "pinLength": {
+        "type": "Object"
+      }
+    }
+  },
+  "pinCannotBeTheSameDigit": "PIN cannot be the same digit repeated",
+  "pinCannotBeASimpleSequence": "PIN cannot be a simple sequence",
+  "clear": "Clear",
+  "close": "Close",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "save": "Save",
+  "offlineModeChangesAreSavedOn": "Offline mode — changes are saved on this device and will sync automatically.",
+  "youAreOffline": "You are offline",
+  "somethingWentWrong": "Something went wrong",
+  "tryAgain": "Try again",
+  "noOwnerAccountWasFoundFor": "No owner account was found for this restaurant.",
+  "suspend": "Suspend {businessName}?",
+  "@suspend": {
+    "placeholders": {
+      "businessName": {
+        "type": "Object"
+      }
+    }
+  },
+  "staffAtThisRestaurantWillNot": "Staff at this restaurant will not be able to unlock their device until it is enabled again. No data is deleted.",
+  "suspend2": "Suspend",
+  "accessUpdatedFor": "Access updated for {businessName}",
+  "@accessUpdatedFor": {
+    "placeholders": {
+      "businessName": {
+        "type": "Object"
+      }
+    }
+  },
+  "ownerPinUpdated": "Owner PIN updated",
+  "changeMyPin": "Change my PIN",
+  "thisIsThePinYouUse": "This is the PIN you use to unlock this super admin device.",
+  "updatePin": "Update PIN",
+  "superAdminPinUpdated": "Super admin PIN updated",
+  "signOutOfThePlatform": "Sign out of the platform?",
+  "thisDeviceWillBeUnlinkedFrom": "This device will be unlinked from your super admin account. You can sign in again with your username and PIN.",
+  "signOut": "Sign out",
+  "restaurants": "Restaurants",
+  "platformAdministration": "Platform administration",
+  "signedInAsSuperAdmin": "Signed in as {userName} · Super Admin",
+  "@signedInAsSuperAdmin": {
+    "placeholders": {
+      "userName": {
+        "type": "Object"
+      }
+    }
+  },
+  "newRestaurant": "New restaurant",
+  "searchByNamePhoneOrAddress": "Search by name, phone or address",
+  "noRestaurantMatches": "No restaurant matches \"{query}\".",
+  "@noRestaurantMatches": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "active": "Active",
+  "suspended": "Suspended",
+  "openDashboard": "Open dashboard",
+  "accessLimits": "Access & limits",
+  "resetOwnerPin": "Reset owner PIN",
+  "noRestaurantsYet": "No restaurants yet",
+  "createTheFirstRestaurantAndIts": "Create the first restaurant and its owner account.",
+  "couldNotLoadRestaurants": "Could not load restaurants",
+  "retry": "Retry",
+  "aNewPinForTheOwner": "A new PIN for the owner of {restaurantName}. They can use it to unlock their device immediately.",
+  "@aNewPinForTheOwner": {
+    "placeholders": {
+      "restaurantName": {
+        "type": "Object"
+      }
+    }
+  },
+  "resetPin": "Reset PIN",
+  "newPin": "New PIN",
+  "confirmPin": "Confirm PIN",
+  "pinsDoNotMatch": "PINs do not match",
+  "theseLimitsApplyToTheRestaurant": "{businessName} · these limits apply to the restaurant owner and staff. Super admins are never limited.",
+  "@theseLimitsApplyToTheRestaurant": {
+    "placeholders": {
+      "businessName": {
+        "type": "Object"
+      }
+    }
+  },
+  "floorPlan": "Floor plan",
+  "allowFloorPlanEditing": "Allow floor plan editing",
+  "turnOffToMakeTheLayout": "Turn off to make the layout read-only for this restaurant.",
+  "maximumFloors": "Maximum floors",
+  "eG2": "e.g. 2",
+  "includesAddingAndAccessingFloors": "Includes adding and accessing floors.",
+  "allowMenuEditing": "Allow menu editing",
+  "turnOffToMakeCategoriesAnd": "Turn off to make categories and items read-only.",
+  "maxCategories": "Max categories",
+  "eG10": "e.g. 10",
+  "maxItems": "Max items",
+  "eG120": "e.g. 120",
+  "maximumCustomers": "Maximum customers",
+  "eG500": "e.g. 500",
+  "blocksManuallyAddingCustomersOnceThe": "Blocks manually adding customers once the limit is reached.",
+  "showRebuildCustomerSearchIndex": "Show “Rebuild customer search index”",
+  "ifOffOnlyASuperAdmin": "If off, only a super admin can rebuild the search index. Diagnostics & logs are always super-admin only.",
+  "leaveEmptyForUnlimited": "Leave empty for unlimited",
+  "incorrectUsernameOrPin": "Incorrect username or PIN.",
+  "incorrectPin": "Incorrect PIN.",
+  "usernameMustBeAtLeast3": "Username must be at least 3 characters.",
+  "thisUsernameIsAlreadyTaken": "This username is already taken.",
+  "thisPinIsAlreadyUsedBy": "This PIN is already used by another staff member. Choose a different PIN.",
+  "owner": "Owner",
+  "manager": "Manager",
+  "host": "Host",
+  "cashier": "Cashier",
+  "waiter": "Waiter",
+  "superAdmin2": "Super Admin",
+  "platformOwnerAllRestaurantsAndAll": "Platform owner: all restaurants and all settings",
+  "fullAccessExceptPlatformDiagnostics": "Full access except platform diagnostics",
+  "everythingExceptDiagnostics": "Everything except diagnostics",
+  "reservationsCustomersAndOpeningTables": "Reservations, customers and opening tables",
+  "billingPaymentsReservationsAndReports": "Billing, payments, reservations and reports",
+  "takingOrdersAndReservations": "Taking orders and reservations",
+  "thisBusinessAccountIsInactivePlease": "This business account is inactive. Please contact support.",
+  "deviceIsNotActivated": "Device is not activated.",
+  "invalidProvisioningCode": "Invalid provisioning code.",
+  "provisioningIsDisabled": "Provisioning is disabled.",
+  "tooManyAttemptsTryAgainIn": "Too many attempts. Try again in {value}s.",
+  "@tooManyAttemptsTryAgainIn": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "activateThisDevice": "Activate this device",
+  "signInWithYourUsernameAnd": "Sign in with your username and PIN. Staff link this device to their restaurant; super admins get the platform dashboard.",
+  "username": "Username",
+  "enterYourUsername": "Enter your username",
+  "pin": "PIN",
+  "activateDevice": "Activate device",
+  "createdTheOwnerCanActivateTheir": "{businessName} created. The owner can activate their device now.",
+  "@createdTheOwnerCanActivateTheir": {
+    "placeholders": {
+      "businessName": {
+        "type": "Object"
+      }
+    }
+  },
+  "requiredLabel": "Required",
+  "addANewRestaurant": "Add a new\nrestaurant.",
+  "openYourRestaurant": "Open your\nrestaurant.",
+  "createTheRestaurantWorkspaceAndIts": "Create the restaurant workspace and its owner account. The owner signs in on their own device with the username and PIN you set.",
+  "createTheBusinessWorkspaceAndThe": "Create the business workspace and the owner account. You can add staff, tables and menu afterwards.",
+  "authorisation": "Authorisation",
+  "provisioningCode": "Provisioning code",
+  "restaurant": "Restaurant",
+  "restaurantName": "Restaurant name",
+  "phone": "Phone",
+  "address": "Address",
+  "currencyCode": "Currency code",
+  "symbol": "Symbol",
+  "vatTax": "VAT / Tax %",
+  "serviceCharge": "Service charge %",
+  "ownerAccount": "Owner account",
+  "fullName": "Full name",
+  "usedOncePerDeviceToActivate": "Used once per device to activate it",
+  "atLeast3Characters": "At least 3 characters",
+  "createRestaurant": "Create restaurant",
+  "superAdminEnterYourDigitPin": "Super admin · Enter your {pinLength}-digit PIN",
+  "@superAdminEnterYourDigitPin": {
+    "placeholders": {
+      "pinLength": {
+        "type": "Object"
+      }
+    }
+  },
+  "enterYourDigitPin": "Enter your {pinLength}-digit PIN",
+  "@enterYourDigitPin": {
+    "placeholders": {
+      "pinLength": {
+        "type": "Object"
+      }
+    }
+  },
+  "staffPins": "Staff & PINs",
+  "addStaff": "Add staff",
+  "restricted": "Restricted",
+  "onlyOwnersAndManagersCanManage": "Only owners and managers can manage staff.",
+  "noStaffYet": "No staff yet",
+  "addYourTeamSoEveryoneCan": "Add your team so everyone can unlock with their own PIN.",
+  "you": "You",
+  "disabled": "Disabled",
+  "lastIn": "Last in {value}",
+  "@lastIn": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "disable": "Disable {firstName}?",
+  "@disable": {
+    "placeholders": {
+      "firstName": {
+        "type": "Object"
+      }
+    }
+  },
+  "theyWillNoLongerBeAble": "They will no longer be able to unlock the app with their PIN.",
+  "disable2": "Disable",
+  "runYourFloorWithConfidence": "Run your floor\nwith confidence.",
+  "reservationsLiveTableStatusCustomersAnd": "Reservations, live table status, customers and billing — in sync across every device.",
+  "floorPlans": "Floor plans",
+  "realtimeSync": "Realtime sync",
+  "onlyAnOwnerCanAssignThe": "Only an owner can assign the Owner role.",
+  "staffMemberUpdated": "Staff member updated",
+  "staffMemberAdded": "Staff member added",
+  "editStaffMember": "Edit staff member",
+  "addStaffMember": "Add staff member",
+  "eachStaffMemberUnlocksTheApp": "Each staff member unlocks the app with their own PIN",
+  "uniqueAcrossAllRestaurantsUsedTo": "Unique across all restaurants; used to activate devices",
+  "phoneOptional": "Phone (optional)",
+  "role": "Role",
+  "newPinLeaveEmptyToKeep": "New PIN (leave empty to keep)",
+  "thisBillIsAlreadyClosed": "This bill is already closed.",
+  "addAtLeastOneItem": "Add at least one item.",
+  "paymentsDoNotCoverTheBill": "Payments do not cover the bill total.",
+  "onlyOpenBillsCanBeVoided": "Only open bills can be voided.",
+  "open": "Open",
+  "paid": "Paid",
+  "voidLabel": "Void",
+  "dineIn": "Dine-in",
+  "takeaway": "Takeaway",
+  "delivery": "Delivery",
+  "cash": "Cash",
+  "card": "Card",
+  "mobileBanking": "Mobile banking",
+  "other": "Other",
+  "sessionExpiredUnlockAgain": "Session expired. Unlock again.",
+  "selectAtLeastOneTableFor": "Select at least one table for dine-in.",
+  "addItemsBeforeTakingPayment": "Add items before taking payment.",
+  "paymentComplete": "Payment complete · {value}",
+  "@paymentComplete": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "printReceipt": "Print receipt?",
+  "billHasBeenSettled": "Bill #{billNumber} has been settled.",
+  "@billHasBeenSettled": {
+    "placeholders": {
+      "billNumber": {
+        "type": "Object"
+      }
+    }
+  },
+  "print": "Print",
+  "notNow": "Not now",
+  "discountCannotExceed100": "Discount cannot exceed 100%",
+  "noteFor": "Note for {itemName}",
+  "@noteFor": {
+    "placeholders": {
+      "itemName": {
+        "type": "Object"
+      }
+    }
+  },
+  "eGNoOnionExtraSpicy": "e.g. no onion, extra spicy",
+  "voidBill": "Void bill #{billNumber}?",
+  "@voidBill": {
+    "placeholders": {
+      "billNumber": {
+        "type": "Object"
+      }
+    }
+  },
+  "reason": "Reason",
+  "voidBill2": "Void bill",
+  "pleaseGiveAReason": "Please give a reason",
+  "billVoided": "Bill voided",
+  "billNotFound": "Bill not found",
+  "bill": "Bill #{billNumber}",
+  "@bill": {
+    "placeholders": {
+      "billNumber": {
+        "type": "Object"
+      }
+    }
+  },
+  "sharePdf": "Share PDF",
+  "ticket": "Ticket ({itemCount})",
+  "@ticket": {
+    "placeholders": {
+      "itemCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "discount": "Discount",
+  "percent": "Percent %",
+  "amount": "Amount {currencySymbol}",
+  "@amount": {
+    "placeholders": {
+      "currencySymbol": {
+        "type": "Object"
+      }
+    }
+  },
+  "percentage": "Percentage",
+  "amount2": "Amount",
+  "remove": "Remove",
+  "apply": "Apply",
+  "searchMenuOrTypeCode": "Search menu or type code…",
+  "all": "All",
+  "noMenuItems": "No menu items",
+  "addItemsInTheMenuSection": "Add items in the Menu section.",
+  "soldOut": "Sold out",
+  "opened": "Opened {value}",
+  "@opened": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "saving": "Saving…",
+  "guests": "Guests",
+  "noItemsYet": "No items yet",
+  "tapMenuItemsToAddThem": "Tap menu items to add them to this bill.",
+  "subtotal": "Subtotal",
+  "discount2": "Discount ({value}%)",
+  "@discount2": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "add": "Add",
+  "serviceCharge2": "Service charge ({value}%)",
+  "@serviceCharge2": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "vat": "VAT ({value}%)",
+  "@vat": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "total": "Total",
+  "paid2": "Paid · {methodLabel}",
+  "@paid2": {
+    "placeholders": {
+      "methodLabel": {
+        "type": "Object"
+      }
+    }
+  },
+  "voidReason": "Void reason: {voidReason}",
+  "@voidReason": {
+    "placeholders": {
+      "voidReason": {
+        "type": "Object"
+      }
+    }
+  },
+  "noPermissionToSettle": "No permission to settle",
+  "pay": "Pay {value}",
+  "@pay": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "printReceipt2": "Print receipt",
+  "newBill": "New bill",
+  "history": "History",
+  "noOpenBills": "No open bills",
+  "startABillFromATable": "Start a bill from a table on the floor, a seated reservation, or here.",
+  "itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "guestsCount": "{count, plural, =1{1 guest} other{{count} guests}}",
+  "@guestsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "msg2": "{itemCount} · {guests}",
+  "@msg2": {
+    "placeholders": {
+      "itemCount": {
+        "type": "String"
+      },
+      "guests": {
+        "type": "String"
+      }
+    }
+  },
+  "noClosedBills": "No closed bills",
+  "settledAndVoidedBillsForThis": "Settled and voided bills for this day appear here.",
+  "revenue": "Revenue",
+  "billsPaid": "Bills paid",
+  "avgBill": "Avg. bill",
+  "startBill": "Start bill",
+  "tables": "Tables",
+  "noTablesConfiguredYetUseThe": "No tables configured yet — use the floor plan editor.",
+  "hasAnOpenBill": "Has an open bill",
+  "customerPhoneOptional": "Customer phone (optional)",
+  "visitsCount": "{count, plural, =1{1 visit} other{{count} visits}}",
+  "@visitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "msg3": "{customerName} · {visitCount}",
+  "@msg3": {
+    "placeholders": {
+      "customerName": {
+        "type": "Object"
+      },
+      "visitCount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentsDoNotCoverTheTotal": "Payments do not cover the total yet.",
+  "takePayment": "Take payment",
+  "bill2": "Bill #{billNumber} · {title}",
+  "@bill2": {
+    "placeholders": {
+      "billNumber": {
+        "type": "Object"
+      },
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "complete": "Complete · {value}",
+  "@complete": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "remaining": "Remaining {value}",
+  "@remaining": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "amountDue": "Amount due",
+  "change": "Change",
+  "quickCash": "Quick cash",
+  "exact": "Exact",
+  "splitPayment": "Split payment",
+  "referenceTrxid": "Reference / TrxID",
+  "businessNotFound": "Business not found.",
+  "unlimited": "Unlimited",
+  "restaurantProfileSaved": "Restaurant profile saved",
+  "restaurantProfile": "Restaurant profile",
+  "onlyOwnersAndManagersCanEdit": "Only owners and managers can edit the restaurant profile.",
+  "shownOnReceiptsAndTheLock": "Shown on receipts and the lock screen",
+  "name": "Name",
+  "email": "Email",
+  "currencyVatAndServiceCharge": "Currency, VAT and service charge",
+  "receiptFooter": "Receipt footer",
+  "defaultsForNewBookings": "Defaults for new bookings",
+  "defaultDuration": "Default duration",
+  "openingHours0000": "Opening hours: {value}:00 – {value2}:00",
+  "@openingHours0000": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      },
+      "value2": {
+        "type": "Object"
+      }
+    }
+  },
+  "customerNameIsRequired": "Customer name is required.",
+  "enterAValidPhoneNumber": "Enter a valid phone number.",
+  "aCustomerWithThisPhoneAlready": "A customer with this phone already exists ({existingName}).",
+  "@aCustomerWithThisPhoneAlready": {
+    "placeholders": {
+      "existingName": {
+        "type": "Object"
+      }
+    }
+  },
+  "phoneAlreadyBelongsTo": "Phone already belongs to {existingName}.",
+  "@phoneAlreadyBelongsTo": {
+    "placeholders": {
+      "existingName": {
+        "type": "Object"
+      }
+    }
+  },
+  "customer": "Customer",
+  "customersCount": "{count, plural, =1{1 customer} other{{count} customers}}",
+  "@customersCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "thisRestaurantCanHaveAtMost": "This restaurant can have at most {maxCustomers}. Ask the platform admin to raise the limit.",
+  "@thisRestaurantCanHaveAtMost": {
+    "placeholders": {
+      "maxCustomers": {
+        "type": "String"
+      }
+    }
+  },
+  "addCustomer": "Add customer",
+  "selectACustomer": "Select a customer",
+  "seeContactDetailsVisitStatsAnd": "See contact details, visit stats and past reservations.",
+  "recentlyActiveFirst": "Recently active first",
+  "recentlyActiveFirstMax": "Recently active first · max {maxCustomers}",
+  "@recentlyActiveFirstMax": {
+    "placeholders": {
+      "maxCustomers": {
+        "type": "Object"
+      }
+    }
+  },
+  "searchPhoneOrName": "Search phone or name…",
+  "noCustomersYet": "No customers yet",
+  "noMatchFor": "No match for “{query}”",
+  "@noMatchFor": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "customersAreCreatedAutomaticallyWithReservations": "Customers are created automatically with reservations, or add one now.",
+  "searchMatchesTheStartOfA": "Search matches the start of a phone number or name.",
+  "msg4": "{value} · {visitCount}",
+  "@msg4": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      },
+      "visitCount": {
+        "type": "String"
+      }
+    }
+  },
+  "customerNotFound": "Customer not found",
+  "thisCustomerMayHaveBeenDeleted": "This customer may have been deleted.",
+  "delete": "Delete {customerName}?",
+  "@delete": {
+    "placeholders": {
+      "customerName": {
+        "type": "Object"
+      }
+    }
+  },
+  "theCustomerProfileIsRemovedPast": "The customer profile is removed. Past reservations and bills are kept.",
+  "delete2": "Delete",
+  "customerDeleted": "Customer deleted",
+  "vip": "VIP",
+  "newReservation": "New reservation",
+  "call": "Call",
+  "edit": "Edit",
+  "deleteCustomer": "Delete customer",
+  "reservationsCount": "{count, plural, =1{1 reservation} other{{count} reservations}}",
+  "@reservationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "frequentNoShowOfConsiderConfirming": "Frequent no-show: {noShowCount} of {reservationCount}. Consider confirming by phone.",
+  "@frequentNoShowOfConsiderConfirming": {
+    "placeholders": {
+      "noShowCount": {
+        "type": "Object"
+      },
+      "reservationCount": {
+        "type": "String"
+      }
+    }
+  },
+  "visits": "Visits",
+  "totalSpent": "Total spent",
+  "avgSpend": "Avg. spend",
+  "noShows": "No-shows",
+  "lastVisit": "Last visit",
+  "preferences": "Preferences",
+  "birthday": "Birthday · {value}",
+  "@birthday": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "reservationHistory": "Reservation history",
+  "refresh": "Refresh",
+  "noReservationsYet": "No reservations yet.",
+  "bills": "Bills",
+  "noBillsYet": "No bills yet.",
+  "family": "Family",
+  "vegetarian": "Vegetarian",
+  "customerUpdated": "Customer updated",
+  "customerAdded": "Customer added",
+  "editCustomer": "Edit customer",
+  "newCustomer": "New customer",
+  "phoneNumberIsRequiredAndMust": "Phone number is required and must be unique",
+  "saveCustomer": "Save customer",
+  "phone2": "Phone *",
+  "enterAValidPhoneNumber2": "Enter a valid phone number",
+  "fullName2": "Full name *",
+  "invalidEmail": "Invalid email",
+  "birthday2": "Birthday",
+  "addBirthday": "Add birthday",
+  "vipGuest": "VIP guest",
+  "tags": "Tags",
+  "custom": "Custom",
+  "addTag": "Add tag",
+  "notesAllergiesPreferences": "Notes (allergies, preferences…)",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "todaySRevenue": "Today's revenue",
+  "billsCount": "{count, plural, =1{1 bill} other{{count} bills}}",
+  "@billsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "avg": "{bills} · avg {value}",
+  "@avg": {
+    "placeholders": {
+      "bills": {
+        "type": "String"
+      },
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "reservationsToday": "Reservations today",
+  "coversCount": "{count, plural, =1{1 cover} other{{count} covers}}",
+  "@coversCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "expected": "{covers} expected",
+  "@expected": {
+    "placeholders": {
+      "covers": {
+        "type": "String"
+      }
+    }
+  },
+  "tablesOccupied": "Tables occupied",
+  "setUpYourFloorPlan": "Set up your floor plan",
+  "freeNow": "{value} free now",
+  "@freeNow": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "openBills": "Open bills",
+  "liveFloor": "Live floor",
+  "revenueLast7Days": "Revenue · last 7 days",
+  "upNext": "Up next",
+  "viewAll": "View all",
+  "noMoreArrivalsToday": "No more arrivals today.",
+  "msg5": "{partySize} · {tablesLabel}",
+  "@msg5": {
+    "placeholders": {
+      "partySize": {
+        "type": "String"
+      },
+      "tablesLabel": {
+        "type": "Object"
+      }
+    }
+  },
+  "lateLabel": "Late",
+  "todayAtAGlance": "Today at a glance",
+  "guestsServed": "Guests served",
+  "discountsGiven": "Discounts given",
+  "vatCollected": "VAT collected",
+  "cancellationsNoShows": "Cancellations / no-shows",
+  "voidedBills": "Voided bills",
+  "round": "Round",
+  "rectangle": "Rectangle",
+  "square": "Square",
+  "kitchen": "Kitchen",
+  "barCounter": "Bar counter",
+  "register": "Register",
+  "hostStand": "Host stand",
+  "entrance": "Entrance",
+  "restroom": "Restroom",
+  "stage": "Stage",
+  "buffet": "Buffet",
+  "storage": "Storage",
+  "stairs": "Stairs",
+  "wall": "Wall",
+  "window": "Window",
+  "pillar": "Pillar",
+  "plant": "Plant",
+  "zoneArea": "Zone / Area",
+  "labelIsRequired": "Label is required",
+  "anotherTableAlreadyUses": "Another table already uses \"{trimmed}\"",
+  "@anotherTableAlreadyUses": {
+    "placeholders": {
+      "trimmed": {
+        "type": "Object"
+      }
+    }
+  },
+  "available": "Available",
+  "reservedSoon": "Reserved soon",
+  "occupied": "Occupied",
+  "discardChanges": "Discard changes?",
+  "youHaveUnsavedLayoutChangesLeave": "You have unsaved layout changes. Leave without saving?",
+  "discard": "Discard",
+  "floorPlanSaved": "Floor plan saved",
+  "floorsCount": "{count, plural, =1{1 floor} other{{count} floors}}",
+  "@floorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "thisRestaurantCanHaveAtMost2": "This restaurant can have at most {maxFloors}. Ask the platform admin to raise the limit.",
+  "@thisRestaurantCanHaveAtMost2": {
+    "placeholders": {
+      "maxFloors": {
+        "type": "String"
+      }
+    }
+  },
+  "newFloorArea": "New floor / area",
+  "nameEGRooftop": "Name (e.g. Rooftop)",
+  "create": "Create",
+  "renameFloor": "Rename floor",
+  "delete3": "Delete \"{floorName}\"?",
+  "@delete3": {
+    "placeholders": {
+      "floorName": {
+        "type": "Object"
+      }
+    }
+  },
+  "allTablesAndStructuresOnThis": "All tables and structures on this floor will be removed. Existing reservations keep their table names.",
+  "deleteFloor": "Delete floor",
+  "floorPlanEditor": "Floor plan editor",
+  "floorPlanEditingHasBeenTurned": "Floor plan editing has been turned off for this restaurant by the platform admin.",
+  "onlyOwnersAndManagersCanEdit2": "Only owners and managers can edit the floor plan.",
+  "back": "Back",
+  "undoCtrlZ": "Undo (Ctrl+Z)",
+  "snapToGridOn": "Snap to grid: on",
+  "snapToGridOff": "Snap to grid: off",
+  "createYourFirstFloor": "Create your first floor",
+  "aFloorIsADiningArea": "A floor is a dining area such as \"Main hall\" or \"Terrace\". Add tables and structures to it.",
+  "thePlatformAdminAllowsAtMost": "The platform admin allows at most {maxFloors} floor(s) for this restaurant.",
+  "@thePlatformAdminAllowsAtMost": {
+    "placeholders": {
+      "maxFloors": {
+        "type": "Object"
+      }
+    }
+  },
+  "addFloor": "Add floor",
+  "floorOptions": "Floor options",
+  "canvas": "Canvas: {pLabel}",
+  "@canvas": {
+    "placeholders": {
+      "pLabel": {
+        "type": "Object"
+      }
+    }
+  },
+  "tapAddToPlaceTablesAnd": "Tap “Add” to place tables and structures",
+  "pickATableOrStructureFrom": "Pick a table or structure from the left panel",
+  "selectItem": "Select item",
+  "edit2": "Edit {selectedLabel}",
+  "@edit2": {
+    "placeholders": {
+      "selectedLabel": {
+        "type": "Object"
+      }
+    }
+  },
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "fitToScreen": "Fit to screen",
+  "availableReservedOccupied": "{available} available · {reserved} reserved · {occupied} occupied",
+  "@availableReservedOccupied": {
+    "placeholders": {
+      "available": {
+        "type": "Object"
+      },
+      "reserved": {
+        "type": "Object"
+      },
+      "occupied": {
+        "type": "Object"
+      }
+    }
+  },
+  "editLayout": "Edit layout",
+  "reservation": "Reservation",
+  "noFloorPlanYet": "No floor plan yet",
+  "designYourDiningRoomAddTables": "Design your dining room: add tables with chairs, the kitchen, bar and register.",
+  "openFloorEditor": "Open floor editor",
+  "next": "Next {value}",
+  "@next": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "reserved1h": "Reserved (< 1h)",
+  "seatsForNewTable": "Seats for new table",
+  "structures": "Structures",
+  "add2": "Add {label}",
+  "@add2": {
+    "placeholders": {
+      "label": {
+        "type": "Object"
+      }
+    }
+  },
+  "table": "Table",
+  "structure": "Structure",
+  "tableLabel": "Table label",
+  "label": "Label",
+  "shape": "Shape",
+  "rect": "Rect",
+  "chairs": "Chairs",
+  "theTableGrowsAutomaticallyWithThe": "The table grows automatically with the number of chairs.",
+  "orientation": "Orientation",
+  "type": "Type",
+  "width": "Width",
+  "height": "Height",
+  "rotate90": "Rotate 90°",
+  "duplicate": "Duplicate",
+  "positionSize": "Position {value}, {value2} · Size {value3}×{value4}",
+  "@positionSize": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      },
+      "value2": {
+        "type": "Object"
+      },
+      "value3": {
+        "type": "Object"
+      },
+      "value4": {
+        "type": "Object"
+      }
+    }
+  },
+  "small": "Small",
+  "medium": "Medium",
+  "large": "Large",
+  "extraLarge": "Extra large",
+  "table2": "Table {tLabel}",
+  "@table2": {
+    "placeholders": {
+      "tLabel": {
+        "type": "Object"
+      }
+    }
+  },
+  "seatsCount": "{count, plural, =1{1 seat} other{{count} seats}}",
+  "@seatsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "msg6": "{seats} · {tableShapeLabel}",
+  "@msg6": {
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      },
+      "tableShapeLabel": {
+        "type": "Object"
+      }
+    }
+  },
+  "openedBy": "Opened {value} by {openedByName}",
+  "@openedBy": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      },
+      "openedByName": {
+        "type": "Object"
+      }
+    }
+  },
+  "openBill": "Open bill",
+  "arrivingSoon": "Arriving soon",
+  "walkIn": "Walk-in",
+  "seatWalkInStartBill": "Seat walk-in & start bill",
+  "todaySBookings": "Today's bookings",
+  "noMoreReservationsToday": "No more reservations today.",
+  "msg7": "{partySize} · {statusLabel}",
+  "@msg7": {
+    "placeholders": {
+      "partySize": {
+        "type": "String"
+      },
+      "statusLabel": {
+        "type": "Object"
+      }
+    }
+  },
+  "categoryNameIsRequired": "Category name is required.",
+  "moveOrDeleteTheItemsIn": "Move or delete the items in this category first.",
+  "itemNameIsRequired": "Item name is required.",
+  "priceCannotBeNegative": "Price cannot be negative.",
+  "thisRestaurantCanHaveAtMost3": "This restaurant can have at most {maxMenuCategories} menu categories. Ask the platform admin to raise the limit.",
+  "@thisRestaurantCanHaveAtMost3": {
+    "placeholders": {
+      "maxMenuCategories": {
+        "type": "Object"
+      }
+    }
+  },
+  "newCategory": "New category",
+  "nameEGStarters": "Name (e.g. Starters)",
+  "thisRestaurantCanHaveAtMost4": "This restaurant can have at most {maxMenuItems} menu items. Ask the platform admin to raise the limit.",
+  "@thisRestaurantCanHaveAtMost4": {
+    "placeholders": {
+      "maxMenuItems": {
+        "type": "Object"
+      }
+    }
+  },
+  "renameCategory": "Rename category",
+  "delete4": "Delete \"{cName}\"?",
+  "@delete4": {
+    "placeholders": {
+      "cName": {
+        "type": "Object"
+      }
+    }
+  },
+  "onlyEmptyCategoriesCanBeDeleted": "Only empty categories can be deleted.",
+  "rename": "Rename",
+  "addCategory": "Add category",
+  "buildYourMenu": "Build your menu",
+  "createCategoriesStartersMainsDrinksAnd": "Create categories (Starters, Mains, Drinks…) and add items with prices.",
+  "noItemsInThisCategory": "No items in this category",
+  "noItemsMatch": "No items match",
+  "addItem": "Add item",
+  "categoriesCount": "{count, plural, =1{1 category} other{{count} categories}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "msg8": "{itemsLength} · {categoriesLength}",
+  "@msg8": {
+    "placeholders": {
+      "itemsLength": {
+        "type": "String"
+      },
+      "categoriesLength": {
+        "type": "String"
+      }
+    }
+  },
+  "max": "max {maxMenuCategories}",
+  "@max": {
+    "placeholders": {
+      "maxMenuCategories": {
+        "type": "String"
+      }
+    }
+  },
+  "max2": "max {maxMenuItems}",
+  "@max2": {
+    "placeholders": {
+      "maxMenuItems": {
+        "type": "String"
+      }
+    }
+  },
+  "searchItemsOrCode": "Search items or code",
+  "category": "Category",
+  "itemAdded": "Item added",
+  "itemUpdated": "Item updated",
+  "delete5": "Delete {itemName}?",
+  "@delete5": {
+    "placeholders": {
+      "itemName": {
+        "type": "Object"
+      }
+    }
+  },
+  "existingBillsKeepTheItemName": "Existing bills keep the item name and price.",
+  "newMenuItem": "New menu item",
+  "editMenuItem": "Edit menu item",
+  "chooseACategory": "Choose a category",
+  "price": "Price",
+  "enterAPrice": "Enter a price",
+  "shortCodeOptional": "Short code (optional)",
+  "description": "Description",
+  "spicy": "Spicy",
+  "partySizeMustBeAtLeast": "Party size must be at least 1.",
+  "durationIsTooShort": "Duration is too short.",
+  "selectACustomer2": "Select a customer.",
+  "pending": "Pending",
+  "confirmed": "Confirmed",
+  "seated": "Seated",
+  "completed": "Completed",
+  "cancelled": "Cancelled",
+  "noShow": "No-show",
+  "online": "Online",
+  "socialMedia": "Social media",
+  "none": "None",
+  "anniversary": "Anniversary",
+  "business": "Business",
+  "dateNight": "Date night",
+  "celebration": "Celebration",
+  "noTable": "No table",
+  "cancelReservation": "Cancel reservation?",
+  "markAsNoShow": "Mark as no-show?",
+  "theTablesWillBeReleased": "{customerName} · {partySize}. The tables will be released.",
+  "@theTablesWillBeReleased": {
+    "placeholders": {
+      "customerName": {
+        "type": "Object"
+      },
+      "partySize": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelBooking": "Cancel booking",
+  "markNoShow": "Mark no-show",
+  "keep": "Keep",
+  "guestSeated": "Guest seated",
+  "seatedBillOpened": "Seated {customerName} · bill opened",
+  "@seatedBillOpened": {
+    "placeholders": {
+      "customerName": {
+        "type": "Object"
+      }
+    }
+  },
+  "markedAs": "Marked as {value}",
+  "@markedAs": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "doubleBooking": "Double booking",
+  "tableIsAlreadyBookedInThis": "Table {labels} is already booked in this time window. Save anyway?",
+  "@tableIsAlreadyBookedInThis": {
+    "placeholders": {
+      "labels": {
+        "type": "Object"
+      }
+    }
+  },
+  "saveAnyway": "Save anyway",
+  "noTableAssigned": "No table assigned",
+  "saveThisReservationWithoutATable": "Save this reservation without a table? You can assign one later.",
+  "reservationUpdated": "Reservation updated",
+  "reservationBookedFor": "Reservation booked for {customerName}",
+  "@reservationBookedFor": {
+    "placeholders": {
+      "customerName": {
+        "type": "Object"
+      }
+    }
+  },
+  "guest": "Guest",
+  "searchByPhoneOrNameDetails": "Search by phone or name — details fill in automatically",
+  "guestName": "Guest name *",
+  "emailOptional": "Email (optional)",
+  "aNewCustomerProfileWillBe": "A new customer profile will be created (or matched by phone) on save.",
+  "booking": "Booking",
+  "partySize": "Party size",
+  "duration": "Duration",
+  "availabilityCheckedForTheSelectedTime": "Availability checked for the selected time",
+  "noFreeTableFitsAtThis": "No free table fits {partySize} at this time.",
+  "@noFreeTableFitsAtThis": {
+    "placeholders": {
+      "partySize": {
+        "type": "String"
+      }
+    }
+  },
+  "auto": "Auto",
+  "noTableSelected": "No table selected",
+  "forLabel": "{seats} for {partySize}",
+  "@forLabel": {
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      },
+      "partySize": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseOnFloorPlan": "Choose on floor plan",
+  "details": "Details",
+  "status": "Status",
+  "source": "Source",
+  "occasion": "Occasion",
+  "notesSpecialRequests": "Notes / special requests",
+  "selectAReturningGuestToSee": "Select a returning guest to see their visits and previous reservations.",
+  "editReservation": "Edit reservation",
+  "changeStatus": "Change status",
+  "mark": "Mark {value}",
+  "@mark": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "book": "Book",
+  "bookingsCount": "{count, plural, =1{1 booking} other{{count} bookings}}",
+  "@bookingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "msg9": "{activeLength} · {covers}",
+  "@msg9": {
+    "placeholders": {
+      "activeLength": {
+        "type": "String"
+      },
+      "covers": {
+        "type": "String"
+      }
+    }
+  },
+  "list": "List",
+  "timeline": "Timeline",
+  "noReservations": "No reservations",
+  "nothingBookedForInThisView": "Nothing booked for {value} in this view.",
+  "@nothingBookedForInThisView": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "returningGuest": "Returning guest",
+  "bookings": "Bookings",
+  "spent": "Spent",
+  "previousReservations": "Previous reservations",
+  "couldNotLoadHistory": "Could not load history",
+  "firstReservationForThisGuest": "First reservation for this guest.",
+  "pax": "{value} · {value2} · {partySize} pax · {tablesLabel}",
+  "@pax": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      },
+      "value2": {
+        "type": "Object"
+      },
+      "partySize": {
+        "type": "Object"
+      },
+      "tablesLabel": {
+        "type": "Object"
+      }
+    }
+  },
+  "previousDay": "Previous day",
+  "today": "Today",
+  "nextDay": "Next day",
+  "callGuest": "Call guest",
+  "seat": "Seat",
+  "complete2": "Complete",
+  "noFreeTableCombinationSeats": "No free table combination seats {partySize}.",
+  "@noFreeTableCombinationSeats": {
+    "placeholders": {
+      "partySize": {
+        "type": "Object"
+      }
+    }
+  },
+  "booked": "Booked {value}",
+  "@booked": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "selected": "Selected",
+  "selectTables": "Select tables",
+  "msg10": "{partySize} · {windowLabel}",
+  "@msg10": {
+    "placeholders": {
+      "partySize": {
+        "type": "String"
+      },
+      "windowLabel": {
+        "type": "Object"
+      }
+    }
+  },
+  "listView": "List view",
+  "mapView": "Map view",
+  "noTablesConfigured": "No tables configured",
+  "createTablesInTheFloorPlan": "Create tables in the floor plan editor first.",
+  "ofLabel": "{seats} of {partySize}",
+  "@ofLabel": {
+    "placeholders": {
+      "seats": {
+        "type": "Object"
+      },
+      "partySize": {
+        "type": "String"
+      }
+    }
+  },
+  "autoAssign": "Auto-assign",
+  "done": "Done",
+  "diagnostics": "Diagnostics",
+  "onlyThePlatformSuperAdminCan": "Only the platform super admin can view diagnostics.",
+  "changePin": "Change PIN",
+  "appearance": "Appearance",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "security": "Security",
+  "autoLock": "Auto-lock",
+  "lockTheAppAfterInactivityOn": "Lock the app after inactivity on this device",
+  "never": "Never",
+  "lockNow": "Lock now",
+  "handTheDeviceToAnotherStaff": "Hand the device to another staff member",
+  "nameAddressVatServiceChargeHours": "Name, address, VAT, service charge, hours",
+  "addStaffRolesAndLockScreen": "Add staff, roles and lock-screen PINs",
+  "tablesChairsKitchenBarRegister": "Tables, chairs, kitchen, bar, register…",
+  "categoriesItemsAndPrices": "Categories, items and prices",
+  "device": "Device",
+  "businessId": "Business ID",
+  "copy": "Copy",
+  "businessIdCopied": "Business ID copied",
+  "rebuildCustomerSearchIndex": "Rebuild customer search index",
+  "runOnceAfterImportingCustomersFrom": "Run once after importing customers from another system",
+  "diagnosticsLogs": "Diagnostics & logs",
+  "deactivateThisDevice": "Deactivate this device",
+  "deactivateDevice": "Deactivate device?",
+  "thisDeviceWillBeUnlinkedA": "This device will be unlinked. A staff username and PIN will be required to activate it again.",
+  "deactivate": "Deactivate",
+  "rebuildSearchIndex": "Rebuild search index?",
+  "everyCustomerDocumentIsReadOnce": "Every customer document is read once and patched if needed. With ~17k customers this uses ~17k reads (and up to 17k writes) of your daily Firestore quota. Only run it after an import.",
+  "runNow": "Run now",
+  "starting": "Starting…",
+  "scannedUpdated": "Scanned {scanned} · updated {patched}",
+  "@scannedUpdated": {
+    "placeholders": {
+      "scanned": {
+        "type": "Object"
+      },
+      "patched": {
+        "type": "Object"
+      }
+    }
+  },
+  "doneScannedUpdated": "Done: scanned {scanned}, updated {patched}",
+  "@doneScannedUpdated": {
+    "placeholders": {
+      "scanned": {
+        "type": "Object"
+      },
+      "patched": {
+        "type": "Object"
+      }
+    }
+  },
+  "relTomorrow": "Tomorrow",
+  "relYesterday": "Yesterday",
+  "relJustNow": "just now",
+  "relMinutesAgo": "{count}m ago",
+  "@relMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "relHoursAgo": "{count}h ago",
+  "@relHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "relDaysAgo": "{count}d ago",
+  "@relDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "durationMinutes": "{count}m",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "durationHours": "{count}h",
+  "@durationHours": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours}h {minutes}m",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "num"
+      },
+      "minutes": {
+        "type": "num"
+      }
+    }
+  },
+  "minutesShort": "{count} min",
+  "@minutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "stateOn": "on",
+  "stateOff": "off",
+  "unlimitedFloors": "Unlimited floors",
+  "unlimitedCustomers": "Unlimited customers",
+  "tablesCount": "{count, plural, =1{1 table} other{{count} tables}}",
+  "@tablesCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "unsavedChanges": "Unsaved changes",
+  "thisBusiness": "this business",
+  "restaurantEnabled": "{name} enabled",
+  "@restaurantEnabled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restaurantSuspended": "{name} suspended",
+  "@restaurantSuspended": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRestaurantsSummary": "{restaurants} · {active} active",
+  "@adminRestaurantsSummary": {
+    "placeholders": {
+      "restaurants": {
+        "type": "String"
+      },
+      "active": {
+        "type": "num"
+      }
+    }
+  },
+  "adminRestaurantsShownSummary": "{restaurants} · {active} active · {shown} shown",
+  "@adminRestaurantsShownSummary": {
+    "placeholders": {
+      "restaurants": {
+        "type": "String"
+      },
+      "active": {
+        "type": "num"
+      },
+      "shown": {
+        "type": "num"
+      }
+    }
+  },
+  "adminAccessSummary": "Layout {layout} · {floors} · Menu {menu} · {customers}",
+  "@adminAccessSummary": {
+    "placeholders": {
+      "layout": {
+        "type": "String"
+      },
+      "floors": {
+        "type": "String"
+      },
+      "menu": {
+        "type": "String"
+      },
+      "customers": {
+        "type": "String"
+      }
+    }
+  },
+  "billsPendingSummary": "{open} open · {amount} pending",
+  "@billsPendingSummary": {
+    "placeholders": {
+      "open": {
+        "type": "num"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billTableLabel": "Table {tables}",
+  "@billTableLabel": {
+    "placeholders": {
+      "tables": {
+        "type": "String"
+      }
+    }
+  },
+  "seatGuestName": "Seat {name}",
+  "@seatGuestName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tableAlreadyBooked": "{tables} already booked at {time} ({customer}).",
+  "@tableAlreadyBooked": {
+    "placeholders": {
+      "tables": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkFromBusiness": "Unlink from {business}",
+  "@unlinkFromBusiness": {
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "restaurantsCount": "{count, plural, =1{1 restaurant} other{{count} restaurants}}",
+  "@restaurantsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "languageSection": "Language",
+  "languageFollowDevice": "Follow device language",
+  "languageSectionHint": "Choose the language used across the app.",
+  "splashTagline": "Reservations · Floor · Billing",
+  "country": "Country",
+  "selectCountry": "Select country",
+  "searchCountries": "Search by name or code",
+  "noCountriesFound": "No countries match your search",
+  "changeCountryCode": "Change country code, currently {country} {dialCode}",
+  "@changeCountryCode": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "dialCode": {
+        "type": "String"
+      }
+    }
+  },
+  "enterAPhoneNumber": "Enter a phone number",
+  "invalidPhoneForCountry": "Enter a valid {country} number, or start with + and the country code",
+  "@invalidPhoneForCountry": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countryHelper": "Sets the default country code for phone numbers and the currency"
+}

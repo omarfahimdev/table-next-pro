@@ -6,6 +6,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 import 'package:talker_riverpod_logger/talker_riverpod_logger.dart';
 
@@ -30,6 +31,10 @@ Future<void> bootstrap() async {
   };
 
   GoogleFonts.config.allowRuntimeFetching = true;
+
+  // Load date symbols for every supported language so DateFormat works
+  // synchronously after a language switch.
+  await initializeDateFormatting();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 

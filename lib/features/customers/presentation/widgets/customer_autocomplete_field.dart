@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/phone/phone_editing_controller.dart';
+import '../../../../core/phone/phone_region.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/utils/phone_utils.dart';
 import '../../../../core/widgets/common_widgets.dart';
+import '../../../../core/widgets/phone_input_field.dart';
 import '../../data/repositories/customer_repository_impl.dart';
 import '../../domain/entities/customer.dart';
 
@@ -12,13 +15,16 @@ import '../../domain/entities/customer.dart';
 ///
 /// Uses debounced Firestore prefix queries limited to 8 results, so each
 /// suggestion round costs at most 8 document reads.
+///
+/// In phone mode [controller] must be a [PhoneEditingController]: the field
+/// then shows the country selector and searches in that country's format.
 class CustomerAutocompleteField extends ConsumerStatefulWidget {
   const CustomerAutocompleteField({
     super.key,
     required this.controller,
     required this.onSelected,
     this.focusNode,
-    this.label = 'Phone',
+    this.label,
     this.hint,
     this.icon = Icons.call_outlined,
     this.phoneMode = true,
@@ -32,7 +38,7 @@ class CustomerAutocompleteField extends ConsumerStatefulWidget {
   final FocusNode? focusNode;
   final ValueChanged<Customer> onSelected;
   final ValueChanged<String>? onChanged;
-  final String label;
+  final String? label;
   final String? hint;
   final IconData icon;
   final bool phoneMode;
@@ -47,6 +53,12 @@ class CustomerAutocompleteField extends ConsumerStatefulWidget {
 
 class _CustomerAutocompleteFieldState extends ConsumerState<CustomerAutocompleteField> {
   late final FocusNode _focusNode = widget.focusNode ?? FocusNode();
+
+  /// The controller as a phone controller, in phone mode.
+  PhoneEditingController? get _phone => widget.phoneMode
+      ? widget.controller as PhoneEditingController
+      : null;
+
   String _latestQuery = '';
   bool _searching = false;
 
@@ -68,7 +80,9 @@ class _CustomerAutocompleteFieldState extends ConsumerState<CustomerAutocomplete
     if (_latestQuery != query || !mounted) return const <Customer>[];
     setState(() => _searching = true);
     try {
-      return await ref.read(customerRepositoryProvider).search(query, limit: 8);
+      return await ref
+          .read(customerRepositoryProvider)
+          .search(query, limit: 8, region: _phone?.effectiveRegion);
     } catch (_) {
       return const <Customer>[];
     } finally {
@@ -93,13 +107,28 @@ class _CustomerAutocompleteFieldState extends ConsumerState<CustomerAutocomplete
           textCapitalization:
               widget.phoneMode ? TextCapitalization.none : TextCapitalization.words,
           textInputAction: widget.textInputAction,
+          textDirection: widget.phoneMode ? TextDirection.ltr : null,
+          textAlign: widget.phoneMode
+              ? (Directionality.of(context) == TextDirection.rtl
+                    ? TextAlign.right
+                    : TextAlign.left)
+              : TextAlign.start,
+          inputFormatters: widget.phoneMode ? phoneInputFormatters : null,
           validator: widget.validator,
           onChanged: widget.onChanged,
           onFieldSubmitted: (_) => onFieldSubmitted(),
           decoration: InputDecoration(
-            labelText: widget.label,
-            hintText: widget.hint,
-            prefixIcon: Icon(widget.icon),
+            labelText: widget.label ?? context.l10n.phone,
+            hintText: widget.hint ??
+                (_phone == null
+                    ? null
+                    : PhoneRegions.of(_phone!.effectiveRegion).example),
+            prefixIcon: _phone == null
+                ? Icon(widget.icon)
+                : PhoneRegionButton(controller: _phone!),
+            prefixIconConstraints: _phone == null
+                ? null
+                : const BoxConstraints(minWidth: 0, minHeight: 0),
             suffixIcon: _searching
                 ? const Padding(
                     padding: EdgeInsets.all(14),
@@ -113,7 +142,7 @@ class _CustomerAutocompleteFieldState extends ConsumerState<CustomerAutocomplete
           ),
         ),
         optionsViewBuilder: (context, onSelected, options) => Align(
-          alignment: Alignment.topLeft,
+          alignment: AlignmentDirectional.topStart,
           child: Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Material(
@@ -150,7 +179,7 @@ class _CustomerAutocompleteFieldState extends ConsumerState<CustomerAutocomplete
                         ],
                       ),
                       subtitle: Text(
-                        '${PhoneUtils.display(c.phone)} · ${c.visitCount} visits',
+                        context.l10n.msg4(PhoneUtils.display(c.phone), context.l10n.visitsCount(c.visitCount)),
                       ),
                       onTap: () => onSelected(c),
                     );

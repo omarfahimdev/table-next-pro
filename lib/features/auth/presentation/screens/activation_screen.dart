@@ -61,11 +61,10 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Activate this device', style: context.text.headlineMedium),
+            Text(context.l10n.activateThisDevice, style: context.text.headlineMedium),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Sign in with your username and PIN. Staff link this device to their '
-              'restaurant; super admins get the platform dashboard.',
+              context.l10n.signInWithYourUsernameAnd,
               style: context.text.bodyLarge?.copyWith(
                 color: context.palette.textMuted,
               ),
@@ -75,12 +74,12 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
               controller: _username,
               autofillHints: const [AutofillHints.username],
               textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(
-                labelText: 'Username',
-                prefixIcon: Icon(Icons.person_outline_rounded),
+              decoration: InputDecoration(
+                labelText: context.l10n.username,
+                prefixIcon: const Icon(Icons.person_outline_rounded),
               ),
               validator: (v) => (v == null || v.trim().length < 3)
-                  ? 'Enter your username'
+                  ? context.l10n.enterYourUsername
                   : null,
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -93,7 +92,7 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _submit(),
               decoration: InputDecoration(
-                labelText: 'PIN',
+                labelText: context.l10n.pin,
                 counterText: '',
                 prefixIcon: const Icon(Icons.pin_outlined),
                 suffixIcon: IconButton(
@@ -106,7 +105,7 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
                 ),
               ),
               validator: (v) => (v == null || v.length != AppConfig.pinLength)
-                  ? 'PIN must be ${AppConfig.pinLength} digits'
+                  ? context.l10n.pinMustBeDigits(AppConfig.pinLength)
                   : null,
             ),
             AnimatedSwitcher(
@@ -137,7 +136,7 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
                     ),
             ),
             LoadingButton(
-              label: 'Activate device',
+              label: context.l10n.activateDevice,
               icon: Icons.login_rounded,
               loading: _loading,
               expand: true,

@@ -14,6 +14,7 @@ import '../../domain/repositories/auth_repository.dart';
 import '../datasources/session_local_data_source.dart';
 import '../datasources/user_remote_data_source.dart';
 import '../models/app_user_model.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'auth_repository_impl.g.dart';
 
@@ -46,7 +47,7 @@ class AuthRepositoryImpl implements AuthRepository {
           pin: pin,
           expectedHash: model.pinHash,
         )) {
-      throw const AuthenticationException('Incorrect username or PIN.');
+      throw AuthenticationException(appL10n.incorrectUsernameOrPin);
     }
     return model.toEntity();
   }
@@ -67,7 +68,7 @@ class AuthRepositoryImpl implements AuthRepository {
         return user.toEntity();
       }
     }
-    throw const AuthenticationException('Incorrect PIN.');
+    throw AuthenticationException(appL10n.incorrectPin);
   }
 
   @override
@@ -89,7 +90,7 @@ class AuthRepositoryImpl implements AuthRepository {
           pin: pin,
           expectedHash: model.pinHash,
         )) {
-      throw const AuthenticationException('Incorrect PIN.');
+      throw AuthenticationException(appL10n.incorrectPin);
     }
     return model.toEntity();
   }
@@ -116,12 +117,12 @@ class AuthRepositoryImpl implements AuthRepository {
     if (pinError != null) throw ValidationException(pinError);
     final normalized = username.trim().toLowerCase();
     if (normalized.length < 3) {
-      throw const ValidationException(
-        'Username must be at least 3 characters.',
+      throw ValidationException(
+        appL10n.usernameMustBeAtLeast3,
       );
     }
     if (await _remote.findByUsername(normalized) != null) {
-      throw const ConflictException('This username is already taken.');
+      throw ConflictException(appL10n.thisUsernameIsAlreadyTaken);
     }
 
     final businessId = _remote.newBusinessId();

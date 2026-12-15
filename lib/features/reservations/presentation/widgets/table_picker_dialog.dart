@@ -89,7 +89,7 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
     );
     if (suggestion.isEmpty) {
       context.showSnack(
-        'No free table combination seats ${widget.partySize}.',
+        context.l10n.noFreeTableCombinationSeats(widget.partySize),
         error: true,
       );
       return;
@@ -132,14 +132,14 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
       if (conflict != null) {
         return TableVisual(
           accent: context.palette.tableUnavailable,
-          caption: 'Booked ${Formatters.time(conflict.startAt)}',
+          caption: context.l10n.booked(Formatters.time(conflict.startAt)),
           dimmed: true,
         );
       }
       if (_selected.contains(t.id)) {
         return TableVisual(
           accent: context.palette.tableSelected,
-          caption: 'Selected',
+          caption: context.l10n.selected,
           selected: true,
         );
       }
@@ -156,9 +156,9 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Select tables'),
+            Text(context.l10n.selectTables),
             Text(
-              '${widget.partySize} guests · ${widget.windowLabel}',
+              context.l10n.msg10(context.l10n.guestsCount(widget.partySize), widget.windowLabel),
               style: context.text.bodySmall?.copyWith(
                 color: context.palette.textMuted,
               ),
@@ -167,22 +167,22 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
         ),
         actions: [
           IconButton(
-            tooltip: _mapView ? 'List view' : 'Map view',
+            tooltip: _mapView ? context.l10n.listView : context.l10n.mapView,
             onPressed: () => setState(() => _mapView = !_mapView),
             icon: Icon(_mapView ? Icons.view_list_rounded : Icons.map_rounded),
           ),
           IconButton(
-            tooltip: 'Close',
+            tooltip: context.l10n.close,
             onPressed: () => Navigator.of(context).pop(),
             icon: const Icon(Icons.close_rounded),
           ),
         ],
       ),
       body: tables.isEmpty
-          ? const EmptyState(
+          ? EmptyState(
               icon: Icons.table_restaurant_rounded,
-              title: 'No tables configured',
-              message: 'Create tables in the floor plan editor first.',
+              title: context.l10n.noTablesConfigured,
+              message: context.l10n.createTablesInTheFloorPlan,
             )
           : Column(
               children: [
@@ -235,7 +235,7 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
                     children: [
                       Text(
                         _selected.isEmpty
-                            ? 'No table selected'
+                            ? context.l10n.noTableSelected
                             : tables
                                   .where((t) => _selected.contains(t.id))
                                   .map((t) => t.label)
@@ -245,7 +245,7 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
                         style: context.text.titleSmall,
                       ),
                       Text(
-                        '$seats of ${widget.partySize} seats',
+                        context.l10n.ofLabel(seats, context.l10n.seatsCount(widget.partySize)),
                         style: context.text.bodySmall?.copyWith(
                           color: _selected.isEmpty
                               ? context.palette.textMuted
@@ -261,12 +261,12 @@ class _TablePickerDialogState extends ConsumerState<TablePickerDialog> {
                 TextButton.icon(
                   onPressed: () => _autoAssign(tables),
                   icon: const Icon(Icons.auto_awesome_rounded),
-                  label: Text(context.isCompact ? 'Auto' : 'Auto-assign'),
+                  label: Text(context.isCompact ? context.l10n.auto : context.l10n.autoAssign),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 FilledButton(
                   onPressed: () => Navigator.of(context).pop(_selected),
-                  child: const Text('Done'),
+                  child: Text(context.l10n.done),
                 ),
               ],
             ),
@@ -384,7 +384,7 @@ class _TableChip extends StatelessWidget {
                 ),
                 Text(
                   disabled
-                      ? 'Booked ${Formatters.time(conflict!.startAt)}'
+                      ? context.l10n.booked(Formatters.time(conflict!.startAt))
                       : '${table.seats} seats',
                   style: context.text.labelSmall?.copyWith(
                     color: context.palette.textMuted,

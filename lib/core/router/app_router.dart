@@ -26,6 +26,7 @@ import '../../features/reservations/presentation/screens/reservations_screen.dar
 import '../../features/settings/presentation/screens/logs_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
 import 'app_routes.dart';
+import 'splash_gate.dart';
 
 part 'app_router.g.dart';
 
@@ -50,6 +51,8 @@ GoRouter appRouter(Ref ref) {
     ),
     (_, _) => refresh.refresh(),
   );
+  // Starts the minimum-splash timer now and re-runs redirects when it ends.
+  ref.listen(splashGateProvider, (_, _) => refresh.refresh());
 
   final router = GoRouter(
     navigatorKey: rootNavigatorKey,
@@ -60,7 +63,8 @@ GoRouter appRouter(Ref ref) {
       final session = ref.read(sessionControllerProvider);
       final location = state.matchedLocation;
 
-      if (!session.hasValue) {
+      final splashElapsed = ref.read(splashGateProvider).hasValue;
+      if (!session.hasValue || !splashElapsed) {
         return location == AppRoutes.splash ? null : AppRoutes.splash;
       }
 

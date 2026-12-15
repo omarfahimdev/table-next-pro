@@ -28,10 +28,10 @@ import '../widgets/revenue_bar_chart.dart';
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
-  String _greeting(DateTime now) {
-    if (now.hour < 12) return 'Good morning';
-    if (now.hour < 17) return 'Good afternoon';
-    return 'Good evening';
+  String _greeting(BuildContext context, DateTime now) {
+    if (now.hour < 12) return context.l10n.goodMorning;
+    if (now.hour < 17) return context.l10n.goodAfternoon;
+    return context.l10n.goodEvening;
   }
 
   @override
@@ -62,30 +62,30 @@ class DashboardScreen extends ConsumerWidget {
     final kpis = [
       StatCard(
         icon: Icons.payments_rounded,
-        label: "Today's revenue",
+        label: context.l10n.todaySRevenue,
         value: money(today.revenue),
-        footer: '${today.bills} bills · avg ${money(today.averageBill)}',
+        footer: context.l10n.avg(context.l10n.billsCount(today.bills), money(today.averageBill)),
         onTap: () => context.go(AppRoutes.billing),
       ),
       StatCard(
         icon: Icons.event_available_rounded,
-        label: 'Reservations today',
+        label: context.l10n.reservationsToday,
         value: '${active.length}',
-        footer: '$covers covers expected',
+        footer: context.l10n.expected(context.l10n.coversCount(covers)),
         color: context.palette.info,
         onTap: () => context.go(AppRoutes.reservations),
       ),
       StatCard(
         icon: Icons.table_restaurant_rounded,
-        label: 'Tables occupied',
+        label: context.l10n.tablesOccupied,
         value: '$occupied / ${tables.length}',
-        footer: tables.isEmpty ? 'Set up your floor plan' : '${tables.length - occupied} free now',
+        footer: tables.isEmpty ? context.l10n.setUpYourFloorPlan : context.l10n.freeNow(tables.length - occupied),
         color: context.colors.secondary,
         onTap: () => context.go(AppRoutes.floor),
       ),
       StatCard(
         icon: Icons.receipt_long_rounded,
-        label: 'Open bills',
+        label: context.l10n.openBills,
         value: '${openBills.length}',
         footer: '${money(openValue)} pending',
         color: context.palette.violet,
@@ -100,7 +100,7 @@ class DashboardScreen extends ConsumerWidget {
         FilledButton.icon(
           onPressed: () => context.go(AppRoutes.newReservation),
           icon: const Icon(Icons.event_available_rounded),
-          label: const Text('New reservation'),
+          label: Text(context.l10n.newReservation),
         ),
         FilledButton.tonalIcon(
           onPressed: () async {
@@ -108,23 +108,23 @@ class DashboardScreen extends ConsumerWidget {
             if (id != null && context.mounted) context.go(AppRoutes.bill(id));
           },
           icon: const Icon(Icons.point_of_sale_rounded),
-          label: const Text('New bill'),
+          label: Text(context.l10n.newBill),
         ),
         OutlinedButton.icon(
           onPressed: () => CustomerFormSheet.show(context),
           icon: const Icon(Icons.person_add_alt_1_rounded),
-          label: const Text('Add customer'),
+          label: Text(context.l10n.addCustomer),
         ),
         OutlinedButton.icon(
           onPressed: () => context.go(AppRoutes.floor),
           icon: const Icon(Icons.grid_view_rounded),
-          label: const Text('Live floor'),
+          label: Text(context.l10n.liveFloor),
         ),
       ],
     );
 
     final chart = SectionCard(
-      title: 'Revenue · last 7 days',
+      title: context.l10n.revenueLast7Days,
       subtitle: money(weekRevenue),
       icon: Icons.bar_chart_rounded,
       child: SizedBox(
@@ -136,18 +136,18 @@ class DashboardScreen extends ConsumerWidget {
     );
 
     final upcomingCard = SectionCard(
-      title: 'Up next',
+      title: context.l10n.upNext,
       subtitle: '${upcoming.length} arriving',
       icon: Icons.schedule_rounded,
       trailing: TextButton(
         onPressed: () => context.go(AppRoutes.reservations),
-        child: const Text('View all'),
+        child: Text(context.l10n.viewAll),
       ),
       child: upcoming.isEmpty
           ? Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
               child: Text(
-                'No more arrivals today.',
+                context.l10n.noMoreArrivalsToday,
                 style: context.text.bodyMedium?.copyWith(color: context.palette.textMuted),
               ),
             )
@@ -174,9 +174,9 @@ class DashboardScreen extends ConsumerWidget {
                       ),
                     ),
                     title: Text(r.customerName, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    subtitle: Text('${r.partySize} guests · ${r.tablesLabel}'),
+                    subtitle: Text(context.l10n.msg5(context.l10n.guestsCount(r.partySize), r.tablesLabel)),
                     trailing: r.isLate
-                        ? StatusBadge(label: 'Late', color: context.palette.danger, dense: true)
+                        ? StatusBadge(label: context.l10n.lateLabel, color: context.palette.danger, dense: true)
                         : StatusBadge(label: r.status.label, color: r.status.color(context), dense: true),
                   ),
               ],
@@ -184,25 +184,25 @@ class DashboardScreen extends ConsumerWidget {
     );
 
     final breakdown = SectionCard(
-      title: 'Today at a glance',
+      title: context.l10n.todayAtAGlance,
       icon: Icons.insights_rounded,
       child: Column(
         children: [
-          KeyValueRow(label: 'Guests served', value: '${today.guests}'),
-          KeyValueRow(label: 'Discounts given', value: money(today.discounts)),
-          KeyValueRow(label: 'VAT collected', value: money(today.tax)),
+          KeyValueRow(label: context.l10n.guestsServed, value: '${today.guests}'),
+          KeyValueRow(label: context.l10n.discountsGiven, value: money(today.discounts)),
+          KeyValueRow(label: context.l10n.vatCollected, value: money(today.tax)),
           const Divider(height: AppSpacing.lg),
-          KeyValueRow(label: 'Cash', value: money(today.payCash)),
-          KeyValueRow(label: 'Card', value: money(today.payCard)),
-          KeyValueRow(label: 'Mobile banking', value: money(today.payMobile)),
-          if (today.payOther > 0) KeyValueRow(label: 'Other', value: money(today.payOther)),
+          KeyValueRow(label: context.l10n.cash, value: money(today.payCash)),
+          KeyValueRow(label: context.l10n.card, value: money(today.payCard)),
+          KeyValueRow(label: context.l10n.mobileBanking, value: money(today.payMobile)),
+          if (today.payOther > 0) KeyValueRow(label: context.l10n.other, value: money(today.payOther)),
           const Divider(height: AppSpacing.lg),
           KeyValueRow(
-            label: 'Cancellations / no-shows',
+            label: context.l10n.cancellationsNoShows,
             value: '${today.cancellations} / ${today.noShows}',
             valueColor: today.noShows > 0 ? context.palette.danger : null,
           ),
-          KeyValueRow(label: 'Voided bills', value: '${today.voids}'),
+          KeyValueRow(label: context.l10n.voidedBills, value: '${today.voids}'),
         ],
       ),
     );
@@ -213,7 +213,7 @@ class DashboardScreen extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right, 48),
+          padding: EdgeInsetsDirectional.fromSTEB(padding.left, padding.top, padding.right, 48),
           children: [
             MaxWidthBox(
               maxWidth: 1400,
@@ -221,7 +221,7 @@ class DashboardScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   PageHeader(
-                    title: '${_greeting(now)}, ${user?.firstName ?? ''}',
+                    title: '${_greeting(context, now)}, ${user?.firstName ?? ''}',
                     subtitle: '${business?.name ?? ''} · ${Formatters.dayFull(now)}',
                   ).animate().fadeIn(duration: 300.ms),
                   const SizedBox(height: AppSpacing.lg),

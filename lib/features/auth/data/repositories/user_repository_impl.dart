@@ -7,6 +7,7 @@ import '../../domain/entities/app_user.dart';
 import '../../domain/repositories/user_repository.dart';
 import '../datasources/user_remote_data_source.dart';
 import '../models/app_user_model.dart';
+import '../../../../core/l10n/app_l10n.dart';
 
 part 'user_repository_impl.g.dart';
 
@@ -48,8 +49,8 @@ class UserRepositoryImpl implements UserRepository {
           PinHasher.verify(userId: u.id, pin: pin, expectedHash: u.pinHash),
     );
     if (clash) {
-      throw const ConflictException(
-        'This PIN is already used by another staff member. Choose a different PIN.',
+      throw ConflictException(
+        appL10n.thisPinIsAlreadyUsedBy,
       );
     }
   }
@@ -60,7 +61,7 @@ class UserRepositoryImpl implements UserRepository {
     if (pinError != null) throw ValidationException(pinError);
     final username = user.username.trim().toLowerCase();
     if (await isUsernameTaken(username)) {
-      throw const ConflictException('This username is already taken.');
+      throw ConflictException(appL10n.thisUsernameIsAlreadyTaken);
     }
     final id = user.id.isEmpty ? _remote.newId() : user.id;
     await _ensurePinUnique(user.businessId, id, pin);
@@ -78,7 +79,7 @@ class UserRepositoryImpl implements UserRepository {
   Future<void> updateUser(AppUser user, {String? newPin}) async {
     final username = user.username.trim().toLowerCase();
     if (await isUsernameTaken(username, excludeUserId: user.id)) {
-      throw const ConflictException('This username is already taken.');
+      throw ConflictException(appL10n.thisUsernameIsAlreadyTaken);
     }
     var entity = user.copyWith(username: username);
     if (newPin != null && newPin.isNotEmpty) {
