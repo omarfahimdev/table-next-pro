@@ -47,11 +47,20 @@ service cloud.firestore {
           'customers', 'reservations', 'floors', 'floor_elements',
           'menu_categories', 'menu_items', 'bills', 'daily_stats', 'counters'
         ];
-        // Financial history is append-only from the app.
+        // Financial history is append-only from the app. Reservations are
+        // soft-deleted (deletedAt) and never hard-deleted, so the audit trail
+        // survives.
         allow delete: if collection in [
-          'customers', 'reservations', 'floors', 'floor_elements',
+          'customers', 'floors', 'floor_elements',
           'menu_categories', 'menu_items'
         ];
+      }
+
+      // Per-reservation activity log: append-only (who created / edited /
+      // deleted / restored). Nothing may rewrite or erase history.
+      match /reservations/{reservationId}/logs/{logId} {
+        allow read, create: if true;
+        allow update, delete: if false;
       }
     }
 

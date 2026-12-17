@@ -2379,4 +2379,165 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get countryHelper =>
       'ফোন নম্বরের ডিফল্ট দেশের কোড ও মুদ্রা নির্ধারণ করে';
+
+  @override
+  String get filterUpcoming => 'আসন্ন';
+
+  @override
+  String get filterFinished => 'সমাপ্ত';
+
+  @override
+  String get slotThisBooking => 'এই বুকিং';
+
+  @override
+  String get slotFree => 'এই সময়ে খালি';
+
+  @override
+  String get slotTaken => 'এই সময়ে দখল';
+
+  @override
+  String get slotSuggested => 'প্রস্তাবিত';
+
+  @override
+  String get slotBooked => 'বুক করা';
+
+  @override
+  String get slotClash => 'অন্য বুকিংয়ের সাথে মিলে যাচ্ছে';
+
+  @override
+  String get selectBookingHint => 'ফ্লোরে টেবিল দেখতে একটি বুকিং বেছে নিন';
+
+  @override
+  String get backToList => 'তালিকায় ফিরুন';
+
+  @override
+  String get clearSelection => 'বাছাই মুছুন';
+
+  @override
+  String get accountMenu => 'অ্যাকাউন্ট';
+
+  @override
+  String get filterDeleted => 'মুছে ফেলা';
+
+  @override
+  String get deleteReservationTitle => 'রিজার্ভেশন মুছবেন?';
+
+  @override
+  String deleteReservationMessage(String customerName, String partySize) {
+    return '$customerName · $partySize। বুকিংটি মুছে ফেলা হিসেবে চিহ্নিত হবে এবং এই সময়ের জন্য টেবিলগুলো খালি হবে। পরে আবার ফিরিয়ে আনা যাবে।';
+  }
+
+  @override
+  String get reservationDeleted => 'রিজার্ভেশন মুছে ফেলা হয়েছে';
+
+  @override
+  String get restoreReservationTitle => 'রিজার্ভেশন ফিরিয়ে আনবেন?';
+
+  @override
+  String restoreReservationMessage(String customerName, String partySize) {
+    return '$customerName · $partySize। বুকিংটি আবার সক্রিয় হবে এবং টেবিলগুলো খালি থাকলে ফিরে পাবে।';
+  }
+
+  @override
+  String get restore => 'ফিরিয়ে আনুন';
+
+  @override
+  String get reservationRestored => 'রিজার্ভেশন ফিরিয়ে আনা হয়েছে';
+
+  @override
+  String restoredTablesTaken(String tables) {
+    return '$tables ছাড়া ফিরিয়ে আনা হয়েছে: ইতিমধ্যে অন্যের জন্য বুক করা। নতুন টেবিল দিন।';
+  }
+
+  @override
+  String get cannotDeleteSeatedReservation =>
+      'বসানো বা সম্পন্ন রিজার্ভেশন বিলিং রেকর্ডের অংশ, তাই মুছে ফেলা যায় না।';
+
+  @override
+  String get reservationIsDeletedRestoreFirst =>
+      'এই রিজার্ভেশন মুছে ফেলা হয়েছে। এডিট করার আগে ফিরিয়ে আনুন।';
+
+  @override
+  String get activityTitle => 'কার্যকলাপ';
+
+  @override
+  String get activitySubtitle => 'কে এই বুকিং তৈরি, পরিবর্তন বা মুছেছে';
+
+  @override
+  String get activityEmpty => 'এখনও কোনো কার্যকলাপ নেই';
+
+  @override
+  String logCreatedBy(String name) {
+    return '$name তৈরি করেছেন';
+  }
+
+  @override
+  String logUpdatedBy(String name) {
+    return '$name পরিবর্তন করেছেন';
+  }
+
+  @override
+  String logStatusChangedBy(String name) {
+    return '$name স্ট্যাটাস বদলেছেন';
+  }
+
+  @override
+  String logDeletedBy(String name) {
+    return '$name মুছেছেন';
+  }
+
+  @override
+  String logRestoredBy(String name) {
+    return '$name ফিরিয়ে এনেছেন';
+  }
+
+  @override
+  String get logUnknownUser => 'অজানা ব্যবহারকারী';
+
+  @override
+  String logChange(String field, String from, String to) {
+    return '$field: $from → $to';
+  }
+
+  @override
+  String get logEmptyValue => 'নেই';
+
+  @override
+  String get logFieldGuest => 'অতিথি';
+
+  @override
+  String get logFieldPhone => 'ফোন';
+
+  @override
+  String get logFieldPartySize => 'অতিথির সংখ্যা';
+
+  @override
+  String get logFieldTime => 'সময়';
+
+  @override
+  String get logFieldDuration => 'সময়কাল';
+
+  @override
+  String get logFieldTables => 'টেবিল';
+
+  @override
+  String get logFieldStatus => 'স্ট্যাটাস';
+
+  @override
+  String get logFieldSource => 'উৎস';
+
+  @override
+  String get logFieldOccasion => 'উপলক্ষ';
+
+  @override
+  String get logFieldNotes => 'নোট';
+
+  @override
+  String deletedByOn(String name, String when) {
+    return '$name মুছেছেন · $when';
+  }
+
+  @override
+  String get deletedBanner =>
+      'এই রিজার্ভেশন মুছে ফেলা হয়েছে। এটি আর কোনো টেবিল ধরে রাখে না।';
 }

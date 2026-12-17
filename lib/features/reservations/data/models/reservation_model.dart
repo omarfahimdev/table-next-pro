@@ -40,6 +40,11 @@ abstract class ReservationModel with _$ReservationModel {
     @NullableTimestampConverter() DateTime? cancelledAt,
     @NullableTimestampConverter() DateTime? createdAt,
     @NullableTimestampConverter() DateTime? updatedAt,
+    @Default('') String updatedById,
+    @Default('') String updatedByName,
+    @NullableTimestampConverter() DateTime? deletedAt,
+    @Default('') String deletedById,
+    @Default('') String deletedByName,
   }) = _ReservationModel;
 
   factory ReservationModel.fromJson(Map<String, dynamic> json) =>
@@ -68,6 +73,11 @@ abstract class ReservationModel with _$ReservationModel {
         cancelledAt: e.cancelledAt,
         createdAt: e.createdAt,
         updatedAt: e.updatedAt,
+        updatedById: e.updatedById,
+        updatedByName: e.updatedByName,
+        deletedAt: e.deletedAt,
+        deletedById: e.deletedById,
+        deletedByName: e.deletedByName,
       );
 
   Reservation toEntity() => Reservation(
@@ -92,5 +102,10 @@ abstract class ReservationModel with _$ReservationModel {
         cancelledAt: cancelledAt,
         createdAt: createdAt,
         updatedAt: updatedAt,
+        updatedById: updatedById,
+        updatedByName: updatedByName,
+        deletedAt: deletedAt,
+        deletedById: deletedById,
+        deletedByName: deletedByName,
       );
 }

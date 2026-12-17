@@ -6,17 +6,24 @@ import '../../../../core/errors/app_exception.dart';
 import '../../../../core/services/firebase_providers.dart';
 import '../../../auth/presentation/controllers/session_controller.dart';
 import '../../domain/entities/reservation.dart';
+import '../../domain/entities/reservation_log.dart';
 import '../../domain/repositories/reservation_repository.dart';
+import '../../domain/services/reservation_diff.dart';
 import '../datasources/reservation_remote_data_source.dart';
+import '../models/reservation_log_mapper.dart';
 import '../models/reservation_model.dart';
 import '../../../../core/l10n/app_l10n.dart';
 
 part 'reservation_repository_impl.g.dart';
 
 class ReservationRepositoryImpl implements ReservationRepository {
-  ReservationRepositoryImpl(this._remote);
+  ReservationRepositoryImpl(this._remote, this._actor);
 
   final ReservationRemoteDataSource _remote;
+
+  /// The signed-in staff member, read when a write happens so every change
+  /// is attributed no matter which screen made it.
+  final ReservationActor Function() _actor;
 
   List<Reservation> _toEntities(List<ReservationModel> list) =>
       list.map((m) => m.toEntity()).toList();
@@ -44,18 +51,55 @@ class ReservationRepositoryImpl implements ReservationRepository {
   }
 
   @override
+  Stream<List<ReservationLogEntry>> watchLog(String reservationId) =>
+      _remote.watchLog(reservationId);
+
+  @override
   Future<Reservation> create(Reservation reservation) async {
     _validate(reservation);
+    final actor = _actor();
     final id = reservation.id.isEmpty ? _remote.newId() : reservation.id;
-    final entity = reservation.copyWith(id: id);
-    await _remote.create(ReservationModel.fromEntity(entity));
+    final entity = reservation.copyWith(
+      id: id,
+      createdById: actor.id,
+      createdByName: actor.name,
+      updatedById: actor.id,
+      updatedByName: actor.name,
+    );
+    await _remote.create(
+      ReservationModel.fromEntity(entity),
+      log: ReservationLogMapper.toMap(
+        action: ReservationLogAction.created,
+        actor: actor,
+      ),
+    );
     return entity;
   }
 
   @override
-  Future<void> update(Reservation reservation) async {
+  Future<void> update(Reservation reservation, {required Reservation previous}) async {
     _validate(reservation);
-    await _remote.update(ReservationModel.fromEntity(reservation));
+    if (previous.isDeleted) {
+      throw ValidationException(appL10n.reservationIsDeletedRestoreFirst);
+    }
+    final actor = _actor();
+    final changes = ReservationDiff.between(previous, reservation);
+    final onlyStatus =
+        changes.length == 1 && changes.single.field == ReservationField.status;
+    await _remote.update(
+      ReservationModel.fromEntity(
+        reservation.copyWith(updatedById: actor.id, updatedByName: actor.name),
+      ),
+      log: changes.isEmpty
+          ? null
+          : ReservationLogMapper.toMap(
+              action: onlyStatus
+                  ? ReservationLogAction.statusChanged
+                  : ReservationLogAction.updated,
+              actor: actor,
+              changes: changes,
+            ),
+    );
   }
 
   @override
@@ -90,11 +134,120 @@ class ReservationRepositoryImpl implements ReservationRepository {
       stats[DailyStatKeys.cancellations] = (stats[DailyStatKeys.cancellations] ?? 0) - 1;
     }
 
+    final actor = _actor();
     return _remote.changeStatus(
       model: ReservationModel.fromEntity(reservation),
-      fields: fields,
+      fields: {
+        ...fields,
+        'updatedById': actor.id,
+        'updatedByName': actor.name,
+      },
       customerIncrements: customer..removeWhere((_, v) => v == 0),
       statIncrements: stats..removeWhere((_, v) => v == 0),
+      log: ReservationLogMapper.toMap(
+        action: ReservationLogAction.statusChanged,
+        actor: actor,
+        changes: [
+          ReservationChange(
+            field: ReservationField.status,
+            from: reservation.status.name,
+            to: status.name,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The counters a booking contributes while it is alive, signed: -1 takes
+  /// them back (delete), +1 puts them back (restore).
+  ({Map<String, num> customer, Map<String, num> stats}) _counters(
+    Reservation r,
+    int sign,
+  ) =>
+      (
+        customer: {
+          'reservationCount': sign,
+          if (r.status == ReservationStatus.noShow) 'noShowCount': sign,
+        },
+        stats: {
+          DailyStatKeys.reservations: sign,
+          DailyStatKeys.reservationCovers: sign * r.partySize,
+          if (r.status == ReservationStatus.cancelled) DailyStatKeys.cancellations: sign,
+          if (r.status == ReservationStatus.noShow) DailyStatKeys.noShows: sign,
+        },
+      );
+
+  @override
+  Future<void> softDelete(Reservation reservation) {
+    if (reservation.isDeleted) return Future.value();
+    // Seated and completed bookings are tied to a bill.
+    if (reservation.status == ReservationStatus.seated ||
+        reservation.status == ReservationStatus.completed ||
+        reservation.billId != null) {
+      throw ValidationException(appL10n.cannotDeleteSeatedReservation);
+    }
+    final actor = _actor();
+    final counters = _counters(reservation, -1);
+    return _remote.changeStatus(
+      model: ReservationModel.fromEntity(reservation),
+      fields: {
+        'deletedAt': Timestamp.now(),
+        'deletedById': actor.id,
+        'deletedByName': actor.name,
+        'updatedById': actor.id,
+        'updatedByName': actor.name,
+      },
+      customerIncrements: counters.customer,
+      statIncrements: counters.stats,
+      log: ReservationLogMapper.toMap(
+        action: ReservationLogAction.deleted,
+        actor: actor,
+      ),
+    );
+  }
+
+  @override
+  Future<void> restore(Reservation reservation, {List<String>? tableIds}) {
+    if (!reservation.isDeleted) return Future.value();
+    final actor = _actor();
+    final counters = _counters(reservation, 1);
+
+    // Keep only the requested tables, with their labels.
+    final keepIds = tableIds ?? reservation.tableIds;
+    final keepLabels = <String>[];
+    for (var i = 0; i < reservation.tableIds.length; i++) {
+      if (keepIds.contains(reservation.tableIds[i]) &&
+          i < reservation.tableLabels.length) {
+        keepLabels.add(reservation.tableLabels[i]);
+      }
+    }
+    final tablesChanged = keepIds.length != reservation.tableIds.length;
+
+    return _remote.changeStatus(
+      model: ReservationModel.fromEntity(reservation),
+      fields: {
+        'deletedAt': FieldValue.delete(),
+        'deletedById': '',
+        'deletedByName': '',
+        'updatedById': actor.id,
+        'updatedByName': actor.name,
+        if (tablesChanged) 'tableIds': keepIds,
+        if (tablesChanged) 'tableLabels': keepLabels,
+      },
+      customerIncrements: counters.customer,
+      statIncrements: counters.stats,
+      log: ReservationLogMapper.toMap(
+        action: ReservationLogAction.restored,
+        actor: actor,
+        changes: [
+          if (tablesChanged)
+            ReservationChange(
+              field: ReservationField.tables,
+              from: reservation.tableLabels.join(', '),
+              to: keepLabels.join(', '),
+            ),
+        ],
+      ),
     );
   }
 
@@ -109,4 +262,10 @@ ReservationRepository reservationRepository(Ref ref) => ReservationRepositoryImp
         ref.watch(firestoreProvider),
         ref.watch(requireBusinessIdProvider),
       ),
+      () {
+        final user = ref.read(currentUserProvider);
+        return user == null
+            ? ReservationActor.unknown
+            : ReservationActor(id: user.id, name: user.name);
+      },
     );

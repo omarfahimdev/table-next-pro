@@ -16,7 +16,7 @@ abstract final class TableAvailability {
   }) {
     final result = <String, Reservation>{};
     for (final r in reservations) {
-      if (r.id == excludeReservationId || !r.status.isActive) continue;
+      if (r.id == excludeReservationId || !r.holdsTables) continue;
       final rStart = r.startAt.subtract(buffer);
       final rEnd = r.endAt.add(buffer);
       if (rStart.isBefore(end) && start.isBefore(rEnd)) {

@@ -2423,4 +2423,164 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get countryHelper => 'يحدد رمز الدولة الافتراضي لأرقام الهاتف والعملة';
+
+  @override
+  String get filterUpcoming => 'القادمة';
+
+  @override
+  String get filterFinished => 'المنتهية';
+
+  @override
+  String get slotThisBooking => 'هذا الحجز';
+
+  @override
+  String get slotFree => 'متاحة في هذا الوقت';
+
+  @override
+  String get slotTaken => 'محجوزة في هذا الوقت';
+
+  @override
+  String get slotSuggested => 'مقترحة';
+
+  @override
+  String get slotBooked => 'محجوزة';
+
+  @override
+  String get slotClash => 'يتداخل مع حجز آخر';
+
+  @override
+  String get selectBookingHint => 'اختر حجزًا لعرض طاولاته على المخطط';
+
+  @override
+  String get backToList => 'العودة إلى القائمة';
+
+  @override
+  String get clearSelection => 'إلغاء التحديد';
+
+  @override
+  String get accountMenu => 'الحساب';
+
+  @override
+  String get filterDeleted => 'المحذوفة';
+
+  @override
+  String get deleteReservationTitle => 'حذف الحجز؟';
+
+  @override
+  String deleteReservationMessage(String customerName, String partySize) {
+    return '$customerName · $partySize. سيتم وضع علامة محذوف على الحجز وتحرير طاولاته في هذا الوقت. يمكنك استعادته لاحقًا.';
+  }
+
+  @override
+  String get reservationDeleted => 'تم حذف الحجز';
+
+  @override
+  String get restoreReservationTitle => 'استعادة الحجز؟';
+
+  @override
+  String restoreReservationMessage(String customerName, String partySize) {
+    return '$customerName · $partySize. سيعود الحجز نشطًا ويستعيد طاولاته إن كانت لا تزال متاحة.';
+  }
+
+  @override
+  String get restore => 'استعادة';
+
+  @override
+  String get reservationRestored => 'تمت استعادة الحجز';
+
+  @override
+  String restoredTablesTaken(String tables) {
+    return 'تمت الاستعادة بدون $tables: محجوزة لدى شخص آخر. عيّن طاولات جديدة.';
+  }
+
+  @override
+  String get cannotDeleteSeatedReservation =>
+      'الحجوزات التي تم إجلاسها أو اكتملت جزء من سجل الفواتير ولا يمكن حذفها.';
+
+  @override
+  String get reservationIsDeletedRestoreFirst =>
+      'هذا الحجز محذوف. استعده قبل التعديل.';
+
+  @override
+  String get activityTitle => 'النشاط';
+
+  @override
+  String get activitySubtitle => 'من أنشأ هذا الحجز أو عدّله أو حذفه';
+
+  @override
+  String get activityEmpty => 'لا يوجد نشاط مسجل بعد';
+
+  @override
+  String logCreatedBy(String name) {
+    return 'أنشأه $name';
+  }
+
+  @override
+  String logUpdatedBy(String name) {
+    return 'عدّله $name';
+  }
+
+  @override
+  String logStatusChangedBy(String name) {
+    return 'غيّر $name الحالة';
+  }
+
+  @override
+  String logDeletedBy(String name) {
+    return 'حذفه $name';
+  }
+
+  @override
+  String logRestoredBy(String name) {
+    return 'استعاده $name';
+  }
+
+  @override
+  String get logUnknownUser => 'مستخدم غير معروف';
+
+  @override
+  String logChange(String field, String from, String to) {
+    return '$field: $from ← $to';
+  }
+
+  @override
+  String get logEmptyValue => 'لا شيء';
+
+  @override
+  String get logFieldGuest => 'الضيف';
+
+  @override
+  String get logFieldPhone => 'الهاتف';
+
+  @override
+  String get logFieldPartySize => 'عدد الأشخاص';
+
+  @override
+  String get logFieldTime => 'الوقت';
+
+  @override
+  String get logFieldDuration => 'المدة';
+
+  @override
+  String get logFieldTables => 'الطاولات';
+
+  @override
+  String get logFieldStatus => 'الحالة';
+
+  @override
+  String get logFieldSource => 'المصدر';
+
+  @override
+  String get logFieldOccasion => 'المناسبة';
+
+  @override
+  String get logFieldNotes => 'ملاحظات';
+
+  @override
+  String deletedByOn(String name, String when) {
+    return 'حذفه $name · $when';
+  }
+
+  @override
+  String get deletedBanner => 'هذا الحجز محذوف. لم يعد يحجز أي طاولات.';
 }

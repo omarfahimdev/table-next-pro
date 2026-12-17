@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/theme/app_motion.dart';
 import '../../domain/entities/floor_element.dart';
 import '../../domain/entities/floor_enums.dart';
 import '../../domain/services/table_geometry.dart';
@@ -15,6 +16,7 @@ class TableVisual {
     this.caption,
     this.selected = false,
     this.dimmed = false,
+    this.pulse = false,
   });
 
   /// Status colour (available / reserved / occupied ...). Null = neutral.
@@ -24,6 +26,9 @@ class TableVisual {
   final String? caption;
   final bool selected;
   final bool dimmed;
+
+  /// Draws an attention halo that pulses a few times, then rests.
+  final bool pulse;
 }
 
 /// Renders a table with chairs. Size grows with the seat count.
@@ -67,7 +72,7 @@ class TableView extends StatelessWidget {
       ),
     );
 
-    return Opacity(
+    final view = Opacity(
       opacity: visual.dimmed ? 0.35 : 1,
       child: Stack(
         fit: StackFit.expand,
@@ -120,6 +125,8 @@ class TableView extends StatelessWidget {
         ],
       ),
     );
+    if (!visual.pulse) return view;
+    return _PulseHalo(color: selectedColor, child: view);
   }
 }
 
@@ -293,5 +300,100 @@ class StructureView extends StatelessWidget {
     }
 
     return Opacity(opacity: dimmed ? 0.5 : 1, child: child);
+  }
+}
+
+/// Ring that expands and fades a few times to draw the eye to a table, then
+/// rests as a static halo.
+///
+/// It stops by itself after [_pulses] cycles, never runs when motion is
+/// reduced, and its ticker is muted by [TickerMode] while the route is covered.
+class _PulseHalo extends StatefulWidget {
+  const _PulseHalo({required this.color, required this.child});
+
+  final Color color;
+  final Widget child;
+
+  @override
+  State<_PulseHalo> createState() => _PulseHaloState();
+}
+
+class _PulseHaloState extends State<_PulseHalo>
+    with SingleTickerProviderStateMixin {
+  static const int _pulses = 3;
+
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..addStatusListener(_onStatus);
+
+  int _played = 0;
+  bool _started = false;
+
+  bool get _resting => _played >= _pulses;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (context.reduceMotion) {
+      _played = _pulses;
+    } else {
+      _controller.forward();
+    }
+  }
+
+  void _onStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    _played++;
+    if (_resting) {
+      if (mounted) setState(() {});
+    } else {
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      fit: StackFit.expand,
+      children: [
+        Positioned.fill(
+          child: IgnorePointer(
+            child: RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (context, _) {
+                  final t = _controller.value;
+                  final scale = _resting ? 1.04 : 1 + 0.14 * t;
+                  final alpha = _resting ? 0.28 : (1 - t) * 0.7;
+                  return Transform.scale(
+                    scale: scale,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: widget.color.withValues(alpha: alpha),
+                          width: 3,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+        widget.child,
+      ],
+    );
   }
 }

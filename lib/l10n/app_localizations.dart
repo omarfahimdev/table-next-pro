@@ -4028,6 +4028,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sets the default country code for phone numbers and the currency'**
   String get countryHelper;
+
+  /// No description provided for @filterUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get filterUpcoming;
+
+  /// No description provided for @filterFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get filterFinished;
+
+  /// No description provided for @slotThisBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking'**
+  String get slotThisBooking;
+
+  /// No description provided for @slotFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free for this time'**
+  String get slotFree;
+
+  /// No description provided for @slotTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken at this time'**
+  String get slotTaken;
+
+  /// No description provided for @slotSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get slotSuggested;
+
+  /// No description provided for @slotBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get slotBooked;
+
+  /// No description provided for @slotClash.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlaps another booking'**
+  String get slotClash;
+
+  /// No description provided for @selectBookingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a booking to see its tables on the floor'**
+  String get selectBookingHint;
+
+  /// No description provided for @backToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to list'**
+  String get backToList;
+
+  /// No description provided for @clearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get clearSelection;
+
+  /// No description provided for @accountMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountMenu;
+
+  /// No description provided for @filterDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get filterDeleted;
+
+  /// No description provided for @deleteReservationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete reservation?'**
+  String get deleteReservationTitle;
+
+  /// No description provided for @deleteReservationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{customerName} · {partySize}. The booking will be marked as deleted and its tables released for this time. You can restore it later.'**
+  String deleteReservationMessage(String customerName, String partySize);
+
+  /// No description provided for @reservationDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservation deleted'**
+  String get reservationDeleted;
+
+  /// No description provided for @restoreReservationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore reservation?'**
+  String get restoreReservationTitle;
+
+  /// No description provided for @restoreReservationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{customerName} · {partySize}. The booking becomes active again and takes back its tables if they are still free.'**
+  String restoreReservationMessage(String customerName, String partySize);
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @reservationRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservation restored'**
+  String get reservationRestored;
+
+  /// No description provided for @restoredTablesTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored without {tables}: already booked by someone else. Assign new tables.'**
+  String restoredTablesTaken(String tables);
+
+  /// No description provided for @cannotDeleteSeatedReservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Seated or completed reservations are part of the billing record and can\'t be deleted.'**
+  String get cannotDeleteSeatedReservation;
+
+  /// No description provided for @reservationIsDeletedRestoreFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is deleted. Restore it before editing.'**
+  String get reservationIsDeletedRestoreFirst;
+
+  /// No description provided for @activityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get activityTitle;
+
+  /// No description provided for @activitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who created, changed or deleted this booking'**
+  String get activitySubtitle;
+
+  /// No description provided for @activityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity recorded yet'**
+  String get activityEmpty;
+
+  /// No description provided for @logCreatedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by {name}'**
+  String logCreatedBy(String name);
+
+  /// No description provided for @logUpdatedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated by {name}'**
+  String logUpdatedBy(String name);
+
+  /// No description provided for @logStatusChangedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Status changed by {name}'**
+  String logStatusChangedBy(String name);
+
+  /// No description provided for @logDeletedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted by {name}'**
+  String logDeletedBy(String name);
+
+  /// No description provided for @logRestoredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored by {name}'**
+  String logRestoredBy(String name);
+
+  /// No description provided for @logUnknownUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown user'**
+  String get logUnknownUser;
+
+  /// No description provided for @logChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: {from} → {to}'**
+  String logChange(String field, String from, String to);
+
+  /// No description provided for @logEmptyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get logEmptyValue;
+
+  /// No description provided for @logFieldGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get logFieldGuest;
+
+  /// No description provided for @logFieldPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get logFieldPhone;
+
+  /// No description provided for @logFieldPartySize.
+  ///
+  /// In en, this message translates to:
+  /// **'Party size'**
+  String get logFieldPartySize;
+
+  /// No description provided for @logFieldTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get logFieldTime;
+
+  /// No description provided for @logFieldDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get logFieldDuration;
+
+  /// No description provided for @logFieldTables.
+  ///
+  /// In en, this message translates to:
+  /// **'Tables'**
+  String get logFieldTables;
+
+  /// No description provided for @logFieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get logFieldStatus;
+
+  /// No description provided for @logFieldSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get logFieldSource;
+
+  /// No description provided for @logFieldOccasion.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasion'**
+  String get logFieldOccasion;
+
+  /// No description provided for @logFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get logFieldNotes;
+
+  /// No description provided for @deletedByOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted by {name} · {when}'**
+  String deletedByOn(String name, String when);
+
+  /// No description provided for @deletedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is deleted. It no longer holds its tables.'**
+  String get deletedBanner;
 }
 
 class _AppLocalizationsDelegate

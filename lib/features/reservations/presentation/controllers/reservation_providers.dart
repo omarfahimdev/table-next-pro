@@ -21,7 +21,7 @@ class SelectedReservationDate extends _$SelectedReservationDate {
 }
 
 /// Filter of the reservations list.
-enum ReservationFilter { all, upcoming, seated, finished }
+enum ReservationFilter { all, upcoming, seated, finished, deleted }
 
 @riverpod
 class ReservationListFilter extends _$ReservationListFilter {
@@ -59,9 +59,12 @@ Stream<List<Reservation>> todayReservations(Ref ref) {
   final untilMidnight = DateUtilsX.endOfDay(today).difference(DateTime.now());
   final timer = Timer(untilMidnight + const Duration(seconds: 1), ref.invalidateSelf);
   ref.onDispose(timer.cancel);
+  // Soft-deleted bookings are history: they never reach the dashboard or
+  // the live floor.
   return ref
       .watch(reservationRepositoryProvider)
-      .watchRange(today, DateUtilsX.endOfDay(today));
+      .watchRange(today, DateUtilsX.endOfDay(today))
+      .map((list) => list.where((r) => !r.isDeleted).toList());
 }
 
 @riverpod
@@ -69,8 +72,10 @@ Stream<Reservation?> reservationById(Ref ref, String id) =>
     ref.watch(reservationRepositoryProvider).watchById(id);
 
 @riverpod
-Future<List<Reservation>> customerReservations(Ref ref, String customerId) =>
-    ref.watch(reservationRepositoryProvider).fetchByCustomer(customerId);
+Future<List<Reservation>> customerReservations(Ref ref, String customerId) async {
+  final all = await ref.watch(reservationRepositoryProvider).fetchByCustomer(customerId);
+  return all.where((r) => !r.isDeleted).toList();
+}
 
 /// A ticking clock (1 minute) used for "late" badges and live floor status.
 @Riverpod(keepAlive: true)

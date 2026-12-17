@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Reservation {
 
- String get id; String get customerId; String get customerName; String get customerPhone; int get partySize; DateTime get startAt; int get durationMinutes; List<String> get tableIds; List<String> get tableLabels; ReservationStatus get status; ReservationSource get source; ReservationOccasion get occasion; String get notes; String get createdById; String get createdByName; String? get billId; DateTime? get seatedAt; DateTime? get completedAt; DateTime? get cancelledAt; DateTime? get createdAt; DateTime? get updatedAt;
+ String get id; String get customerId; String get customerName; String get customerPhone; int get partySize; DateTime get startAt; int get durationMinutes; List<String> get tableIds; List<String> get tableLabels; ReservationStatus get status; ReservationSource get source; ReservationOccasion get occasion; String get notes; String get createdById; String get createdByName; String? get billId; DateTime? get seatedAt; DateTime? get completedAt; DateTime? get cancelledAt; DateTime? get createdAt; DateTime? get updatedAt; String get updatedById; String get updatedByName; DateTime? get deletedAt; String get deletedById; String get deletedByName;
 /// Create a copy of Reservation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ReservationCopyWith<Reservation> get copyWith => _$ReservationCopyWithImpl<Rese
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Reservation&&(identical(other.id, id) || other.id == id)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.customerName, customerName) || other.customerName == customerName)&&(identical(other.customerPhone, customerPhone) || other.customerPhone == customerPhone)&&(identical(other.partySize, partySize) || other.partySize == partySize)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&const DeepCollectionEquality().equals(other.tableIds, tableIds)&&const DeepCollectionEquality().equals(other.tableLabels, tableLabels)&&(identical(other.status, status) || other.status == status)&&(identical(other.source, source) || other.source == source)&&(identical(other.occasion, occasion) || other.occasion == occasion)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.createdById, createdById) || other.createdById == createdById)&&(identical(other.createdByName, createdByName) || other.createdByName == createdByName)&&(identical(other.billId, billId) || other.billId == billId)&&(identical(other.seatedAt, seatedAt) || other.seatedAt == seatedAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Reservation&&(identical(other.id, id) || other.id == id)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.customerName, customerName) || other.customerName == customerName)&&(identical(other.customerPhone, customerPhone) || other.customerPhone == customerPhone)&&(identical(other.partySize, partySize) || other.partySize == partySize)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&const DeepCollectionEquality().equals(other.tableIds, tableIds)&&const DeepCollectionEquality().equals(other.tableLabels, tableLabels)&&(identical(other.status, status) || other.status == status)&&(identical(other.source, source) || other.source == source)&&(identical(other.occasion, occasion) || other.occasion == occasion)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.createdById, createdById) || other.createdById == createdById)&&(identical(other.createdByName, createdByName) || other.createdByName == createdByName)&&(identical(other.billId, billId) || other.billId == billId)&&(identical(other.seatedAt, seatedAt) || other.seatedAt == seatedAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.updatedById, updatedById) || other.updatedById == updatedById)&&(identical(other.updatedByName, updatedByName) || other.updatedByName == updatedByName)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.deletedById, deletedById) || other.deletedById == deletedById)&&(identical(other.deletedByName, deletedByName) || other.deletedByName == deletedByName));
 }
 
 
 @override
-int get hashCode => Object.hashAll([runtimeType,id,customerId,customerName,customerPhone,partySize,startAt,durationMinutes,const DeepCollectionEquality().hash(tableIds),const DeepCollectionEquality().hash(tableLabels),status,source,occasion,notes,createdById,createdByName,billId,seatedAt,completedAt,cancelledAt,createdAt,updatedAt]);
+int get hashCode => Object.hashAll([runtimeType,id,customerId,customerName,customerPhone,partySize,startAt,durationMinutes,const DeepCollectionEquality().hash(tableIds),const DeepCollectionEquality().hash(tableLabels),status,source,occasion,notes,createdById,createdByName,billId,seatedAt,completedAt,cancelledAt,createdAt,updatedAt,updatedById,updatedByName,deletedAt,deletedById,deletedByName]);
 
 @override
 String toString() {
-  return 'Reservation(id: $id, customerId: $customerId, customerName: $customerName, customerPhone: $customerPhone, partySize: $partySize, startAt: $startAt, durationMinutes: $durationMinutes, tableIds: $tableIds, tableLabels: $tableLabels, status: $status, source: $source, occasion: $occasion, notes: $notes, createdById: $createdById, createdByName: $createdByName, billId: $billId, seatedAt: $seatedAt, completedAt: $completedAt, cancelledAt: $cancelledAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Reservation(id: $id, customerId: $customerId, customerName: $customerName, customerPhone: $customerPhone, partySize: $partySize, startAt: $startAt, durationMinutes: $durationMinutes, tableIds: $tableIds, tableLabels: $tableLabels, status: $status, source: $source, occasion: $occasion, notes: $notes, createdById: $createdById, createdByName: $createdByName, billId: $billId, seatedAt: $seatedAt, completedAt: $completedAt, cancelledAt: $cancelledAt, createdAt: $createdAt, updatedAt: $updatedAt, updatedById: $updatedById, updatedByName: $updatedByName, deletedAt: $deletedAt, deletedById: $deletedById, deletedByName: $deletedByName)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ReservationCopyWith<$Res>  {
   factory $ReservationCopyWith(Reservation value, $Res Function(Reservation) _then) = _$ReservationCopyWithImpl;
 @useResult
 $Res call({
- String id, String customerId, String customerName, String customerPhone, int partySize, DateTime startAt, int durationMinutes, List<String> tableIds, List<String> tableLabels, ReservationStatus status, ReservationSource source, ReservationOccasion occasion, String notes, String createdById, String createdByName, String? billId, DateTime? seatedAt, DateTime? completedAt, DateTime? cancelledAt, DateTime? createdAt, DateTime? updatedAt
+ String id, String customerId, String customerName, String customerPhone, int partySize, DateTime startAt, int durationMinutes, List<String> tableIds, List<String> tableLabels, ReservationStatus status, ReservationSource source, ReservationOccasion occasion, String notes, String createdById, String createdByName, String? billId, DateTime? seatedAt, DateTime? completedAt, DateTime? cancelledAt, DateTime? createdAt, DateTime? updatedAt, String updatedById, String updatedByName, DateTime? deletedAt, String deletedById, String deletedByName
 });
 
 
@@ -62,7 +62,7 @@ class _$ReservationCopyWithImpl<$Res>
 
 /// Create a copy of Reservation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? customerId = null,Object? customerName = null,Object? customerPhone = null,Object? partySize = null,Object? startAt = null,Object? durationMinutes = null,Object? tableIds = null,Object? tableLabels = null,Object? status = null,Object? source = null,Object? occasion = null,Object? notes = null,Object? createdById = null,Object? createdByName = null,Object? billId = freezed,Object? seatedAt = freezed,Object? completedAt = freezed,Object? cancelledAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? customerId = null,Object? customerName = null,Object? customerPhone = null,Object? partySize = null,Object? startAt = null,Object? durationMinutes = null,Object? tableIds = null,Object? tableLabels = null,Object? status = null,Object? source = null,Object? occasion = null,Object? notes = null,Object? createdById = null,Object? createdByName = null,Object? billId = freezed,Object? seatedAt = freezed,Object? completedAt = freezed,Object? cancelledAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? updatedById = null,Object? updatedByName = null,Object? deletedAt = freezed,Object? deletedById = null,Object? deletedByName = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,customerId: null == customerId ? _self.customerId : customerId // ignore: cast_nullable_to_non_nullable
@@ -85,7 +85,12 @@ as DateTime?,completedAt: freezed == completedAt ? _self.completedAt : completed
 as DateTime?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,updatedById: null == updatedById ? _self.updatedById : updatedById // ignore: cast_nullable_to_non_nullable
+as String,updatedByName: null == updatedByName ? _self.updatedByName : updatedByName // ignore: cast_nullable_to_non_nullable
+as String,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,deletedById: null == deletedById ? _self.deletedById : deletedById // ignore: cast_nullable_to_non_nullable
+as String,deletedByName: null == deletedByName ? _self.deletedByName : deletedByName // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 
@@ -170,10 +175,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt,  String updatedById,  String updatedByName,   DateTime? deletedAt,  String deletedById,  String deletedByName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Reservation() when $default != null:
-return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone,_that.partySize,_that.startAt,_that.durationMinutes,_that.tableIds,_that.tableLabels,_that.status,_that.source,_that.occasion,_that.notes,_that.createdById,_that.createdByName,_that.billId,_that.seatedAt,_that.completedAt,_that.cancelledAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone,_that.partySize,_that.startAt,_that.durationMinutes,_that.tableIds,_that.tableLabels,_that.status,_that.source,_that.occasion,_that.notes,_that.createdById,_that.createdByName,_that.billId,_that.seatedAt,_that.completedAt,_that.cancelledAt,_that.createdAt,_that.updatedAt,_that.updatedById,_that.updatedByName,_that.deletedAt,_that.deletedById,_that.deletedByName);case _:
   return orElse();
 
 }
@@ -191,10 +196,10 @@ return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt,  String updatedById,  String updatedByName,   DateTime? deletedAt,  String deletedById,  String deletedByName)  $default,) {final _that = this;
 switch (_that) {
 case _Reservation():
-return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone,_that.partySize,_that.startAt,_that.durationMinutes,_that.tableIds,_that.tableLabels,_that.status,_that.source,_that.occasion,_that.notes,_that.createdById,_that.createdByName,_that.billId,_that.seatedAt,_that.completedAt,_that.cancelledAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone,_that.partySize,_that.startAt,_that.durationMinutes,_that.tableIds,_that.tableLabels,_that.status,_that.source,_that.occasion,_that.notes,_that.createdById,_that.createdByName,_that.billId,_that.seatedAt,_that.completedAt,_that.cancelledAt,_that.createdAt,_that.updatedAt,_that.updatedById,_that.updatedByName,_that.deletedAt,_that.deletedById,_that.deletedByName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -211,10 +216,10 @@ return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt,  String updatedById,  String updatedByName,   DateTime? deletedAt,  String deletedById,  String deletedByName)?  $default,) {final _that = this;
 switch (_that) {
 case _Reservation() when $default != null:
-return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone,_that.partySize,_that.startAt,_that.durationMinutes,_that.tableIds,_that.tableLabels,_that.status,_that.source,_that.occasion,_that.notes,_that.createdById,_that.createdByName,_that.billId,_that.seatedAt,_that.completedAt,_that.cancelledAt,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone,_that.partySize,_that.startAt,_that.durationMinutes,_that.tableIds,_that.tableLabels,_that.status,_that.source,_that.occasion,_that.notes,_that.createdById,_that.createdByName,_that.billId,_that.seatedAt,_that.completedAt,_that.cancelledAt,_that.createdAt,_that.updatedAt,_that.updatedById,_that.updatedByName,_that.deletedAt,_that.deletedById,_that.deletedByName);case _:
   return null;
 
 }
@@ -226,7 +231,7 @@ return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone
 
 
 class _Reservation extends Reservation {
-  const _Reservation({required this.id, required this.customerId, required this.customerName, required this.customerPhone, required this.partySize, required this.startAt, required this.durationMinutes, this.tableIds = const <String>[], this.tableLabels = const <String>[], this.status = ReservationStatus.confirmed, this.source = ReservationSource.phone, this.occasion = ReservationOccasion.none, this.notes = '', this.createdById = '', this.createdByName = '', this.billId, this.seatedAt, this.completedAt, this.cancelledAt, this.createdAt, this.updatedAt}): super._();
+  const _Reservation({required this.id, required this.customerId, required this.customerName, required this.customerPhone, required this.partySize, required this.startAt, required this.durationMinutes, this.tableIds = const <String>[], this.tableLabels = const <String>[], this.status = ReservationStatus.confirmed, this.source = ReservationSource.phone, this.occasion = ReservationOccasion.none, this.notes = '', this.createdById = '', this.createdByName = '', this.billId, this.seatedAt, this.completedAt, this.cancelledAt, this.createdAt, this.updatedAt, this.updatedById = '', this.updatedByName = '', this.deletedAt, this.deletedById = '', this.deletedByName = ''}): super._();
   
 
 @override final  String id;
@@ -250,6 +255,11 @@ class _Reservation extends Reservation {
 @override final  DateTime? cancelledAt;
 @override final  DateTime? createdAt;
 @override final  DateTime? updatedAt;
+@override@JsonKey() final  String updatedById;
+@override@JsonKey() final  String updatedByName;
+@overridefinal  DateTime? deletedAt;
+@override@JsonKey() final  String deletedById;
+@override@JsonKey() final  String deletedByName;
 
 /// Create a copy of Reservation
 /// with the given fields replaced by the non-null parameter values.
@@ -261,16 +271,16 @@ _$ReservationCopyWith<_Reservation> get copyWith => __$ReservationCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Reservation&&(identical(other.id, id) || other.id == id)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.customerName, customerName) || other.customerName == customerName)&&(identical(other.customerPhone, customerPhone) || other.customerPhone == customerPhone)&&(identical(other.partySize, partySize) || other.partySize == partySize)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&const DeepCollectionEquality().equals(other.tableIds, tableIds)&&const DeepCollectionEquality().equals(other.tableLabels, tableLabels)&&(identical(other.status, status) || other.status == status)&&(identical(other.source, source) || other.source == source)&&(identical(other.occasion, occasion) || other.occasion == occasion)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.createdById, createdById) || other.createdById == createdById)&&(identical(other.createdByName, createdByName) || other.createdByName == createdByName)&&(identical(other.billId, billId) || other.billId == billId)&&(identical(other.seatedAt, seatedAt) || other.seatedAt == seatedAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Reservation&&(identical(other.id, id) || other.id == id)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.customerName, customerName) || other.customerName == customerName)&&(identical(other.customerPhone, customerPhone) || other.customerPhone == customerPhone)&&(identical(other.partySize, partySize) || other.partySize == partySize)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&const DeepCollectionEquality().equals(other.tableIds, tableIds)&&const DeepCollectionEquality().equals(other.tableLabels, tableLabels)&&(identical(other.status, status) || other.status == status)&&(identical(other.source, source) || other.source == source)&&(identical(other.occasion, occasion) || other.occasion == occasion)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.createdById, createdById) || other.createdById == createdById)&&(identical(other.createdByName, createdByName) || other.createdByName == createdByName)&&(identical(other.billId, billId) || other.billId == billId)&&(identical(other.seatedAt, seatedAt) || other.seatedAt == seatedAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.updatedById, updatedById) || other.updatedById == updatedById)&&(identical(other.updatedByName, updatedByName) || other.updatedByName == updatedByName)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.deletedById, deletedById) || other.deletedById == deletedById)&&(identical(other.deletedByName, deletedByName) || other.deletedByName == deletedByName));
 }
 
 
 @override
-int get hashCode => Object.hashAll([runtimeType,id,customerId,customerName,customerPhone,partySize,startAt,durationMinutes,const DeepCollectionEquality().hash(tableIds),const DeepCollectionEquality().hash(tableLabels),status,source,occasion,notes,createdById,createdByName,billId,seatedAt,completedAt,cancelledAt,createdAt,updatedAt]);
+int get hashCode => Object.hashAll([runtimeType,id,customerId,customerName,customerPhone,partySize,startAt,durationMinutes,const DeepCollectionEquality().hash(tableIds),const DeepCollectionEquality().hash(tableLabels),status,source,occasion,notes,createdById,createdByName,billId,seatedAt,completedAt,cancelledAt,createdAt,updatedAt,updatedById,updatedByName,deletedAt,deletedById,deletedByName]);
 
 @override
 String toString() {
-  return 'Reservation(id: $id, customerId: $customerId, customerName: $customerName, customerPhone: $customerPhone, partySize: $partySize, startAt: $startAt, durationMinutes: $durationMinutes, tableIds: $tableIds, tableLabels: $tableLabels, status: $status, source: $source, occasion: $occasion, notes: $notes, createdById: $createdById, createdByName: $createdByName, billId: $billId, seatedAt: $seatedAt, completedAt: $completedAt, cancelledAt: $cancelledAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'Reservation(id: $id, customerId: $customerId, customerName: $customerName, customerPhone: $customerPhone, partySize: $partySize, startAt: $startAt, durationMinutes: $durationMinutes, tableIds: $tableIds, tableLabels: $tableLabels, status: $status, source: $source, occasion: $occasion, notes: $notes, createdById: $createdById, createdByName: $createdByName, billId: $billId, seatedAt: $seatedAt, completedAt: $completedAt, cancelledAt: $cancelledAt, createdAt: $createdAt, updatedAt: $updatedAt, updatedById: $updatedById, updatedByName: $updatedByName, deletedAt: $deletedAt, deletedById: $deletedById, deletedByName: $deletedByName)';
 }
 
 
@@ -281,7 +291,7 @@ abstract mixin class _$ReservationCopyWith<$Res> implements $ReservationCopyWith
   factory _$ReservationCopyWith(_Reservation value, $Res Function(_Reservation) _then) = __$ReservationCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String customerId, String customerName, String customerPhone, int partySize, DateTime startAt, int durationMinutes, List<String> tableIds, List<String> tableLabels, ReservationStatus status, ReservationSource source, ReservationOccasion occasion, String notes, String createdById, String createdByName, String? billId, DateTime? seatedAt, DateTime? completedAt, DateTime? cancelledAt, DateTime? createdAt, DateTime? updatedAt
+ String id, String customerId, String customerName, String customerPhone, int partySize, DateTime startAt, int durationMinutes, List<String> tableIds, List<String> tableLabels, ReservationStatus status, ReservationSource source, ReservationOccasion occasion, String notes, String createdById, String createdByName, String? billId, DateTime? seatedAt, DateTime? completedAt, DateTime? cancelledAt, DateTime? createdAt, DateTime? updatedAt, String updatedById, String updatedByName, DateTime? deletedAt, String deletedById, String deletedByName
 });
 
 
@@ -298,7 +308,7 @@ class __$ReservationCopyWithImpl<$Res>
 
 /// Create a copy of Reservation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? customerId = null,Object? customerName = null,Object? customerPhone = null,Object? partySize = null,Object? startAt = null,Object? durationMinutes = null,Object? tableIds = null,Object? tableLabels = null,Object? status = null,Object? source = null,Object? occasion = null,Object? notes = null,Object? createdById = null,Object? createdByName = null,Object? billId = freezed,Object? seatedAt = freezed,Object? completedAt = freezed,Object? cancelledAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? customerId = null,Object? customerName = null,Object? customerPhone = null,Object? partySize = null,Object? startAt = null,Object? durationMinutes = null,Object? tableIds = null,Object? tableLabels = null,Object? status = null,Object? source = null,Object? occasion = null,Object? notes = null,Object? createdById = null,Object? createdByName = null,Object? billId = freezed,Object? seatedAt = freezed,Object? completedAt = freezed,Object? cancelledAt = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? updatedById = null,Object? updatedByName = null,Object? deletedAt = freezed,Object? deletedById = null,Object? deletedByName = null,}) {
   return _then(_Reservation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,customerId: null == customerId ? _self.customerId : customerId // ignore: cast_nullable_to_non_nullable
@@ -321,7 +331,12 @@ as DateTime?,completedAt: freezed == completedAt ? _self.completedAt : completed
 as DateTime?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,updatedById: null == updatedById ? _self.updatedById : updatedById // ignore: cast_nullable_to_non_nullable
+as String,updatedByName: null == updatedByName ? _self.updatedByName : updatedByName // ignore: cast_nullable_to_non_nullable
+as String,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,deletedById: null == deletedById ? _self.deletedById : deletedById // ignore: cast_nullable_to_non_nullable
+as String,deletedByName: null == deletedByName ? _self.deletedByName : deletedByName // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

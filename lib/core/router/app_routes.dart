@@ -9,6 +9,10 @@ abstract final class AppRoutes {
   static const String adminNewRestaurant = '/admin/new';
 
   static const String dashboard = '/';
+
+  /// Where signed-in users land: the reservations workspace.
+  static const String home = reservations;
+  /// Legacy path; redirects to the reservations workspace's floor view.
   static const String floor = '/floor';
   static const String floorEditor = '/floor-editor';
   static const String reservations = '/reservations';

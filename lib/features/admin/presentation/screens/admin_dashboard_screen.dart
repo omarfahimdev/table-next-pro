@@ -39,7 +39,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
 
   void _open(Business business) {
     ref.read(sessionControllerProvider.notifier).openRestaurant(business.id);
-    context.go(AppRoutes.dashboard);
+    context.go(AppRoutes.home);
   }
 
   Future<void> _toggleActive(Business business, bool active) async {

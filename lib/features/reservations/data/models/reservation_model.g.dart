@@ -53,6 +53,11 @@ _ReservationModel _$ReservationModelFromJson(Map json) => _ReservationModel(
   cancelledAt: const NullableTimestampConverter().fromJson(json['cancelledAt']),
   createdAt: const NullableTimestampConverter().fromJson(json['createdAt']),
   updatedAt: const NullableTimestampConverter().fromJson(json['updatedAt']),
+  updatedById: json['updatedById'] as String? ?? '',
+  updatedByName: json['updatedByName'] as String? ?? '',
+  deletedAt: const NullableTimestampConverter().fromJson(json['deletedAt']),
+  deletedById: json['deletedById'] as String? ?? '',
+  deletedByName: json['deletedByName'] as String? ?? '',
 );
 
 Map<String, dynamic> _$ReservationModelToJson(
@@ -83,6 +88,11 @@ Map<String, dynamic> _$ReservationModelToJson(
   ),
   'createdAt': const NullableTimestampConverter().toJson(instance.createdAt),
   'updatedAt': const NullableTimestampConverter().toJson(instance.updatedAt),
+  'updatedById': instance.updatedById,
+  'updatedByName': instance.updatedByName,
+  'deletedAt': const NullableTimestampConverter().toJson(instance.deletedAt),
+  'deletedById': instance.deletedById,
+  'deletedByName': instance.deletedByName,
 };
 
 const _$ReservationStatusEnumMap = {

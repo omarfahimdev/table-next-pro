@@ -2398,4 +2398,167 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get countryHelper =>
       'Legt die Standard-Ländervorwahl für Telefonnummern und die Währung fest';
+
+  @override
+  String get filterUpcoming => 'Anstehend';
+
+  @override
+  String get filterFinished => 'Beendet';
+
+  @override
+  String get slotThisBooking => 'Diese Reservierung';
+
+  @override
+  String get slotFree => 'Zu dieser Zeit frei';
+
+  @override
+  String get slotTaken => 'Zu dieser Zeit belegt';
+
+  @override
+  String get slotSuggested => 'Vorschlag';
+
+  @override
+  String get slotBooked => 'Gebucht';
+
+  @override
+  String get slotClash => 'Überschneidet sich mit einer anderen Reservierung';
+
+  @override
+  String get selectBookingHint =>
+      'Wähle eine Reservierung, um ihre Tische im Raum zu sehen';
+
+  @override
+  String get backToList => 'Zurück zur Liste';
+
+  @override
+  String get clearSelection => 'Auswahl aufheben';
+
+  @override
+  String get accountMenu => 'Konto';
+
+  @override
+  String get filterDeleted => 'Gelöscht';
+
+  @override
+  String get deleteReservationTitle => 'Reservierung löschen?';
+
+  @override
+  String deleteReservationMessage(String customerName, String partySize) {
+    return '$customerName · $partySize. Die Reservierung wird als gelöscht markiert und ihre Tische werden für diese Zeit freigegeben. Sie kann später wiederhergestellt werden.';
+  }
+
+  @override
+  String get reservationDeleted => 'Reservierung gelöscht';
+
+  @override
+  String get restoreReservationTitle => 'Reservierung wiederherstellen?';
+
+  @override
+  String restoreReservationMessage(String customerName, String partySize) {
+    return '$customerName · $partySize. Die Reservierung wird wieder aktiv und erhält ihre Tische zurück, sofern diese noch frei sind.';
+  }
+
+  @override
+  String get restore => 'Wiederherstellen';
+
+  @override
+  String get reservationRestored => 'Reservierung wiederhergestellt';
+
+  @override
+  String restoredTablesTaken(String tables) {
+    return 'Ohne $tables wiederhergestellt: bereits anderweitig gebucht. Bitte neue Tische zuweisen.';
+  }
+
+  @override
+  String get cannotDeleteSeatedReservation =>
+      'Platzierte oder abgeschlossene Reservierungen gehören zur Abrechnung und können nicht gelöscht werden.';
+
+  @override
+  String get reservationIsDeletedRestoreFirst =>
+      'Diese Reservierung ist gelöscht. Stelle sie vor dem Bearbeiten wieder her.';
+
+  @override
+  String get activityTitle => 'Aktivität';
+
+  @override
+  String get activitySubtitle =>
+      'Wer diese Reservierung erstellt, geändert oder gelöscht hat';
+
+  @override
+  String get activityEmpty => 'Noch keine Aktivität erfasst';
+
+  @override
+  String logCreatedBy(String name) {
+    return 'Erstellt von $name';
+  }
+
+  @override
+  String logUpdatedBy(String name) {
+    return 'Geändert von $name';
+  }
+
+  @override
+  String logStatusChangedBy(String name) {
+    return 'Status geändert von $name';
+  }
+
+  @override
+  String logDeletedBy(String name) {
+    return 'Gelöscht von $name';
+  }
+
+  @override
+  String logRestoredBy(String name) {
+    return 'Wiederhergestellt von $name';
+  }
+
+  @override
+  String get logUnknownUser => 'Unbekannter Benutzer';
+
+  @override
+  String logChange(String field, String from, String to) {
+    return '$field: $from → $to';
+  }
+
+  @override
+  String get logEmptyValue => 'keine';
+
+  @override
+  String get logFieldGuest => 'Gast';
+
+  @override
+  String get logFieldPhone => 'Telefon';
+
+  @override
+  String get logFieldPartySize => 'Gruppengröße';
+
+  @override
+  String get logFieldTime => 'Zeit';
+
+  @override
+  String get logFieldDuration => 'Dauer';
+
+  @override
+  String get logFieldTables => 'Tische';
+
+  @override
+  String get logFieldStatus => 'Status';
+
+  @override
+  String get logFieldSource => 'Quelle';
+
+  @override
+  String get logFieldOccasion => 'Anlass';
+
+  @override
+  String get logFieldNotes => 'Notizen';
+
+  @override
+  String deletedByOn(String name, String when) {
+    return 'Gelöscht von $name · $when';
+  }
+
+  @override
+  String get deletedBanner =>
+      'Diese Reservierung ist gelöscht. Sie belegt keine Tische mehr.';
 }

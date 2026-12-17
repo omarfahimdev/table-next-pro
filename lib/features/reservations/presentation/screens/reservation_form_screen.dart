@@ -28,6 +28,7 @@ import '../../domain/services/table_availability.dart';
 import '../controllers/reservation_actions.dart';
 import '../controllers/reservation_providers.dart';
 import '../widgets/customer_insight_card.dart';
+import '../widgets/reservation_activity_log.dart';
 import '../widgets/reservation_status_style.dart';
 import '../widgets/table_picker_dialog.dart';
 
@@ -244,7 +245,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
 
       final repo = ref.read(reservationRepositoryProvider);
       if (_isEdit) {
-        await repo.update(draft);
+        await repo.update(draft, previous: _existing!);
       } else {
         await repo.create(draft);
       }
@@ -589,13 +590,60 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
           )
         : CustomerInsightCard(customer: _customer!, excludeReservationId: _existing?.id);
 
+    final existing = _existing;
+    final isDeleted = existing?.isDeleted ?? false;
+
+    final activitySection = existing == null
+        ? null
+        : SectionCard(
+            title: context.l10n.activityTitle,
+            subtitle: context.l10n.activitySubtitle,
+            icon: Icons.history_rounded,
+            child: ReservationActivityLog(reservationId: existing.id),
+          );
+
+    final deletedBanner = !isDeleted
+        ? null
+        : AppCard(
+            child: Row(
+              children: [
+                Icon(Icons.delete_rounded, color: context.palette.danger),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Text(
+                    context.l10n.deletedBanner,
+                    style: context.text.bodyMedium,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                FilledButton.icon(
+                  onPressed: () async {
+                    final restored = await restoreReservation(context, ref, existing!);
+                    if (restored && context.mounted) context.go(AppRoutes.reservations);
+                  },
+                  icon: const Icon(Icons.restore_rounded, size: 18),
+                  label: Text(context.l10n.restore),
+                ),
+              ],
+            ),
+          );
+
     const gap = SizedBox(height: AppSpacing.lg);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(_isEdit ? context.l10n.editReservation : context.l10n.newReservation),
         actions: [
-          if (_existing != null)
+          if (existing != null && canDeleteReservation(existing))
+            IconButton(
+              tooltip: context.l10n.delete2,
+              icon: Icon(Icons.delete_outline_rounded, color: context.palette.danger),
+              onPressed: () async {
+                final deleted = await deleteReservation(context, ref, existing);
+                if (deleted && context.mounted) context.go(AppRoutes.reservations);
+              },
+            ),
+          if (existing != null && !isDeleted)
             PopupMenuButton<ReservationStatus>(
               tooltip: context.l10n.changeStatus,
               icon: const Icon(Icons.more_vert_rounded),
@@ -613,6 +661,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
                   ),
               ],
             ),
+          if (!isDeleted)
           Padding(
             padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
             child: LoadingButton(
@@ -637,18 +686,35 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
                       Expanded(
                         flex: 3,
                         child: Column(
-                          children: [guestSection, gap, bookingSection, gap, detailsSection],
+                          children: [
+                            ?deletedBanner,
+                            if (deletedBanner != null) gap,
+                            guestSection,
+                            gap,
+                            bookingSection,
+                            gap,
+                            detailsSection,
+                          ],
                         ),
                       ),
                       const SizedBox(width: AppSpacing.lg),
                       Expanded(
                         flex: 2,
-                        child: Column(children: [insight, gap, tableSection]),
+                        child: Column(
+                          children: [
+                            insight,
+                            gap,
+                            tableSection,
+                            if (activitySection != null) ...[gap, activitySection],
+                          ],
+                        ),
                       ),
                     ],
                   )
                 : Column(
                     children: [
+                      ?deletedBanner,
+                      if (deletedBanner != null) gap,
                       guestSection,
                       gap,
                       if (_customer != null) ...[insight, gap],
@@ -657,6 +723,7 @@ class _ReservationFormScreenState extends ConsumerState<ReservationFormScreen> {
                       tableSection,
                       gap,
                       detailsSection,
+                      if (activitySection != null) ...[gap, activitySection],
                       const SizedBox(height: 80),
                     ],
                   ),

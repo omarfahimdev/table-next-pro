@@ -19,7 +19,6 @@ import '../../features/customers/presentation/screens/customer_detail_screen.dar
 import '../../features/customers/presentation/screens/customers_screen.dart';
 import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
 import '../../features/floor_plan/presentation/screens/floor_editor_screen.dart';
-import '../../features/floor_plan/presentation/screens/floor_view_screen.dart';
 import '../../features/menu/presentation/screens/menu_screen.dart';
 import '../../features/reservations/presentation/screens/reservation_form_screen.dart';
 import '../../features/reservations/presentation/screens/reservations_screen.dart';
@@ -84,7 +83,7 @@ GoRouter appRouter(Ref ref) {
             final from = state.uri.queryParameters['from'];
             return (from != null && from.startsWith('/'))
                 ? from
-                : AppRoutes.dashboard;
+                : AppRoutes.home;
           }
           return null;
 
@@ -100,19 +99,19 @@ GoRouter appRouter(Ref ref) {
             final from = state.uri.queryParameters['from'];
             final fallback = actingBusinessId == null
                 ? AppRoutes.admin
-                : AppRoutes.dashboard;
+                : AppRoutes.home;
             return (from != null && from.startsWith('/')) ? from : fallback;
           }
           if (location == AppRoutes.splash) {
             return actingBusinessId == null
                 ? AppRoutes.admin
-                : AppRoutes.dashboard;
+                : AppRoutes.home;
           }
           if (AppRoutes.isAdminRoute(location)) return null;
           if (location == AppRoutes.activate) return AppRoutes.admin;
           if (actingBusinessId == null) return AppRoutes.admin;
           if (_isAppRoute(location)) return null;
-          return AppRoutes.dashboard;
+          return AppRoutes.home;
       }
     },
     routes: [
@@ -155,15 +154,22 @@ GoRouter appRouter(Ref ref) {
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: DashboardScreen()),
           ),
+          // The live floor lives in the reservations workspace now; keep the
+          // old path working for links and the floor editor's "done" action.
           GoRoute(
             path: AppRoutes.floor,
-            pageBuilder: (context, state) =>
-                const NoTransitionPage(child: FloorViewScreen()),
+            redirect: (context, state) =>
+                '${AppRoutes.reservations}?view=floor',
           ),
           GoRoute(
             path: AppRoutes.reservations,
-            pageBuilder: (context, state) =>
-                const NoTransitionPage(child: ReservationsScreen()),
+            pageBuilder: (context, state) => NoTransitionPage(
+              child: ReservationsScreen(
+                initialPane: state.uri.queryParameters['view'] == 'floor'
+                    ? WorkspacePane.floor
+                    : null,
+              ),
+            ),
             routes: [
               GoRoute(
                 path: 'new',

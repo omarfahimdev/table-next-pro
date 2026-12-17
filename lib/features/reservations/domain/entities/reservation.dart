@@ -89,7 +89,24 @@ abstract class Reservation with _$Reservation {
     DateTime? cancelledAt,
     DateTime? createdAt,
     DateTime? updatedAt,
+
+    /// Who saved the latest change (the creator until someone edits it).
+    @Default('') String updatedById,
+    @Default('') String updatedByName,
+
+    /// Soft delete: a deleted reservation is kept for the history, shown as
+    /// inactive, and no longer holds its tables. See [isDeleted].
+    DateTime? deletedAt,
+    @Default('') String deletedById,
+    @Default('') String deletedByName,
   }) = _Reservation;
+
+  /// Whether the booking was soft-deleted (it can still be restored).
+  bool get isDeleted => deletedAt != null;
+
+  /// Whether the booking currently holds its tables and counts in the day's
+  /// numbers: an active status that has not been deleted.
+  bool get holdsTables => status.isActive && !isDeleted;
 
   DateTime get endAt => startAt.add(Duration(minutes: durationMinutes));
 

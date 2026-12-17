@@ -61,7 +61,7 @@ Map<String, TableLiveStatus> tableStatuses(Ref ref) {
 
   final byTable = <String, List<Reservation>>{};
   for (final r in reservations) {
-    if (!r.status.isActive) continue;
+    if (!r.holdsTables) continue;
     for (final id in r.tableIds) {
       byTable.putIfAbsent(id, () => []).add(r);
     }

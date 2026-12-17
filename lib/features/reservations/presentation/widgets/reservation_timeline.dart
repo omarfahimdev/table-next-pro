@@ -71,7 +71,7 @@ class _ReservationTimelineState extends State<ReservationTimeline> {
     final totalWidth = _hours * _hourWidth;
     final byTable = <String, List<Reservation>>{};
     for (final r in widget.reservations) {
-      if (r.status == ReservationStatus.cancelled) continue;
+      if (r.status == ReservationStatus.cancelled || r.isDeleted) continue;
       for (final id in r.tableIds) {
         byTable.putIfAbsent(id, () => []).add(r);
       }

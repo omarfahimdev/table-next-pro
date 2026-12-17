@@ -2381,4 +2381,166 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get countryHelper =>
       'Sets the default country code for phone numbers and the currency';
+
+  @override
+  String get filterUpcoming => 'Upcoming';
+
+  @override
+  String get filterFinished => 'Finished';
+
+  @override
+  String get slotThisBooking => 'This booking';
+
+  @override
+  String get slotFree => 'Free for this time';
+
+  @override
+  String get slotTaken => 'Taken at this time';
+
+  @override
+  String get slotSuggested => 'Suggested';
+
+  @override
+  String get slotBooked => 'Booked';
+
+  @override
+  String get slotClash => 'Overlaps another booking';
+
+  @override
+  String get selectBookingHint =>
+      'Select a booking to see its tables on the floor';
+
+  @override
+  String get backToList => 'Back to list';
+
+  @override
+  String get clearSelection => 'Clear selection';
+
+  @override
+  String get accountMenu => 'Account';
+
+  @override
+  String get filterDeleted => 'Deleted';
+
+  @override
+  String get deleteReservationTitle => 'Delete reservation?';
+
+  @override
+  String deleteReservationMessage(String customerName, String partySize) {
+    return '$customerName · $partySize. The booking will be marked as deleted and its tables released for this time. You can restore it later.';
+  }
+
+  @override
+  String get reservationDeleted => 'Reservation deleted';
+
+  @override
+  String get restoreReservationTitle => 'Restore reservation?';
+
+  @override
+  String restoreReservationMessage(String customerName, String partySize) {
+    return '$customerName · $partySize. The booking becomes active again and takes back its tables if they are still free.';
+  }
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get reservationRestored => 'Reservation restored';
+
+  @override
+  String restoredTablesTaken(String tables) {
+    return 'Restored without $tables: already booked by someone else. Assign new tables.';
+  }
+
+  @override
+  String get cannotDeleteSeatedReservation =>
+      'Seated or completed reservations are part of the billing record and can\'t be deleted.';
+
+  @override
+  String get reservationIsDeletedRestoreFirst =>
+      'This reservation is deleted. Restore it before editing.';
+
+  @override
+  String get activityTitle => 'Activity';
+
+  @override
+  String get activitySubtitle => 'Who created, changed or deleted this booking';
+
+  @override
+  String get activityEmpty => 'No activity recorded yet';
+
+  @override
+  String logCreatedBy(String name) {
+    return 'Created by $name';
+  }
+
+  @override
+  String logUpdatedBy(String name) {
+    return 'Updated by $name';
+  }
+
+  @override
+  String logStatusChangedBy(String name) {
+    return 'Status changed by $name';
+  }
+
+  @override
+  String logDeletedBy(String name) {
+    return 'Deleted by $name';
+  }
+
+  @override
+  String logRestoredBy(String name) {
+    return 'Restored by $name';
+  }
+
+  @override
+  String get logUnknownUser => 'Unknown user';
+
+  @override
+  String logChange(String field, String from, String to) {
+    return '$field: $from → $to';
+  }
+
+  @override
+  String get logEmptyValue => 'none';
+
+  @override
+  String get logFieldGuest => 'Guest';
+
+  @override
+  String get logFieldPhone => 'Phone';
+
+  @override
+  String get logFieldPartySize => 'Party size';
+
+  @override
+  String get logFieldTime => 'Time';
+
+  @override
+  String get logFieldDuration => 'Duration';
+
+  @override
+  String get logFieldTables => 'Tables';
+
+  @override
+  String get logFieldStatus => 'Status';
+
+  @override
+  String get logFieldSource => 'Source';
+
+  @override
+  String get logFieldOccasion => 'Occasion';
+
+  @override
+  String get logFieldNotes => 'Notes';
+
+  @override
+  String deletedByOn(String name, String when) {
+    return 'Deleted by $name · $when';
+  }
+
+  @override
+  String get deletedBanner =>
+      'This reservation is deleted. It no longer holds its tables.';
 }

@@ -7,13 +7,13 @@ import '../../core/l10n/app_l10n.dart';
 String _l10nbilling(AppLocalizations l) => l.billing;
 String _l10ncustomers(AppLocalizations l) => l.customers;
 String _l10ndashboard(AppLocalizations l) => l.dashboard;
-String _l10nfloor(AppLocalizations l) => l.floor;
 String _l10nmenu(AppLocalizations l) => l.menu;
 String _l10nreservations(AppLocalizations l) => l.reservations;
 String _l10nsettings(AppLocalizations l) => l.settings;
 
 /// Primary navigation destinations (order is significant: the first
-/// [primaryOnPhone] entries appear in the phone bottom bar).
+/// [primaryOnPhone] entries appear in the phone bottom bar, the rest in its
+/// "More" sheet; tablets and desktops show them all in the top bar).
 class NavDestination {
   const NavDestination({
     required this._label,
@@ -33,24 +33,19 @@ class NavDestination {
 
   static const int primaryOnPhone = 4;
 
+  /// Reservation-first order: the workspace (bookings + floor) leads.
   static const List<NavDestination> all = [
-    NavDestination(
-      label: _l10ndashboard,
-      path: AppRoutes.dashboard,
-      icon: Icons.space_dashboard_outlined,
-      selectedIcon: Icons.space_dashboard_rounded,
-    ),
-    NavDestination(
-      label: _l10nfloor,
-      path: AppRoutes.floor,
-      icon: Icons.table_restaurant_outlined,
-      selectedIcon: Icons.table_restaurant_rounded,
-    ),
     NavDestination(
       label: _l10nreservations,
       path: AppRoutes.reservations,
       icon: Icons.event_note_outlined,
       selectedIcon: Icons.event_note_rounded,
+    ),
+    NavDestination(
+      label: _l10ndashboard,
+      path: AppRoutes.dashboard,
+      icon: Icons.space_dashboard_outlined,
+      selectedIcon: Icons.space_dashboard_rounded,
     ),
     NavDestination(
       label: _l10nbilling,
