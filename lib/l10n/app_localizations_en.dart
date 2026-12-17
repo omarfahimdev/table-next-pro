@@ -2543,4 +2543,260 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deletedBanner =>
       'This reservation is deleted. It no longer holds its tables.';
+
+  @override
+  String get adminDataTitle => 'Data & backup';
+
+  @override
+  String get dataIntro =>
+      'Download a backup, restore one, or clear records. Staff accounts and the restaurant profile are never changed.';
+
+  @override
+  String get dataOverviewTitle => 'Records';
+
+  @override
+  String get dataOverviewSubtitle =>
+      'What this restaurant has stored right now.';
+
+  @override
+  String dataRecordsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+      zero: 'No records',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dataTotalRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records in total',
+      one: '1 record in total',
+      zero: 'No records in total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dataEmptyTitle => 'No records yet';
+
+  @override
+  String get dataEmptyMessage =>
+      'This restaurant has no data. You can restore a backup below.';
+
+  @override
+  String get dataScopeReservations => 'Reservations';
+
+  @override
+  String get dataScopeReservationsHint => 'Bookings and their activity history';
+
+  @override
+  String get dataScopeCustomers => 'Customers';
+
+  @override
+  String get dataScopeCustomersHint => 'Guest records';
+
+  @override
+  String get dataScopeFloorPlan => 'Floor plan';
+
+  @override
+  String get dataScopeFloorPlanHint => 'Floors, tables and walls';
+
+  @override
+  String get dataScopeMenu => 'Menu';
+
+  @override
+  String get dataScopeMenuHint => 'Categories and items';
+
+  @override
+  String get dataScopeBills => 'Bills';
+
+  @override
+  String get dataScopeBillsHint => 'Bills and the bill number counter';
+
+  @override
+  String get dataScopeStatistics => 'Statistics';
+
+  @override
+  String get dataScopeStatisticsHint => 'Daily dashboard figures';
+
+  @override
+  String dataClearScopeAction(String scope) {
+    return 'Clear $scope';
+  }
+
+  @override
+  String dataClearScopeTitle(String scope) {
+    return 'Clear $scope?';
+  }
+
+  @override
+  String dataClearScopeMessage(String count, String restaurant) {
+    return 'This permanently deletes $count from $restaurant. It cannot be undone. Download a backup first if you might need them.';
+  }
+
+  @override
+  String get dataDeletePermanently => 'Delete permanently';
+
+  @override
+  String dataCleared(String scope) {
+    return '$scope cleared.';
+  }
+
+  @override
+  String get dataClearedAll => 'All data cleared.';
+
+  @override
+  String get dataClearAllTitle => 'Clear all data?';
+
+  @override
+  String dataClearAllMessage(String restaurant) {
+    return 'This permanently deletes every reservation, customer, floor, menu item, bill and statistic of $restaurant. Staff accounts and the restaurant profile are kept. It cannot be undone.';
+  }
+
+  @override
+  String get dataClearAllButton => 'Clear everything';
+
+  @override
+  String get dataDangerTitle => 'Danger zone';
+
+  @override
+  String get dataDangerSubtitle =>
+      'Permanently removes all records of this restaurant.';
+
+  @override
+  String dataTypeNameToConfirm(String name) {
+    return 'Type $name to confirm';
+  }
+
+  @override
+  String get dataAdminPin => 'Admin PIN';
+
+  @override
+  String get dataAdminPinHelp => 'Enter your super admin PIN to confirm.';
+
+  @override
+  String get dataBackupTitle => 'Backup';
+
+  @override
+  String get dataBackupSubtitle =>
+      'Save a copy of this restaurant data to a file.';
+
+  @override
+  String get dataBackupIncludes =>
+      'Includes reservations with their history, customers, floor plan, menu, bills and statistics. Staff accounts and PINs are not included.';
+
+  @override
+  String get dataBackupDownload => 'Download backup';
+
+  @override
+  String get dataBackupSaved => 'Backup saved.';
+
+  @override
+  String get dataRestoreTitle => 'Restore';
+
+  @override
+  String get dataRestoreSubtitle => 'Load records from a backup file.';
+
+  @override
+  String get dataRestoreExplain =>
+      'Choose a backup file made by TableNext. You will see what it contains before anything is changed.';
+
+  @override
+  String get dataRestoreChoose => 'Choose backup file';
+
+  @override
+  String get dataRestorePreviewTitle => 'Restore this backup?';
+
+  @override
+  String dataRestorePreviewMessage(String restaurant) {
+    return 'Review the backup below. It will be written into $restaurant.';
+  }
+
+  @override
+  String dataRestoreFrom(String name, String date) {
+    return 'From $name, saved $date';
+  }
+
+  @override
+  String dataRestoreDifferentRestaurant(String source, String target) {
+    return 'This backup was taken from $source, not $target. Its records will be written into $target.';
+  }
+
+  @override
+  String get dataRestoreModeReplace => 'Replace';
+
+  @override
+  String get dataRestoreModeMerge => 'Add to current';
+
+  @override
+  String get dataRestoreModeReplaceHint =>
+      'The restaurant ends up exactly as the backup. Records that are not in the backup are deleted.';
+
+  @override
+  String get dataRestoreModeMergeHint =>
+      'Records with the same ID are overwritten. Everything else stays.';
+
+  @override
+  String get dataRestoreButton => 'Restore';
+
+  @override
+  String dataRestored(int written) {
+    String _temp0 = intl.Intl.pluralLogic(
+      written,
+      locale: localeName,
+      other: 'Restored $written records.',
+      one: 'Restored 1 record.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dataRestoredAndRemoved(int written, int removed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      written,
+      locale: localeName,
+      other: 'Restored $written records',
+      one: 'Restored 1 record',
+    );
+    return '$_temp0, removed $removed.';
+  }
+
+  @override
+  String get dataTaskChecking => 'Checking connection…';
+
+  @override
+  String get dataTaskReading => 'Reading records…';
+
+  @override
+  String get dataTaskWriting => 'Writing records…';
+
+  @override
+  String get dataTaskDeleting => 'Deleting records…';
+
+  @override
+  String get dataProgressKeepOpen => 'Keep this screen open until it finishes.';
+
+  @override
+  String get dataBackupNotABackup => 'This file is not a TableNext backup.';
+
+  @override
+  String get dataBackupNewerVersion =>
+      'This backup was made by a newer version of the app. Update the app and try again.';
+
+  @override
+  String get dataBackupCorrupted =>
+      'This backup file is damaged or was edited, so it cannot be restored.';
+
+  @override
+  String get dataBackupInvalid =>
+      'This backup contains data that cannot be restored.';
+
+  @override
+  String get dataBackupTooLarge => 'This backup file is too large.';
 }

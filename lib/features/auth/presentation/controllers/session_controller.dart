@@ -110,6 +110,27 @@ class SessionController extends _$SessionController {
     }
   }
 
+  /// Re-checks the signed-in super admin's PIN before a destructive action.
+  ///
+  /// Shares the unlock screen's attempt limit and cool-down, so this cannot be
+  /// used to guess the PIN. Throws [AuthenticationException] on a wrong PIN.
+  Future<void> confirmAdminPin(String pin) async {
+    _guardCooldown();
+    final current = state.value;
+    if (current is! SessionAdminUnlocked) {
+      throw const AuthenticationException();
+    }
+    try {
+      await ref
+          .read(authRepositoryProvider)
+          .verifyPinForUser(userId: current.user.id, pin: pin);
+      _resetAttempts();
+    } on AuthenticationException {
+      _registerFailure();
+      rethrow;
+    }
+  }
+
   /// Unlocks the PIN screen. Any active staff PIN of the business works.
   Future<AppUser> unlock(String pin) async {
     _guardCooldown();

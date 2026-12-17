@@ -4304,6 +4304,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This reservation is deleted. It no longer holds its tables.'**
   String get deletedBanner;
+
+  /// No description provided for @adminDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data & backup'**
+  String get adminDataTitle;
+
+  /// No description provided for @dataIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a backup, restore one, or clear records. Staff accounts and the restaurant profile are never changed.'**
+  String get dataIntro;
+
+  /// No description provided for @dataOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get dataOverviewTitle;
+
+  /// No description provided for @dataOverviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What this restaurant has stored right now.'**
+  String get dataOverviewSubtitle;
+
+  /// No description provided for @dataRecordsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No records} =1{1 record} other{{count} records}}'**
+  String dataRecordsCount(int count);
+
+  /// No description provided for @dataTotalRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No records in total} =1{1 record in total} other{{count} records in total}}'**
+  String dataTotalRecords(int count);
+
+  /// No description provided for @dataEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet'**
+  String get dataEmptyTitle;
+
+  /// No description provided for @dataEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This restaurant has no data. You can restore a backup below.'**
+  String get dataEmptyMessage;
+
+  /// No description provided for @dataScopeReservations.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservations'**
+  String get dataScopeReservations;
+
+  /// No description provided for @dataScopeReservationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings and their activity history'**
+  String get dataScopeReservationsHint;
+
+  /// No description provided for @dataScopeCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get dataScopeCustomers;
+
+  /// No description provided for @dataScopeCustomersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest records'**
+  String get dataScopeCustomersHint;
+
+  /// No description provided for @dataScopeFloorPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor plan'**
+  String get dataScopeFloorPlan;
+
+  /// No description provided for @dataScopeFloorPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Floors, tables and walls'**
+  String get dataScopeFloorPlanHint;
+
+  /// No description provided for @dataScopeMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get dataScopeMenu;
+
+  /// No description provided for @dataScopeMenuHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories and items'**
+  String get dataScopeMenuHint;
+
+  /// No description provided for @dataScopeBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get dataScopeBills;
+
+  /// No description provided for @dataScopeBillsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills and the bill number counter'**
+  String get dataScopeBillsHint;
+
+  /// No description provided for @dataScopeStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get dataScopeStatistics;
+
+  /// No description provided for @dataScopeStatisticsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily dashboard figures'**
+  String get dataScopeStatisticsHint;
+
+  /// No description provided for @dataClearScopeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {scope}'**
+  String dataClearScopeAction(String scope);
+
+  /// No description provided for @dataClearScopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {scope}?'**
+  String dataClearScopeTitle(String scope);
+
+  /// No description provided for @dataClearScopeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes {count} from {restaurant}. It cannot be undone. Download a backup first if you might need them.'**
+  String dataClearScopeMessage(String count, String restaurant);
+
+  /// No description provided for @dataDeletePermanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get dataDeletePermanently;
+
+  /// No description provided for @dataCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} cleared.'**
+  String dataCleared(String scope);
+
+  /// No description provided for @dataClearedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All data cleared.'**
+  String get dataClearedAll;
+
+  /// No description provided for @dataClearAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all data?'**
+  String get dataClearAllTitle;
+
+  /// No description provided for @dataClearAllMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes every reservation, customer, floor, menu item, bill and statistic of {restaurant}. Staff accounts and the restaurant profile are kept. It cannot be undone.'**
+  String dataClearAllMessage(String restaurant);
+
+  /// No description provided for @dataClearAllButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear everything'**
+  String get dataClearAllButton;
+
+  /// No description provided for @dataDangerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger zone'**
+  String get dataDangerTitle;
+
+  /// No description provided for @dataDangerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently removes all records of this restaurant.'**
+  String get dataDangerSubtitle;
+
+  /// No description provided for @dataTypeNameToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {name} to confirm'**
+  String dataTypeNameToConfirm(String name);
+
+  /// No description provided for @dataAdminPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin PIN'**
+  String get dataAdminPin;
+
+  /// No description provided for @dataAdminPinHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your super admin PIN to confirm.'**
+  String get dataAdminPinHelp;
+
+  /// No description provided for @dataBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get dataBackupTitle;
+
+  /// No description provided for @dataBackupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy of this restaurant data to a file.'**
+  String get dataBackupSubtitle;
+
+  /// No description provided for @dataBackupIncludes.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes reservations with their history, customers, floor plan, menu, bills and statistics. Staff accounts and PINs are not included.'**
+  String get dataBackupIncludes;
+
+  /// No description provided for @dataBackupDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download backup'**
+  String get dataBackupDownload;
+
+  /// No description provided for @dataBackupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved.'**
+  String get dataBackupSaved;
+
+  /// No description provided for @dataRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get dataRestoreTitle;
+
+  /// No description provided for @dataRestoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Load records from a backup file.'**
+  String get dataRestoreSubtitle;
+
+  /// No description provided for @dataRestoreExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a backup file made by TableNext. You will see what it contains before anything is changed.'**
+  String get dataRestoreExplain;
+
+  /// No description provided for @dataRestoreChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose backup file'**
+  String get dataRestoreChoose;
+
+  /// No description provided for @dataRestorePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get dataRestorePreviewTitle;
+
+  /// No description provided for @dataRestorePreviewMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the backup below. It will be written into {restaurant}.'**
+  String dataRestorePreviewMessage(String restaurant);
+
+  /// No description provided for @dataRestoreFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}, saved {date}'**
+  String dataRestoreFrom(String name, String date);
+
+  /// No description provided for @dataRestoreDifferentRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was taken from {source}, not {target}. Its records will be written into {target}.'**
+  String dataRestoreDifferentRestaurant(String source, String target);
+
+  /// No description provided for @dataRestoreModeReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get dataRestoreModeReplace;
+
+  /// No description provided for @dataRestoreModeMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to current'**
+  String get dataRestoreModeMerge;
+
+  /// No description provided for @dataRestoreModeReplaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The restaurant ends up exactly as the backup. Records that are not in the backup are deleted.'**
+  String get dataRestoreModeReplaceHint;
+
+  /// No description provided for @dataRestoreModeMergeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Records with the same ID are overwritten. Everything else stays.'**
+  String get dataRestoreModeMergeHint;
+
+  /// No description provided for @dataRestoreButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get dataRestoreButton;
+
+  /// No description provided for @dataRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'{written, plural, =1{Restored 1 record.} other{Restored {written} records.}}'**
+  String dataRestored(int written);
+
+  /// No description provided for @dataRestoredAndRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{written, plural, =1{Restored 1 record} other{Restored {written} records}}, removed {removed}.'**
+  String dataRestoredAndRemoved(int written, int removed);
+
+  /// No description provided for @dataTaskChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking connection…'**
+  String get dataTaskChecking;
+
+  /// No description provided for @dataTaskReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading records…'**
+  String get dataTaskReading;
+
+  /// No description provided for @dataTaskWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing records…'**
+  String get dataTaskWriting;
+
+  /// No description provided for @dataTaskDeleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting records…'**
+  String get dataTaskDeleting;
+
+  /// No description provided for @dataProgressKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this screen open until it finishes.'**
+  String get dataProgressKeepOpen;
+
+  /// No description provided for @dataBackupNotABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a TableNext backup.'**
+  String get dataBackupNotABackup;
+
+  /// No description provided for @dataBackupNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of the app. Update the app and try again.'**
+  String get dataBackupNewerVersion;
+
+  /// No description provided for @dataBackupCorrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup file is damaged or was edited, so it cannot be restored.'**
+  String get dataBackupCorrupted;
+
+  /// No description provided for @dataBackupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup contains data that cannot be restored.'**
+  String get dataBackupInvalid;
+
+  /// No description provided for @dataBackupTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup file is too large.'**
+  String get dataBackupTooLarge;
 }
 
 class _AppLocalizationsDelegate

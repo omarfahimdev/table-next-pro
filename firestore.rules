@@ -47,20 +47,23 @@ service cloud.firestore {
           'customers', 'reservations', 'floors', 'floor_elements',
           'menu_categories', 'menu_items', 'bills', 'daily_stats', 'counters'
         ];
-        // Financial history is append-only from the app. Reservations are
-        // soft-deleted (deletedAt) and never hard-deleted, so the audit trail
-        // survives.
+        // The normal app never hard-deletes reservations (they are soft
+        // deleted) or financial history. Those deletes are here only for the
+        // super admin's "clear data" and "replace restore" tools, which run
+        // from the client. Rules cannot tell who is calling (no Firebase
+        // Auth), so the PIN check in the app is the only guard.
         allow delete: if collection in [
-          'customers', 'floors', 'floor_elements',
-          'menu_categories', 'menu_items'
+          'customers', 'reservations', 'floors', 'floor_elements',
+          'menu_categories', 'menu_items', 'bills', 'daily_stats', 'counters'
         ];
       }
 
-      // Per-reservation activity log: append-only (who created / edited /
-      // deleted / restored). Nothing may rewrite or erase history.
+      // Per-reservation activity log. The app only ever appends to it; update
+      // and delete are open solely for the super admin's restore and clear
+      // tools (which overwrite or remove log entries together with their
+      // reservation). Same caveat as above: rules cannot identify the caller.
       match /reservations/{reservationId}/logs/{logId} {
-        allow read, create: if true;
-        allow update, delete: if false;
+        allow read, write: if true;
       }
     }
 

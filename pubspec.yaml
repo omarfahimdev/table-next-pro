@@ -54,6 +54,7 @@ dependencies:
   printing: ^5.14.2
   phone_numbers_parser: ^9.2.6
   country_picker: ^2.0.28
+  file_picker: ^13.6.3
 
 dev_dependencies:
   flutter_test:

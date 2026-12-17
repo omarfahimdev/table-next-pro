@@ -1646,5 +1646,172 @@
   "logFieldNotes": "Notes",
   "deletedByOn": "Deleted by {name} · {when}",
   "@deletedByOn": {"placeholders": {"name": {"type": "String"}, "when": {"type": "String"}}},
-  "deletedBanner": "This reservation is deleted. It no longer holds its tables."
+  "deletedBanner": "This reservation is deleted. It no longer holds its tables.",
+  "adminDataTitle": "Data & backup",
+  "dataIntro": "Download a backup, restore one, or clear records. Staff accounts and the restaurant profile are never changed.",
+  "dataOverviewTitle": "Records",
+  "dataOverviewSubtitle": "What this restaurant has stored right now.",
+  "dataRecordsCount": "{count, plural, =0{No records} =1{1 record} other{{count} records}}",
+  "@dataRecordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dataTotalRecords": "{count, plural, =0{No records in total} =1{1 record in total} other{{count} records in total}}",
+  "@dataTotalRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dataEmptyTitle": "No records yet",
+  "dataEmptyMessage": "This restaurant has no data. You can restore a backup below.",
+  "dataScopeReservations": "Reservations",
+  "dataScopeReservationsHint": "Bookings and their activity history",
+  "dataScopeCustomers": "Customers",
+  "dataScopeCustomersHint": "Guest records",
+  "dataScopeFloorPlan": "Floor plan",
+  "dataScopeFloorPlanHint": "Floors, tables and walls",
+  "dataScopeMenu": "Menu",
+  "dataScopeMenuHint": "Categories and items",
+  "dataScopeBills": "Bills",
+  "dataScopeBillsHint": "Bills and the bill number counter",
+  "dataScopeStatistics": "Statistics",
+  "dataScopeStatisticsHint": "Daily dashboard figures",
+  "dataClearScopeAction": "Clear {scope}",
+  "@dataClearScopeAction": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "dataClearScopeTitle": "Clear {scope}?",
+  "@dataClearScopeTitle": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "dataClearScopeMessage": "This permanently deletes {count} from {restaurant}. It cannot be undone. Download a backup first if you might need them.",
+  "@dataClearScopeMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "restaurant": {
+        "type": "String"
+      }
+    }
+  },
+  "dataDeletePermanently": "Delete permanently",
+  "dataCleared": "{scope} cleared.",
+  "@dataCleared": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "dataClearedAll": "All data cleared.",
+  "dataClearAllTitle": "Clear all data?",
+  "dataClearAllMessage": "This permanently deletes every reservation, customer, floor, menu item, bill and statistic of {restaurant}. Staff accounts and the restaurant profile are kept. It cannot be undone.",
+  "@dataClearAllMessage": {
+    "placeholders": {
+      "restaurant": {
+        "type": "String"
+      }
+    }
+  },
+  "dataClearAllButton": "Clear everything",
+  "dataDangerTitle": "Danger zone",
+  "dataDangerSubtitle": "Permanently removes all records of this restaurant.",
+  "dataTypeNameToConfirm": "Type {name} to confirm",
+  "@dataTypeNameToConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dataAdminPin": "Admin PIN",
+  "dataAdminPinHelp": "Enter your super admin PIN to confirm.",
+  "dataBackupTitle": "Backup",
+  "dataBackupSubtitle": "Save a copy of this restaurant data to a file.",
+  "dataBackupIncludes": "Includes reservations with their history, customers, floor plan, menu, bills and statistics. Staff accounts and PINs are not included.",
+  "dataBackupDownload": "Download backup",
+  "dataBackupSaved": "Backup saved.",
+  "dataRestoreTitle": "Restore",
+  "dataRestoreSubtitle": "Load records from a backup file.",
+  "dataRestoreExplain": "Choose a backup file made by TableNext. You will see what it contains before anything is changed.",
+  "dataRestoreChoose": "Choose backup file",
+  "dataRestorePreviewTitle": "Restore this backup?",
+  "dataRestorePreviewMessage": "Review the backup below. It will be written into {restaurant}.",
+  "@dataRestorePreviewMessage": {
+    "placeholders": {
+      "restaurant": {
+        "type": "String"
+      }
+    }
+  },
+  "dataRestoreFrom": "From {name}, saved {date}",
+  "@dataRestoreFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataRestoreDifferentRestaurant": "This backup was taken from {source}, not {target}. Its records will be written into {target}.",
+  "@dataRestoreDifferentRestaurant": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "dataRestoreModeReplace": "Replace",
+  "dataRestoreModeMerge": "Add to current",
+  "dataRestoreModeReplaceHint": "The restaurant ends up exactly as the backup. Records that are not in the backup are deleted.",
+  "dataRestoreModeMergeHint": "Records with the same ID are overwritten. Everything else stays.",
+  "dataRestoreButton": "Restore",
+  "dataRestored": "{written, plural, =1{Restored 1 record.} other{Restored {written} records.}}",
+  "@dataRestored": {
+    "placeholders": {
+      "written": {
+        "type": "int"
+      }
+    }
+  },
+  "dataRestoredAndRemoved": "{written, plural, =1{Restored 1 record} other{Restored {written} records}}, removed {removed}.",
+  "@dataRestoredAndRemoved": {
+    "placeholders": {
+      "written": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
+  "dataTaskChecking": "Checking connection…",
+  "dataTaskReading": "Reading records…",
+  "dataTaskWriting": "Writing records…",
+  "dataTaskDeleting": "Deleting records…",
+  "dataProgressKeepOpen": "Keep this screen open until it finishes.",
+  "dataBackupNotABackup": "This file is not a TableNext backup.",
+  "dataBackupNewerVersion": "This backup was made by a newer version of the app. Update the app and try again.",
+  "dataBackupCorrupted": "This backup file is damaged or was edited, so it cannot be restored.",
+  "dataBackupInvalid": "This backup contains data that cannot be restored.",
+  "dataBackupTooLarge": "This backup file is too large."
 }

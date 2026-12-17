@@ -2540,4 +2540,260 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get deletedBanner =>
       'এই রিজার্ভেশন মুছে ফেলা হয়েছে। এটি আর কোনো টেবিল ধরে রাখে না।';
+
+  @override
+  String get adminDataTitle => 'ডেটা ও ব্যাকআপ';
+
+  @override
+  String get dataIntro =>
+      'ব্যাকআপ ডাউনলোড করুন, রিস্টোর করুন বা রেকর্ড মুছুন। স্টাফ অ্যাকাউন্ট ও রেস্তোরাঁর প্রোফাইল কখনোই বদলায় না।';
+
+  @override
+  String get dataOverviewTitle => 'রেকর্ড';
+
+  @override
+  String get dataOverviewSubtitle => 'এই রেস্তোরাঁয় এখন যা সংরক্ষিত আছে।';
+
+  @override
+  String dataRecordsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি রেকর্ড',
+      one: '১টি রেকর্ড',
+      zero: 'কোনো রেকর্ড নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dataTotalRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'মোট $countটি রেকর্ড',
+      one: 'মোট ১টি রেকর্ড',
+      zero: 'মোট কোনো রেকর্ড নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dataEmptyTitle => 'এখনও কোনো রেকর্ড নেই';
+
+  @override
+  String get dataEmptyMessage =>
+      'এই রেস্তোরাঁয় কোনো ডেটা নেই। নিচ থেকে একটি ব্যাকআপ রিস্টোর করতে পারেন।';
+
+  @override
+  String get dataScopeReservations => 'রিজার্ভেশন';
+
+  @override
+  String get dataScopeReservationsHint => 'বুকিং ও তার কার্যকলাপের ইতিহাস';
+
+  @override
+  String get dataScopeCustomers => 'কাস্টমার';
+
+  @override
+  String get dataScopeCustomersHint => 'অতিথির রেকর্ড';
+
+  @override
+  String get dataScopeFloorPlan => 'ফ্লোর প্ল্যান';
+
+  @override
+  String get dataScopeFloorPlanHint => 'ফ্লোর, টেবিল ও দেয়াল';
+
+  @override
+  String get dataScopeMenu => 'মেনু';
+
+  @override
+  String get dataScopeMenuHint => 'ক্যাটাগরি ও আইটেম';
+
+  @override
+  String get dataScopeBills => 'বিল';
+
+  @override
+  String get dataScopeBillsHint => 'বিল ও বিল নম্বরের কাউন্টার';
+
+  @override
+  String get dataScopeStatistics => 'পরিসংখ্যান';
+
+  @override
+  String get dataScopeStatisticsHint => 'দৈনিক ড্যাশবোর্ডের সংখ্যা';
+
+  @override
+  String dataClearScopeAction(String scope) {
+    return '$scope মুছুন';
+  }
+
+  @override
+  String dataClearScopeTitle(String scope) {
+    return '$scope মুছবেন?';
+  }
+
+  @override
+  String dataClearScopeMessage(String count, String restaurant) {
+    return 'এতে $restaurant-এর $count স্থায়ীভাবে মুছে যাবে। এটি ফেরানো যাবে না। প্রয়োজন হতে পারে মনে হলে আগে একটি ব্যাকআপ ডাউনলোড করুন।';
+  }
+
+  @override
+  String get dataDeletePermanently => 'স্থায়ীভাবে মুছুন';
+
+  @override
+  String dataCleared(String scope) {
+    return '$scope মুছে ফেলা হয়েছে।';
+  }
+
+  @override
+  String get dataClearedAll => 'সব ডেটা মুছে ফেলা হয়েছে।';
+
+  @override
+  String get dataClearAllTitle => 'সব ডেটা মুছবেন?';
+
+  @override
+  String dataClearAllMessage(String restaurant) {
+    return 'এতে $restaurant-এর সব রিজার্ভেশন, কাস্টমার, ফ্লোর, মেনু আইটেম, বিল ও পরিসংখ্যান স্থায়ীভাবে মুছে যাবে। স্টাফ অ্যাকাউন্ট ও রেস্তোরাঁর প্রোফাইল থাকবে। এটি ফেরানো যাবে না।';
+  }
+
+  @override
+  String get dataClearAllButton => 'সবকিছু মুছুন';
+
+  @override
+  String get dataDangerTitle => 'ঝুঁকিপূর্ণ এলাকা';
+
+  @override
+  String get dataDangerSubtitle =>
+      'এই রেস্তোরাঁর সব রেকর্ড স্থায়ীভাবে মুছে দেয়।';
+
+  @override
+  String dataTypeNameToConfirm(String name) {
+    return 'নিশ্চিত করতে $name লিখুন';
+  }
+
+  @override
+  String get dataAdminPin => 'অ্যাডমিন পিন';
+
+  @override
+  String get dataAdminPinHelp => 'নিশ্চিত করতে আপনার সুপার অ্যাডমিন পিন দিন।';
+
+  @override
+  String get dataBackupTitle => 'ব্যাকআপ';
+
+  @override
+  String get dataBackupSubtitle =>
+      'এই রেস্তোরাঁর ডেটার একটি কপি ফাইলে সংরক্ষণ করুন।';
+
+  @override
+  String get dataBackupIncludes =>
+      'এতে ইতিহাসসহ রিজার্ভেশন, কাস্টমার, ফ্লোর প্ল্যান, মেনু, বিল ও পরিসংখ্যান থাকে। স্টাফ অ্যাকাউন্ট ও পিন থাকে না।';
+
+  @override
+  String get dataBackupDownload => 'ব্যাকআপ ডাউনলোড করুন';
+
+  @override
+  String get dataBackupSaved => 'ব্যাকআপ সংরক্ষিত হয়েছে।';
+
+  @override
+  String get dataRestoreTitle => 'রিস্টোর';
+
+  @override
+  String get dataRestoreSubtitle => 'ব্যাকআপ ফাইল থেকে রেকর্ড লোড করুন।';
+
+  @override
+  String get dataRestoreExplain =>
+      'TableNext-এর তৈরি একটি ব্যাকআপ ফাইল বেছে নিন। কিছু বদলানোর আগে তাতে কী আছে দেখতে পাবেন।';
+
+  @override
+  String get dataRestoreChoose => 'ব্যাকআপ ফাইল বেছে নিন';
+
+  @override
+  String get dataRestorePreviewTitle => 'এই ব্যাকআপ রিস্টোর করবেন?';
+
+  @override
+  String dataRestorePreviewMessage(String restaurant) {
+    return 'নিচের ব্যাকআপটি দেখুন। এটি $restaurant-এ লেখা হবে।';
+  }
+
+  @override
+  String dataRestoreFrom(String name, String date) {
+    return '$name থেকে, সংরক্ষিত $date';
+  }
+
+  @override
+  String dataRestoreDifferentRestaurant(String source, String target) {
+    return 'এই ব্যাকআপ $target নয়, $source থেকে নেওয়া। এর রেকর্ড $target-এ লেখা হবে।';
+  }
+
+  @override
+  String get dataRestoreModeReplace => 'প্রতিস্থাপন';
+
+  @override
+  String get dataRestoreModeMerge => 'বর্তমানের সঙ্গে যোগ';
+
+  @override
+  String get dataRestoreModeReplaceHint =>
+      'রেস্তোরাঁ ঠিক ব্যাকআপের মতো হয়ে যাবে। ব্যাকআপে নেই এমন রেকর্ড মুছে যাবে।';
+
+  @override
+  String get dataRestoreModeMergeHint =>
+      'একই আইডির রেকর্ড ওভাররাইট হবে। বাকি সব থাকবে।';
+
+  @override
+  String get dataRestoreButton => 'রিস্টোর করুন';
+
+  @override
+  String dataRestored(int written) {
+    String _temp0 = intl.Intl.pluralLogic(
+      written,
+      locale: localeName,
+      other: '$writtenটি রেকর্ড রিস্টোর হয়েছে।',
+      one: '১টি রেকর্ড রিস্টোর হয়েছে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dataRestoredAndRemoved(int written, int removed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      written,
+      locale: localeName,
+      other: '$writtenটি রেকর্ড রিস্টোর হয়েছে',
+      one: '১টি রেকর্ড রিস্টোর হয়েছে',
+    );
+    return '$_temp0, $removedটি সরানো হয়েছে।';
+  }
+
+  @override
+  String get dataTaskChecking => 'সংযোগ যাচাই করা হচ্ছে…';
+
+  @override
+  String get dataTaskReading => 'রেকর্ড পড়া হচ্ছে…';
+
+  @override
+  String get dataTaskWriting => 'রেকর্ড লেখা হচ্ছে…';
+
+  @override
+  String get dataTaskDeleting => 'রেকর্ড মোছা হচ্ছে…';
+
+  @override
+  String get dataProgressKeepOpen =>
+      'শেষ না হওয়া পর্যন্ত এই স্ক্রিন খোলা রাখুন।';
+
+  @override
+  String get dataBackupNotABackup => 'এই ফাইলটি TableNext-এর ব্যাকআপ নয়।';
+
+  @override
+  String get dataBackupNewerVersion =>
+      'এই ব্যাকআপ অ্যাপের নতুন সংস্করণে তৈরি। অ্যাপ আপডেট করে আবার চেষ্টা করুন।';
+
+  @override
+  String get dataBackupCorrupted =>
+      'এই ব্যাকআপ ফাইল নষ্ট বা সম্পাদিত, তাই রিস্টোর করা যাবে না।';
+
+  @override
+  String get dataBackupInvalid =>
+      'এই ব্যাকআপে এমন ডেটা আছে যা রিস্টোর করা যাবে না।';
+
+  @override
+  String get dataBackupTooLarge => 'এই ব্যাকআপ ফাইলটি অনেক বড়।';
 }

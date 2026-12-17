@@ -268,6 +268,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                                     _toggleActive(business, value),
                                 onResetPin: () => _resetPin(business),
                                 onEditAccess: () => _editAccess(business),
+                                onData: () => context.push(
+                                  AppRoutes.adminRestaurantData(business.id),
+                                ),
                               ),
                               const SizedBox(height: AppSpacing.md),
                             ],
@@ -292,6 +295,7 @@ class _RestaurantTile extends StatelessWidget {
     required this.onToggleActive,
     required this.onResetPin,
     required this.onEditAccess,
+    required this.onData,
   });
 
   final Business business;
@@ -299,6 +303,7 @@ class _RestaurantTile extends StatelessWidget {
   final ValueChanged<bool> onToggleActive;
   final VoidCallback onResetPin;
   final VoidCallback onEditAccess;
+  final VoidCallback onData;
 
   @override
   Widget build(BuildContext context) {
@@ -398,6 +403,8 @@ class _RestaurantTile extends StatelessWidget {
                       onEditAccess();
                     case 'reset':
                       onResetPin();
+                    case 'data':
+                      onData();
                   }
                 },
                 itemBuilder: (_) => [
@@ -426,6 +433,15 @@ class _RestaurantTile extends StatelessWidget {
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.pin_outlined),
                       title: Text(context.l10n.resetOwnerPin),
+                    ),
+                  ),
+                  PopupMenuItem(
+                    value: 'data',
+                    child: ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.storage_rounded),
+                      title: Text(context.l10n.adminDataTitle),
                     ),
                   ),
                 ],

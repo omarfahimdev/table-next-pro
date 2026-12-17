@@ -8,6 +8,10 @@ abstract final class AppRoutes {
   static const String admin = '/admin';
   static const String adminNewRestaurant = '/admin/new';
 
+  /// Data & backup tools for one restaurant (super admin).
+  static String adminRestaurantData(String businessId) =>
+      '/admin/restaurants/$businessId/data';
+
   static const String dashboard = '/';
 
   /// Where signed-in users land: the reservations workspace.

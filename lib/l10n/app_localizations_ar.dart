@@ -2583,4 +2583,271 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deletedBanner => 'هذا الحجز محذوف. لم يعد يحجز أي طاولات.';
+
+  @override
+  String get adminDataTitle => 'البيانات والنسخ الاحتياطي';
+
+  @override
+  String get dataIntro =>
+      'نزّل نسخة احتياطية أو استعدها أو امسح السجلات. حسابات الموظفين وملف المطعم لا يتغيّران أبدًا.';
+
+  @override
+  String get dataOverviewTitle => 'السجلات';
+
+  @override
+  String get dataOverviewSubtitle => 'ما يخزّنه هذا المطعم حاليًا.';
+
+  @override
+  String dataRecordsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سجل',
+      many: '$count سجلًا',
+      few: '$count سجلات',
+      two: 'سجلان',
+      one: 'سجل واحد',
+      zero: 'لا توجد سجلات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dataTotalRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سجل إجمالًا',
+      many: '$count سجلًا إجمالًا',
+      few: '$count سجلات إجمالًا',
+      two: 'سجلان إجمالًا',
+      one: 'سجل واحد إجمالًا',
+      zero: 'لا توجد سجلات إجمالًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dataEmptyTitle => 'لا توجد سجلات بعد';
+
+  @override
+  String get dataEmptyMessage =>
+      'لا توجد بيانات لدى هذا المطعم. يمكنك استعادة نسخة احتياطية أدناه.';
+
+  @override
+  String get dataScopeReservations => 'الحجوزات';
+
+  @override
+  String get dataScopeReservationsHint => 'الحجوزات وسجل نشاطها';
+
+  @override
+  String get dataScopeCustomers => 'العملاء';
+
+  @override
+  String get dataScopeCustomersHint => 'سجلات الضيوف';
+
+  @override
+  String get dataScopeFloorPlan => 'مخطط الصالة';
+
+  @override
+  String get dataScopeFloorPlanHint => 'الطوابق والطاولات والجدران';
+
+  @override
+  String get dataScopeMenu => 'القائمة';
+
+  @override
+  String get dataScopeMenuHint => 'الفئات والأصناف';
+
+  @override
+  String get dataScopeBills => 'الفواتير';
+
+  @override
+  String get dataScopeBillsHint => 'الفواتير وعدّاد أرقام الفواتير';
+
+  @override
+  String get dataScopeStatistics => 'الإحصائيات';
+
+  @override
+  String get dataScopeStatisticsHint => 'أرقام لوحة المعلومات اليومية';
+
+  @override
+  String dataClearScopeAction(String scope) {
+    return 'مسح $scope';
+  }
+
+  @override
+  String dataClearScopeTitle(String scope) {
+    return 'مسح $scope؟';
+  }
+
+  @override
+  String dataClearScopeMessage(String count, String restaurant) {
+    return 'سيؤدي هذا إلى حذف $count من $restaurant نهائيًا ولا يمكن التراجع عنه. نزّل نسخة احتياطية أولًا إن كنت قد تحتاجها.';
+  }
+
+  @override
+  String get dataDeletePermanently => 'حذف نهائي';
+
+  @override
+  String dataCleared(String scope) {
+    return 'تم مسح $scope.';
+  }
+
+  @override
+  String get dataClearedAll => 'تم مسح جميع البيانات.';
+
+  @override
+  String get dataClearAllTitle => 'مسح جميع البيانات؟';
+
+  @override
+  String dataClearAllMessage(String restaurant) {
+    return 'سيؤدي هذا إلى حذف كل الحجوزات والعملاء والطوابق وأصناف القائمة والفواتير والإحصائيات الخاصة بـ $restaurant نهائيًا. تبقى حسابات الموظفين وملف المطعم. لا يمكن التراجع عن ذلك.';
+  }
+
+  @override
+  String get dataClearAllButton => 'مسح كل شيء';
+
+  @override
+  String get dataDangerTitle => 'منطقة الخطر';
+
+  @override
+  String get dataDangerSubtitle => 'يحذف جميع سجلات هذا المطعم نهائيًا.';
+
+  @override
+  String dataTypeNameToConfirm(String name) {
+    return 'اكتب $name للتأكيد';
+  }
+
+  @override
+  String get dataAdminPin => 'رمز PIN للمسؤول';
+
+  @override
+  String get dataAdminPinHelp => 'أدخل رمز PIN الخاص بالمسؤول الأعلى للتأكيد.';
+
+  @override
+  String get dataBackupTitle => 'نسخة احتياطية';
+
+  @override
+  String get dataBackupSubtitle => 'احفظ نسخة من بيانات هذا المطعم في ملف.';
+
+  @override
+  String get dataBackupIncludes =>
+      'تشمل الحجوزات مع سجلها والعملاء ومخطط الصالة والقائمة والفواتير والإحصائيات. لا تشمل حسابات الموظفين ولا رموز PIN.';
+
+  @override
+  String get dataBackupDownload => 'تنزيل النسخة الاحتياطية';
+
+  @override
+  String get dataBackupSaved => 'تم حفظ النسخة الاحتياطية.';
+
+  @override
+  String get dataRestoreTitle => 'استعادة';
+
+  @override
+  String get dataRestoreSubtitle => 'حمّل السجلات من ملف نسخة احتياطية.';
+
+  @override
+  String get dataRestoreExplain =>
+      'اختر ملف نسخة احتياطية أنشأه TableNext. سترى محتواه قبل تغيير أي شيء.';
+
+  @override
+  String get dataRestoreChoose => 'اختيار ملف النسخة الاحتياطية';
+
+  @override
+  String get dataRestorePreviewTitle => 'استعادة هذه النسخة الاحتياطية؟';
+
+  @override
+  String dataRestorePreviewMessage(String restaurant) {
+    return 'راجع النسخة الاحتياطية أدناه. ستُكتب في $restaurant.';
+  }
+
+  @override
+  String dataRestoreFrom(String name, String date) {
+    return 'من $name، حُفظت في $date';
+  }
+
+  @override
+  String dataRestoreDifferentRestaurant(String source, String target) {
+    return 'أُخذت هذه النسخة الاحتياطية من $source وليس من $target. ستُكتب سجلاتها في $target.';
+  }
+
+  @override
+  String get dataRestoreModeReplace => 'استبدال';
+
+  @override
+  String get dataRestoreModeMerge => 'إضافة إلى الحالي';
+
+  @override
+  String get dataRestoreModeReplaceHint =>
+      'يصبح المطعم مطابقًا للنسخة الاحتياطية تمامًا. تُحذف السجلات غير الموجودة فيها.';
+
+  @override
+  String get dataRestoreModeMergeHint =>
+      'تُستبدل السجلات ذات المعرّف نفسه. يبقى كل ما عداها.';
+
+  @override
+  String get dataRestoreButton => 'استعادة';
+
+  @override
+  String dataRestored(int written) {
+    String _temp0 = intl.Intl.pluralLogic(
+      written,
+      locale: localeName,
+      other: 'تمت استعادة $written سجل.',
+      many: 'تمت استعادة $written سجلًا.',
+      few: 'تمت استعادة $written سجلات.',
+      two: 'تمت استعادة سجلين.',
+      one: 'تمت استعادة سجل واحد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dataRestoredAndRemoved(int written, int removed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      written,
+      locale: localeName,
+      other: 'تمت استعادة $written سجل',
+      many: 'تمت استعادة $written سجلًا',
+      few: 'تمت استعادة $written سجلات',
+      two: 'تمت استعادة سجلين',
+      one: 'تمت استعادة سجل واحد',
+    );
+    return '$_temp0، وحُذف $removed.';
+  }
+
+  @override
+  String get dataTaskChecking => 'جارٍ التحقق من الاتصال…';
+
+  @override
+  String get dataTaskReading => 'جارٍ قراءة السجلات…';
+
+  @override
+  String get dataTaskWriting => 'جارٍ كتابة السجلات…';
+
+  @override
+  String get dataTaskDeleting => 'جارٍ حذف السجلات…';
+
+  @override
+  String get dataProgressKeepOpen =>
+      'أبقِ هذه الشاشة مفتوحة حتى ينتهي الإجراء.';
+
+  @override
+  String get dataBackupNotABackup =>
+      'هذا الملف ليس نسخة احتياطية من TableNext.';
+
+  @override
+  String get dataBackupNewerVersion =>
+      'أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من التطبيق. حدّث التطبيق وحاول مرة أخرى.';
+
+  @override
+  String get dataBackupCorrupted =>
+      'ملف النسخة الاحتياطية تالف أو جرى تعديله، لذلك لا يمكن استعادته.';
+
+  @override
+  String get dataBackupInvalid =>
+      'تحتوي هذه النسخة الاحتياطية على بيانات لا يمكن استعادتها.';
+
+  @override
+  String get dataBackupTooLarge => 'ملف النسخة الاحتياطية كبير جدًا.';
 }

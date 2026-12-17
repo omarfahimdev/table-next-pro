@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../app/shell/app_shell.dart';
 import '../../app/splash_screen.dart';
 import '../../features/admin/presentation/screens/admin_dashboard_screen.dart';
+import '../../features/admin/presentation/screens/restaurant_data_screen.dart';
 import '../../features/auth/domain/entities/session_state.dart';
 import '../../features/auth/presentation/controllers/session_controller.dart';
 import '../../features/auth/presentation/screens/activation_screen.dart';
@@ -131,6 +132,11 @@ GoRouter appRouter(Ref ref) {
             path: 'new',
             builder: (context, state) =>
                 const BusinessSetupScreen(adminMode: true),
+          ),
+          GoRoute(
+            path: 'restaurants/:id/data',
+            builder: (context, state) =>
+                RestaurantDataScreen(businessId: state.pathParameters['id']!),
           ),
         ],
       ),

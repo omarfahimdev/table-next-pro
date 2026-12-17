@@ -15,6 +15,21 @@
 ///   ├── daily_stats/{yyyy-MM-dd}
 ///   └── counters/{counterId}
 /// ```
+abstract final class FirestoreCollections {
+  static const String customers = 'customers';
+  static const String reservations = 'reservations';
+  static const String floors = 'floors';
+  static const String floorElements = 'floor_elements';
+  static const String menuCategories = 'menu_categories';
+  static const String menuItems = 'menu_items';
+  static const String bills = 'bills';
+  static const String dailyStats = 'daily_stats';
+  static const String counters = 'counters';
+
+  /// Sub-collection of a reservation: its activity log.
+  static const String reservationLogs = 'logs';
+}
+
 abstract final class FirestorePaths {
   static const String users = 'users';
   static const String businesses = 'businesses';

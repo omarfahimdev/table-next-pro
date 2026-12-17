@@ -2561,4 +2561,262 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get deletedBanner =>
       'Diese Reservierung ist gelöscht. Sie belegt keine Tische mehr.';
+
+  @override
+  String get adminDataTitle => 'Daten & Backup';
+
+  @override
+  String get dataIntro =>
+      'Backup herunterladen, wiederherstellen oder Datensätze löschen. Mitarbeiterkonten und das Restaurantprofil bleiben immer unverändert.';
+
+  @override
+  String get dataOverviewTitle => 'Datensätze';
+
+  @override
+  String get dataOverviewSubtitle =>
+      'Was dieses Restaurant aktuell gespeichert hat.';
+
+  @override
+  String dataRecordsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Datensätze',
+      one: '1 Datensatz',
+      zero: 'Keine Datensätze',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dataTotalRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Insgesamt $count Datensätze',
+      one: 'Insgesamt 1 Datensatz',
+      zero: 'Insgesamt keine Datensätze',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dataEmptyTitle => 'Noch keine Datensätze';
+
+  @override
+  String get dataEmptyMessage =>
+      'Dieses Restaurant hat keine Daten. Unten können Sie ein Backup wiederherstellen.';
+
+  @override
+  String get dataScopeReservations => 'Reservierungen';
+
+  @override
+  String get dataScopeReservationsHint => 'Buchungen und ihr Verlauf';
+
+  @override
+  String get dataScopeCustomers => 'Kunden';
+
+  @override
+  String get dataScopeCustomersHint => 'Gästedaten';
+
+  @override
+  String get dataScopeFloorPlan => 'Raumplan';
+
+  @override
+  String get dataScopeFloorPlanHint => 'Etagen, Tische und Wände';
+
+  @override
+  String get dataScopeMenu => 'Speisekarte';
+
+  @override
+  String get dataScopeMenuHint => 'Kategorien und Artikel';
+
+  @override
+  String get dataScopeBills => 'Rechnungen';
+
+  @override
+  String get dataScopeBillsHint => 'Rechnungen und der Rechnungsnummern-Zähler';
+
+  @override
+  String get dataScopeStatistics => 'Statistiken';
+
+  @override
+  String get dataScopeStatisticsHint => 'Tägliche Dashboard-Zahlen';
+
+  @override
+  String dataClearScopeAction(String scope) {
+    return '$scope löschen';
+  }
+
+  @override
+  String dataClearScopeTitle(String scope) {
+    return '$scope löschen?';
+  }
+
+  @override
+  String dataClearScopeMessage(String count, String restaurant) {
+    return 'Dadurch werden $count von $restaurant endgültig gelöscht. Das kann nicht rückgängig gemacht werden. Laden Sie zuerst ein Backup herunter, falls Sie die Daten noch brauchen.';
+  }
+
+  @override
+  String get dataDeletePermanently => 'Endgültig löschen';
+
+  @override
+  String dataCleared(String scope) {
+    return '$scope gelöscht.';
+  }
+
+  @override
+  String get dataClearedAll => 'Alle Daten gelöscht.';
+
+  @override
+  String get dataClearAllTitle => 'Alle Daten löschen?';
+
+  @override
+  String dataClearAllMessage(String restaurant) {
+    return 'Dadurch werden alle Reservierungen, Kunden, Etagen, Speisekarten-Artikel, Rechnungen und Statistiken von $restaurant endgültig gelöscht. Mitarbeiterkonten und das Restaurantprofil bleiben erhalten. Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get dataClearAllButton => 'Alles löschen';
+
+  @override
+  String get dataDangerTitle => 'Gefahrenbereich';
+
+  @override
+  String get dataDangerSubtitle =>
+      'Entfernt alle Datensätze dieses Restaurants endgültig.';
+
+  @override
+  String dataTypeNameToConfirm(String name) {
+    return 'Zur Bestätigung $name eingeben';
+  }
+
+  @override
+  String get dataAdminPin => 'Admin-PIN';
+
+  @override
+  String get dataAdminPinHelp =>
+      'Geben Sie zur Bestätigung Ihre Super-Admin-PIN ein.';
+
+  @override
+  String get dataBackupTitle => 'Backup';
+
+  @override
+  String get dataBackupSubtitle =>
+      'Eine Kopie der Daten dieses Restaurants in einer Datei speichern.';
+
+  @override
+  String get dataBackupIncludes =>
+      'Enthält Reservierungen mit Verlauf, Kunden, Raumplan, Speisekarte, Rechnungen und Statistiken. Mitarbeiterkonten und PINs sind nicht enthalten.';
+
+  @override
+  String get dataBackupDownload => 'Backup herunterladen';
+
+  @override
+  String get dataBackupSaved => 'Backup gespeichert.';
+
+  @override
+  String get dataRestoreTitle => 'Wiederherstellen';
+
+  @override
+  String get dataRestoreSubtitle => 'Datensätze aus einer Backup-Datei laden.';
+
+  @override
+  String get dataRestoreExplain =>
+      'Wählen Sie eine von TableNext erstellte Backup-Datei. Sie sehen den Inhalt, bevor etwas geändert wird.';
+
+  @override
+  String get dataRestoreChoose => 'Backup-Datei wählen';
+
+  @override
+  String get dataRestorePreviewTitle => 'Dieses Backup wiederherstellen?';
+
+  @override
+  String dataRestorePreviewMessage(String restaurant) {
+    return 'Prüfen Sie das Backup unten. Es wird in $restaurant geschrieben.';
+  }
+
+  @override
+  String dataRestoreFrom(String name, String date) {
+    return 'Von $name, gespeichert am $date';
+  }
+
+  @override
+  String dataRestoreDifferentRestaurant(String source, String target) {
+    return 'Dieses Backup stammt von $source, nicht von $target. Die Datensätze werden in $target geschrieben.';
+  }
+
+  @override
+  String get dataRestoreModeReplace => 'Ersetzen';
+
+  @override
+  String get dataRestoreModeMerge => 'Hinzufügen';
+
+  @override
+  String get dataRestoreModeReplaceHint =>
+      'Das Restaurant entspricht danach genau dem Backup. Datensätze, die nicht im Backup sind, werden gelöscht.';
+
+  @override
+  String get dataRestoreModeMergeHint =>
+      'Datensätze mit derselben ID werden überschrieben. Alles andere bleibt erhalten.';
+
+  @override
+  String get dataRestoreButton => 'Wiederherstellen';
+
+  @override
+  String dataRestored(int written) {
+    String _temp0 = intl.Intl.pluralLogic(
+      written,
+      locale: localeName,
+      other: '$written Datensätze wiederhergestellt.',
+      one: '1 Datensatz wiederhergestellt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dataRestoredAndRemoved(int written, int removed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      written,
+      locale: localeName,
+      other: '$written Datensätze wiederhergestellt',
+      one: '1 Datensatz wiederhergestellt',
+    );
+    return '$_temp0, $removed entfernt.';
+  }
+
+  @override
+  String get dataTaskChecking => 'Verbindung wird geprüft…';
+
+  @override
+  String get dataTaskReading => 'Datensätze werden gelesen…';
+
+  @override
+  String get dataTaskWriting => 'Datensätze werden geschrieben…';
+
+  @override
+  String get dataTaskDeleting => 'Datensätze werden gelöscht…';
+
+  @override
+  String get dataProgressKeepOpen =>
+      'Lassen Sie diesen Bildschirm geöffnet, bis der Vorgang abgeschlossen ist.';
+
+  @override
+  String get dataBackupNotABackup => 'Diese Datei ist kein TableNext-Backup.';
+
+  @override
+  String get dataBackupNewerVersion =>
+      'Dieses Backup wurde mit einer neueren App-Version erstellt. Aktualisieren Sie die App und versuchen Sie es erneut.';
+
+  @override
+  String get dataBackupCorrupted =>
+      'Diese Backup-Datei ist beschädigt oder wurde bearbeitet und kann nicht wiederhergestellt werden.';
+
+  @override
+  String get dataBackupInvalid =>
+      'Dieses Backup enthält Daten, die nicht wiederhergestellt werden können.';
+
+  @override
+  String get dataBackupTooLarge => 'Diese Backup-Datei ist zu groß.';
 }
