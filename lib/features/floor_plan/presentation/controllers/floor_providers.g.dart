@@ -46,7 +46,7 @@ final class FloorsProvider
   }
 }
 
-String _$floorsHash() => r'3b7f53185df19398dfa40d0352475182842e5da8';
+String _$floorsHash() => r'3356b3c92d70e9f07d7d3c98927a35a324751f4e';
 
 @ProviderFor(floorElements)
 const floorElementsProvider = FloorElementsProvider._();

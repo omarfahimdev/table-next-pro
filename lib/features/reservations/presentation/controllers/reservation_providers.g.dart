@@ -345,7 +345,7 @@ final class TodayReservationsProvider
   }
 }
 
-String _$todayReservationsHash() => r'e17254dad4d020daa96d11c5246d86f0770c288c';
+String _$todayReservationsHash() => r'df6c4a5d6ca46570217a6fb818820324c83770b0';
 
 @ProviderFor(reservationById)
 const reservationByIdProvider = ReservationByIdFamily._();
@@ -480,7 +480,7 @@ final class CustomerReservationsProvider
 }
 
 String _$customerReservationsHash() =>
-    r'da5483818fc4b20769e31da5e89749c01101cdd7';
+    r'1abd441d9500f0e7cf96fbb311a6aab728d8d635';
 
 final class CustomerReservationsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<Reservation>>, String> {

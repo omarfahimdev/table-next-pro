@@ -14,7 +14,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Business {
 
- String get id; String get name; String get phone; String get email; String get address; String get currencyCode; String get currencySymbol; String get countryCode;/// VAT / tax percentage applied to bills (e.g. 5 = 5%).
+ String get id; String get name; String get phone; String get email; String get address; String get currencyCode; String get currencySymbol;// ISO 3166-1 alpha-2 country; empty on restaurants saved before countries
+// were stored (see PhoneRegions.forBusiness).
+ String get countryCode;/// VAT / tax percentage applied to bills (e.g. 5 = 5%).
  double get taxRate;/// Service charge percentage applied to bills.
  double get serviceChargeRate;/// Default reservation length in minutes.
  int get defaultReservationMinutes;/// Opening / closing hour (0-24) used to build time slots.
@@ -251,6 +253,8 @@ class _Business extends Business {
 @override@JsonKey() final  String address;
 @override@JsonKey() final  String currencyCode;
 @override@JsonKey() final  String currencySymbol;
+// ISO 3166-1 alpha-2 country; empty on restaurants saved before countries
+// were stored (see PhoneRegions.forBusiness).
 @override@JsonKey() final  String countryCode;
 /// VAT / tax percentage applied to bills (e.g. 5 = 5%).
 @override@JsonKey() final  double taxRate;

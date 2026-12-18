@@ -25,34 +25,30 @@ class _RevenueBarChartState extends State<RevenueBarChart> {
     final max = widget.days.fold<double>(0, (m, d) => d.revenue > m ? d.revenue : m);
     final today = DateUtilsX.startOfDay(DateTime.now());
 
-    return LayoutBuilder(
-      builder: (context, c) {
-        const labelHeight = 36.0;
-        final barArea = c.maxHeight - labelHeight - 22;
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            for (var i = 0; i < widget.days.length; i++)
-              Expanded(
-                child: MouseRegion(
-                  onEnter: (_) => setState(() => _hover = i),
-                  onExit: (_) => setState(() => _hover = null),
-                  child: GestureDetector(
-                    onTap: () => setState(() => _hover = _hover == i ? null : i),
-                    child: _Bar(
-                      day: widget.days[i],
-                      fraction: max == 0 ? 0 : widget.days[i].revenue / max,
-                      maxHeight: barArea.clamp(20.0, 400.0),
-                      highlighted: DateUtilsX.isSameDay(widget.days[i].date, today),
-                      showValue: _hover == i,
-                      value: widget.format(widget.days[i].revenue),
-                    ),
-                  ),
+    // Each column takes the full height; the bar then fills whatever is left
+    // after the labels, so it can never overflow (also at large text sizes).
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < widget.days.length; i++)
+          Expanded(
+            child: MouseRegion(
+              onEnter: (_) => setState(() => _hover = i),
+              onExit: (_) => setState(() => _hover = null),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => _hover = _hover == i ? null : i),
+                child: _Bar(
+                  day: widget.days[i],
+                  fraction: max == 0 ? 0 : widget.days[i].revenue / max,
+                  highlighted: DateUtilsX.isSameDay(widget.days[i].date, today),
+                  showValue: _hover == i,
+                  value: widget.format(widget.days[i].revenue),
                 ),
               ),
-          ],
-        );
-      },
+            ),
+          ),
+      ],
     );
   }
 }
@@ -61,7 +57,6 @@ class _Bar extends StatelessWidget {
   const _Bar({
     required this.day,
     required this.fraction,
-    required this.maxHeight,
     required this.highlighted,
     required this.showValue,
     required this.value,
@@ -69,7 +64,6 @@ class _Bar extends StatelessWidget {
 
   final DailyStats day;
   final double fraction;
-  final double maxHeight;
   final bool highlighted;
   final bool showValue;
   final String value;
@@ -93,16 +87,26 @@ class _Bar extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0, end: fraction),
-            duration: const Duration(milliseconds: 700),
-            curve: Curves.easeOutCubic,
-            builder: (context, f, _) => Container(
-              height: (maxHeight * f).clamp(4.0, maxHeight),
-              decoration: BoxDecoration(
-                color: color,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(8), bottom: Radius.circular(3)),
-              ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, area) {
+                final maxHeight = area.maxHeight;
+                return Align(
+                  alignment: AlignmentDirectional.bottomCenter,
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: fraction),
+                    duration: const Duration(milliseconds: 700),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, f, _) => Container(
+                      height: maxHeight <= 4 ? maxHeight : (maxHeight * f).clamp(4.0, maxHeight),
+                      decoration: BoxDecoration(
+                        color: color,
+                        borderRadius: const BorderRadius.vertical(top: Radius.circular(8), bottom: Radius.circular(3)),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
           const SizedBox(height: 8),

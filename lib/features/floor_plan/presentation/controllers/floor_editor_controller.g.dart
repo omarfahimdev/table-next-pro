@@ -48,7 +48,7 @@ final class FloorEditorControllerProvider
 }
 
 String _$floorEditorControllerHash() =>
-    r'de1184bb3b1d3f616b2354e735fc8a2b44cf92a7';
+    r'00d258709bb15e33af5da39437906a729dfd1b0d';
 
 /// Draft state of the floor plan editor. Nothing is written to Firestore
 /// until [save] is called, so staff can experiment freely.

@@ -45,7 +45,7 @@ final class SessionControllerProvider
   SessionController create() => SessionController();
 }
 
-String _$sessionControllerHash() => r'e31c5921162bba3dc4b94d08a7d045dd58ae2268';
+String _$sessionControllerHash() => r'7639eb8bfbb3647df878f386dbeda7b217ba8f5d';
 
 /// Owns the device session: activation, PIN lock/unlock and sign-out.
 ///

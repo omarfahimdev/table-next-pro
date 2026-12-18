@@ -55,7 +55,7 @@ final class CustomerRepositoryProvider
 }
 
 String _$customerRepositoryHash() =>
-    r'0db1986cc6f686589871d4884cea022ca5d9343d';
+    r'8b7986d63f3cbc72151e0481985d0cdd3da57f0a';
 
 @ProviderFor(customerMaintenance)
 const customerMaintenanceProvider = CustomerMaintenanceProvider._();
@@ -105,4 +105,4 @@ final class CustomerMaintenanceProvider
 }
 
 String _$customerMaintenanceHash() =>
-    r'c5fca1434686420149d0e6e7f514401521856ef1';
+    r'32b8de0ddbbdc56560a333491bc3b5ab056bae30';

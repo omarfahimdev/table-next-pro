@@ -61,4 +61,4 @@ final class TableStatusesProvider
   }
 }
 
-String _$tableStatusesHash() => r'3f2e9a49516bcfba7e17a0d57bf0588520bf2946';
+String _$tableStatusesHash() => r'd97c4af1eec436a7ab33992f6effa3aa9924d0df';

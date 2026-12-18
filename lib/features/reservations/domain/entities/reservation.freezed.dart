@@ -14,7 +14,10 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Reservation {
 
- String get id; String get customerId; String get customerName; String get customerPhone; int get partySize; DateTime get startAt; int get durationMinutes; List<String> get tableIds; List<String> get tableLabels; ReservationStatus get status; ReservationSource get source; ReservationOccasion get occasion; String get notes; String get createdById; String get createdByName; String? get billId; DateTime? get seatedAt; DateTime? get completedAt; DateTime? get cancelledAt; DateTime? get createdAt; DateTime? get updatedAt; String get updatedById; String get updatedByName; DateTime? get deletedAt; String get deletedById; String get deletedByName;
+ String get id; String get customerId; String get customerName; String get customerPhone; int get partySize; DateTime get startAt; int get durationMinutes; List<String> get tableIds; List<String> get tableLabels; ReservationStatus get status; ReservationSource get source; ReservationOccasion get occasion; String get notes; String get createdById; String get createdByName; String? get billId; DateTime? get seatedAt; DateTime? get completedAt; DateTime? get cancelledAt; DateTime? get createdAt; DateTime? get updatedAt;/// Who saved the latest change (the creator until someone edits it).
+ String get updatedById; String get updatedByName;/// Soft delete: a deleted reservation is kept for the history, shown as
+/// inactive, and no longer holds its tables. See [isDeleted].
+ DateTime? get deletedAt; String get deletedById; String get deletedByName;
 /// Create a copy of Reservation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -175,7 +178,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt,  String updatedById,  String updatedByName,   DateTime? deletedAt,  String deletedById,  String deletedByName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt,  String updatedById,  String updatedByName,  DateTime? deletedAt,  String deletedById,  String deletedByName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Reservation() when $default != null:
 return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone,_that.partySize,_that.startAt,_that.durationMinutes,_that.tableIds,_that.tableLabels,_that.status,_that.source,_that.occasion,_that.notes,_that.createdById,_that.createdByName,_that.billId,_that.seatedAt,_that.completedAt,_that.cancelledAt,_that.createdAt,_that.updatedAt,_that.updatedById,_that.updatedByName,_that.deletedAt,_that.deletedById,_that.deletedByName);case _:
@@ -196,7 +199,7 @@ return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt,  String updatedById,  String updatedByName,   DateTime? deletedAt,  String deletedById,  String deletedByName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt,  String updatedById,  String updatedByName,  DateTime? deletedAt,  String deletedById,  String deletedByName)  $default,) {final _that = this;
 switch (_that) {
 case _Reservation():
 return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone,_that.partySize,_that.startAt,_that.durationMinutes,_that.tableIds,_that.tableLabels,_that.status,_that.source,_that.occasion,_that.notes,_that.createdById,_that.createdByName,_that.billId,_that.seatedAt,_that.completedAt,_that.cancelledAt,_that.createdAt,_that.updatedAt,_that.updatedById,_that.updatedByName,_that.deletedAt,_that.deletedById,_that.deletedByName);case _:
@@ -216,7 +219,7 @@ return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt,  String updatedById,  String updatedByName,   DateTime? deletedAt,  String deletedById,  String deletedByName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String customerId,  String customerName,  String customerPhone,  int partySize,  DateTime startAt,  int durationMinutes,  List<String> tableIds,  List<String> tableLabels,  ReservationStatus status,  ReservationSource source,  ReservationOccasion occasion,  String notes,  String createdById,  String createdByName,  String? billId,  DateTime? seatedAt,  DateTime? completedAt,  DateTime? cancelledAt,  DateTime? createdAt,  DateTime? updatedAt,  String updatedById,  String updatedByName,  DateTime? deletedAt,  String deletedById,  String deletedByName)?  $default,) {final _that = this;
 switch (_that) {
 case _Reservation() when $default != null:
 return $default(_that.id,_that.customerId,_that.customerName,_that.customerPhone,_that.partySize,_that.startAt,_that.durationMinutes,_that.tableIds,_that.tableLabels,_that.status,_that.source,_that.occasion,_that.notes,_that.createdById,_that.createdByName,_that.billId,_that.seatedAt,_that.completedAt,_that.cancelledAt,_that.createdAt,_that.updatedAt,_that.updatedById,_that.updatedByName,_that.deletedAt,_that.deletedById,_that.deletedByName);case _:
@@ -255,9 +258,12 @@ class _Reservation extends Reservation {
 @override final  DateTime? cancelledAt;
 @override final  DateTime? createdAt;
 @override final  DateTime? updatedAt;
+/// Who saved the latest change (the creator until someone edits it).
 @override@JsonKey() final  String updatedById;
 @override@JsonKey() final  String updatedByName;
-@overridefinal  DateTime? deletedAt;
+/// Soft delete: a deleted reservation is kept for the history, shown as
+/// inactive, and no longer holds its tables. See [isDeleted].
+@override final  DateTime? deletedAt;
 @override@JsonKey() final  String deletedById;
 @override@JsonKey() final  String deletedByName;
 
