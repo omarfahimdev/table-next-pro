@@ -4688,6 +4688,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This backup file is too large.'**
   String get dataBackupTooLarge;
+
+  /// No description provided for @restaurantSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant settings'**
+  String get restaurantSettingsTitle;
+
+  /// No description provided for @settingsRestaurantActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant active'**
+  String get settingsRestaurantActive;
+
+  /// No description provided for @settingsActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff can unlock their devices and use the app.'**
+  String get settingsActiveHint;
+
+  /// No description provided for @settingsSuspendedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended. Staff cannot unlock their devices. No data is deleted.'**
+  String get settingsSuspendedHint;
+
+  /// No description provided for @settingsResetPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a locked-out owner a new PIN.'**
+  String get settingsResetPinHint;
+
+  /// No description provided for @settingsDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up, restore or clear this restaurant\'s records.'**
+  String get settingsDataHint;
+
+  /// No description provided for @settingsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get settingsOn;
+
+  /// No description provided for @settingsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get settingsOff;
 }
 
 class _AppLocalizationsDelegate

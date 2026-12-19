@@ -14,8 +14,8 @@ import '../../../auth/data/repositories/user_repository_impl.dart';
 import '../../../auth/presentation/controllers/session_controller.dart';
 import '../../../business/domain/entities/business.dart';
 import '../../data/admin_service.dart';
+import '../actions/set_restaurant_active.dart';
 import '../widgets/reset_pin_dialog.dart';
-import '../widgets/restaurant_access_sheet.dart';
 
 /// Platform dashboard shown to a super admin. Lists every restaurant and
 /// lets the admin create, suspend and open them.
@@ -40,64 +40,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   void _open(Business business) {
     ref.read(sessionControllerProvider.notifier).openRestaurant(business.id);
     context.go(AppRoutes.home);
-  }
-
-  Future<void> _toggleActive(Business business, bool active) async {
-    if (!active) {
-      final ok = await showConfirmDialog(
-        context,
-        title: context.l10n.suspend(business.name),
-        message:
-            context.l10n.staffAtThisRestaurantWillNot,
-        confirmLabel: context.l10n.suspend2,
-        destructive: true,
-      );
-      if (!ok || !mounted) return;
-    }
-    try {
-      await ref
-          .read(adminServiceProvider)
-          .setActive(business.id, active: active);
-      if (mounted) {
-        context.showSnack(
-          active
-              ? context.l10n.restaurantEnabled(business.name)
-              : context.l10n.restaurantSuspended(business.name),
-        );
-      }
-    } catch (e) {
-      if (mounted) context.showError(e);
-    }
-  }
-
-  Future<void> _editAccess(Business business) async {
-    final updated = await showRestaurantAccessSheet(
-      context,
-      business: business,
-    );
-    if (updated == null || !mounted) return;
-    try {
-      await ref.read(adminServiceProvider).updateAccess(updated);
-      if (mounted) context.showSnack(context.l10n.accessUpdatedFor(business.name));
-    } catch (e) {
-      if (mounted) context.showError(e);
-    }
-  }
-
-  Future<void> _resetPin(Business business) async {
-    final pin = await showResetOwnerPinDialog(
-      context,
-      restaurantName: business.name,
-    );
-    if (pin == null || !mounted) return;
-    try {
-      await ref
-          .read(adminServiceProvider)
-          .resetOwnerPin(business.id, newPin: pin);
-      if (mounted) context.showSnack(context.l10n.ownerPinUpdated);
-    } catch (e) {
-      if (mounted) context.showError(e);
-    }
   }
 
   Future<void> _changePin() async {
@@ -264,12 +206,16 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                               _RestaurantTile(
                                 business: business,
                                 onOpen: () => _open(business),
-                                onToggleActive: (value) =>
-                                    _toggleActive(business, value),
-                                onResetPin: () => _resetPin(business),
-                                onEditAccess: () => _editAccess(business),
-                                onData: () => context.push(
-                                  AppRoutes.adminRestaurantData(business.id),
+                                onToggleActive: (value) => setRestaurantActive(
+                                  context,
+                                  ref,
+                                  business,
+                                  value,
+                                ),
+                                onSettings: () => context.push(
+                                  AppRoutes.adminRestaurantSettings(
+                                    business.id,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: AppSpacing.md),
@@ -293,17 +239,13 @@ class _RestaurantTile extends StatelessWidget {
     required this.business,
     required this.onOpen,
     required this.onToggleActive,
-    required this.onResetPin,
-    required this.onEditAccess,
-    required this.onData,
+    required this.onSettings,
   });
 
   final Business business;
   final VoidCallback onOpen;
   final ValueChanged<bool> onToggleActive;
-  final VoidCallback onResetPin;
-  final VoidCallback onEditAccess;
-  final VoidCallback onData;
+  final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -318,7 +260,12 @@ class _RestaurantTile extends StatelessWidget {
       child: InkWell(
         onTap: onOpen,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsetsDirectional.only(
+            start: AppSpacing.lg,
+            top: AppSpacing.md,
+            bottom: AppSpacing.md,
+            end: AppSpacing.sm,
+          ),
           child: Row(
             children: [
               Container(
@@ -350,7 +297,9 @@ class _RestaurantTile extends StatelessWidget {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         StatusBadge(
-                          label: business.active ? context.l10n.active : context.l10n.suspended,
+                          label: business.active
+                              ? context.l10n.active
+                              : context.l10n.suspended,
                           color: business.active
                               ? context.palette.success
                               : context.palette.danger,
@@ -368,83 +317,20 @@ class _RestaurantTile extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      context.l10n.adminAccessSummary(
-                        business.ownerCanEditLayout
-                            ? context.l10n.stateOn
-                            : context.l10n.stateOff,
-                        business.maxFloors == 0
-                            ? context.l10n.unlimitedFloors
-                            : context.l10n.floorsCount(business.maxFloors),
-                        business.ownerCanManageMenu
-                            ? context.l10n.stateOn
-                            : context.l10n.stateOff,
-                        business.maxCustomers == 0
-                            ? context.l10n.unlimitedCustomers
-                            : context.l10n.customersCount(business.maxCustomers),
-                      ),
-                      style: context.text.labelSmall?.copyWith(color: muted),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
                   ],
                 ),
               ),
-              const SizedBox(width: AppSpacing.md),
-              Switch(value: business.active, onChanged: onToggleActive),
-              PopupMenuButton<String>(
-                tooltip: context.l10n.more,
-                onSelected: (value) {
-                  switch (value) {
-                    case 'open':
-                      onOpen();
-                    case 'access':
-                      onEditAccess();
-                    case 'reset':
-                      onResetPin();
-                    case 'data':
-                      onData();
-                  }
-                },
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: 'open',
-                    child: ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.open_in_new_rounded),
-                      title: Text(context.l10n.openDashboard),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: 'access',
-                    child: ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.tune_rounded),
-                      title: Text(context.l10n.accessLimits),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: 'reset',
-                    child: ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.pin_outlined),
-                      title: Text(context.l10n.resetOwnerPin),
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: 'data',
-                    child: ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.storage_rounded),
-                      title: Text(context.l10n.adminDataTitle),
-                    ),
-                  ),
-                ],
+              Semantics(
+                label: context.l10n.settingsRestaurantActive,
+                child: Switch.adaptive(
+                  value: business.active,
+                  onChanged: onToggleActive,
+                ),
+              ),
+              IconButton(
+                tooltip: context.l10n.restaurantSettingsTitle,
+                onPressed: onSettings,
+                icon: const Icon(Icons.settings_outlined),
               ),
             ],
           ),

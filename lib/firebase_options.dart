@@ -41,44 +41,46 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAghmDavdcabxXJaGrdyU2uFhNW49urFqg',
-    appId: '1:240925805327:web:da3b86f3fc3574c2434c7a',
-    messagingSenderId: '240925805327',
-    projectId: 'table-next-pro',
-    authDomain: 'table-next-pro.firebaseapp.com',
-    storageBucket: 'table-next-pro.firebasestorage.app',
+    apiKey: 'AIzaSyBuP1EpReU3OUGHAne-_OEmIL5jjsQbyTY',
+    appId: '1:175905622210:web:b9beff614e2c58b235135b',
+    messagingSenderId: '175905622210',
+    projectId: 'tablenext-pro',
+    authDomain: 'tablenext-pro.firebaseapp.com',
+    storageBucket: 'tablenext-pro.firebasestorage.app',
+    measurementId: 'G-HEQDP5DKCD',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyB-aKgQKODxQQvqo0DZjDz2My6P0x9lbfM',
-    appId: '1:240925805327:android:adf3ed840ed97dd8434c7a',
-    messagingSenderId: '240925805327',
-    projectId: 'table-next-pro',
-    storageBucket: 'table-next-pro.firebasestorage.app',
+    apiKey: 'AIzaSyCjLXCnJBppC0sJIVNbjrfVpB38i_aW8_I',
+    appId: '1:175905622210:android:a95c5495277fbccb35135b',
+    messagingSenderId: '175905622210',
+    projectId: 'tablenext-pro',
+    storageBucket: 'tablenext-pro.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyC6q4SR_S4ToAQk9q_hWWGB5CBD68CyI0U',
-    appId: '1:240925805327:ios:27447cb953af5bfa434c7a',
-    messagingSenderId: '240925805327',
-    projectId: 'table-next-pro',
-    storageBucket: 'table-next-pro.firebasestorage.app',
-    iosBundleId: 'com.omarfahim.tableNextPro',
+    apiKey: 'AIzaSyDWS33QIlXWKQ-5snFelXZdW6EBnayOl5w',
+    appId: '1:175905622210:ios:1662d6ad757ed75335135b',
+    messagingSenderId: '175905622210',
+    projectId: 'tablenext-pro',
+    storageBucket: 'tablenext-pro.firebasestorage.app',
+    iosBundleId: 'com.omarfahim.tablenextpro',
   );
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyC6q4SR_S4ToAQk9q_hWWGB5CBD68CyI0U',
-    appId: '1:240925805327:ios:27447cb953af5bfa434c7a',
-    messagingSenderId: '240925805327',
-    projectId: 'table-next-pro',
-    storageBucket: 'table-next-pro.firebasestorage.app',
-    iosBundleId: 'com.omarfahim.tableNextPro',
+    apiKey: 'AIzaSyDWS33QIlXWKQ-5snFelXZdW6EBnayOl5w',
+    appId: '1:175905622210:ios:1662d6ad757ed75335135b',
+    messagingSenderId: '175905622210',
+    projectId: 'tablenext-pro',
+    storageBucket: 'tablenext-pro.firebasestorage.app',
+    iosBundleId: 'com.omarfahim.tablenextpro',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAghmDavdcabxXJaGrdyU2uFhNW49urFqg',
-    appId: '1:240925805327:web:bd82ffeadb34c23b434c7a',
-    messagingSenderId: '240925805327',
-    projectId: 'table-next-pro',
-    authDomain: 'table-next-pro.firebaseapp.com',
-    storageBucket: 'table-next-pro.firebasestorage.app',
+    apiKey: 'AIzaSyBuP1EpReU3OUGHAne-_OEmIL5jjsQbyTY',
+    appId: '1:175905622210:web:fbeb1333d490f9d135135b',
+    messagingSenderId: '175905622210',
+    projectId: 'tablenext-pro',
+    authDomain: 'tablenext-pro.firebaseapp.com',
+    storageBucket: 'tablenext-pro.firebasestorage.app',
+    measurementId: 'G-QP2194M5L2',
   );
 }

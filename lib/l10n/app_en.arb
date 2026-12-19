@@ -1813,5 +1813,13 @@
   "dataBackupNewerVersion": "This backup was made by a newer version of the app. Update the app and try again.",
   "dataBackupCorrupted": "This backup file is damaged or was edited, so it cannot be restored.",
   "dataBackupInvalid": "This backup contains data that cannot be restored.",
-  "dataBackupTooLarge": "This backup file is too large."
+  "dataBackupTooLarge": "This backup file is too large.",
+  "restaurantSettingsTitle": "Restaurant settings",
+  "settingsRestaurantActive": "Restaurant active",
+  "settingsActiveHint": "Staff can unlock their devices and use the app.",
+  "settingsSuspendedHint": "Suspended. Staff cannot unlock their devices. No data is deleted.",
+  "settingsResetPinHint": "Give a locked-out owner a new PIN.",
+  "settingsDataHint": "Back up, restore or clear this restaurant's records.",
+  "settingsOn": "On",
+  "settingsOff": "Off"
 }

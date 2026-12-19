@@ -2799,4 +2799,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataBackupTooLarge => 'This backup file is too large.';
+
+  @override
+  String get restaurantSettingsTitle => 'Restaurant settings';
+
+  @override
+  String get settingsRestaurantActive => 'Restaurant active';
+
+  @override
+  String get settingsActiveHint =>
+      'Staff can unlock their devices and use the app.';
+
+  @override
+  String get settingsSuspendedHint =>
+      'Suspended. Staff cannot unlock their devices. No data is deleted.';
+
+  @override
+  String get settingsResetPinHint => 'Give a locked-out owner a new PIN.';
+
+  @override
+  String get settingsDataHint =>
+      'Back up, restore or clear this restaurant\'s records.';
+
+  @override
+  String get settingsOn => 'On';
+
+  @override
+  String get settingsOff => 'Off';
 }

@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "240925805327",
-    "project_id": "table-next-pro",
-    "storage_bucket": "table-next-pro.firebasestorage.app"
+    "project_number": "175905622210",
+    "project_id": "tablenext-pro",
+    "storage_bucket": "tablenext-pro.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:240925805327:android:adf3ed840ed97dd8434c7a",
+        "mobilesdk_app_id": "1:175905622210:android:a95c5495277fbccb35135b",
         "android_client_info": {
           "package_name": "com.omarfahim.tablenextpro"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB-aKgQKODxQQvqo0DZjDz2My6P0x9lbfM"
+          "current_key": "AIzaSyCjLXCnJBppC0sJIVNbjrfVpB38i_aW8_I"
         }
       ],
       "services": {

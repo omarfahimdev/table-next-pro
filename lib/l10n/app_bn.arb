@@ -760,5 +760,13 @@
   "dataBackupNewerVersion": "এই ব্যাকআপ অ্যাপের নতুন সংস্করণে তৈরি। অ্যাপ আপডেট করে আবার চেষ্টা করুন।",
   "dataBackupCorrupted": "এই ব্যাকআপ ফাইল নষ্ট বা সম্পাদিত, তাই রিস্টোর করা যাবে না।",
   "dataBackupInvalid": "এই ব্যাকআপে এমন ডেটা আছে যা রিস্টোর করা যাবে না।",
-  "dataBackupTooLarge": "এই ব্যাকআপ ফাইলটি অনেক বড়।"
+  "dataBackupTooLarge": "এই ব্যাকআপ ফাইলটি অনেক বড়।",
+  "restaurantSettingsTitle": "রেস্তোরাঁর সেটিংস",
+  "settingsRestaurantActive": "রেস্তোরাঁ সক্রিয়",
+  "settingsActiveHint": "স্টাফরা তাদের ডিভাইস আনলক করে অ্যাপ ব্যবহার করতে পারবে।",
+  "settingsSuspendedHint": "স্থগিত। স্টাফরা ডিভাইস আনলক করতে পারবে না। কোনো ডেটা মুছে যায় না।",
+  "settingsResetPinHint": "লক হয়ে যাওয়া মালিককে নতুন পিন দিন।",
+  "settingsDataHint": "এই রেস্তোরাঁর রেকর্ড ব্যাকআপ, রিস্টোর বা মুছে ফেলুন।",
+  "settingsOn": "চালু",
+  "settingsOff": "বন্ধ"
 }

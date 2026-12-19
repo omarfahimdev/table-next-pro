@@ -2796,4 +2796,31 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get dataBackupTooLarge => 'এই ব্যাকআপ ফাইলটি অনেক বড়।';
+
+  @override
+  String get restaurantSettingsTitle => 'রেস্তোরাঁর সেটিংস';
+
+  @override
+  String get settingsRestaurantActive => 'রেস্তোরাঁ সক্রিয়';
+
+  @override
+  String get settingsActiveHint =>
+      'স্টাফরা তাদের ডিভাইস আনলক করে অ্যাপ ব্যবহার করতে পারবে।';
+
+  @override
+  String get settingsSuspendedHint =>
+      'স্থগিত। স্টাফরা ডিভাইস আনলক করতে পারবে না। কোনো ডেটা মুছে যায় না।';
+
+  @override
+  String get settingsResetPinHint => 'লক হয়ে যাওয়া মালিককে নতুন পিন দিন।';
+
+  @override
+  String get settingsDataHint =>
+      'এই রেস্তোরাঁর রেকর্ড ব্যাকআপ, রিস্টোর বা মুছে ফেলুন।';
+
+  @override
+  String get settingsOn => 'চালু';
+
+  @override
+  String get settingsOff => 'বন্ধ';
 }

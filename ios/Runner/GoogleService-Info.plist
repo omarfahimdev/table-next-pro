@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyC6q4SR_S4ToAQk9q_hWWGB5CBD68CyI0U</string>
+	<string>AIzaSyDWS33QIlXWKQ-5snFelXZdW6EBnayOl5w</string>
 	<key>GCM_SENDER_ID</key>
-	<string>240925805327</string>
+	<string>175905622210</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.omarfahim.tableNextPro</string>
+	<string>com.omarfahim.tablenextpro</string>
 	<key>PROJECT_ID</key>
-	<string>table-next-pro</string>
+	<string>tablenext-pro</string>
 	<key>STORAGE_BUCKET</key>
-	<string>table-next-pro.firebasestorage.app</string>
+	<string>tablenext-pro.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:240925805327:ios:27447cb953af5bfa434c7a</string>
+	<string>1:175905622210:ios:1662d6ad757ed75335135b</string>
 </dict>
 </plist>

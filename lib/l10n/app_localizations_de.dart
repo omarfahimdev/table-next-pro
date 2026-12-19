@@ -2819,4 +2819,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dataBackupTooLarge => 'Diese Backup-Datei ist zu groß.';
+
+  @override
+  String get restaurantSettingsTitle => 'Restaurant-Einstellungen';
+
+  @override
+  String get settingsRestaurantActive => 'Restaurant aktiv';
+
+  @override
+  String get settingsActiveHint =>
+      'Mitarbeiter können ihre Geräte entsperren und die App nutzen.';
+
+  @override
+  String get settingsSuspendedHint =>
+      'Gesperrt. Mitarbeiter können ihre Geräte nicht entsperren. Es werden keine Daten gelöscht.';
+
+  @override
+  String get settingsResetPinHint =>
+      'Einem ausgesperrten Inhaber eine neue PIN geben.';
+
+  @override
+  String get settingsDataHint =>
+      'Datensätze dieses Restaurants sichern, wiederherstellen oder löschen.';
+
+  @override
+  String get settingsOn => 'An';
+
+  @override
+  String get settingsOff => 'Aus';
 }

@@ -6,7 +6,7 @@
 	<integer>11</integer>
 	<key>logs</key>
 	<dict>
-		<key>E1D450B4-7885-4AA9-8829-9AB433701478</key>
+		<key>7106F198-2DF9-40CE-9740-91C184588547</key>
 		<dict>
 			<key>className</key>
 			<string>IDECommandLineBuildLog</string>
@@ -15,7 +15,7 @@
 			<key>domainType</key>
 			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
 			<key>fileName</key>
-			<string>E1D450B4-7885-4AA9-8829-9AB433701478.xcactivitylog</string>
+			<string>7106F198-2DF9-40CE-9740-91C184588547.xcactivitylog</string>
 			<key>hasPrimaryLog</key>
 			<true/>
 			<key>primaryObservable</key>
@@ -40,13 +40,13 @@
 			<key>signature</key>
 			<string>Cleaning workspace Runner with scheme Flutter Assemble</string>
 			<key>timeStartedRecording</key>
-			<real>818815591.90864503</real>
+			<real>819313384.53250802</real>
 			<key>timeStoppedRecording</key>
-			<real>818815592.56883001</real>
+			<real>819313385.00009</real>
 			<key>title</key>
 			<string>Cleaning workspace Runner with scheme Flutter Assemble</string>
 			<key>uniqueIdentifier</key>
-			<string>E1D450B4-7885-4AA9-8829-9AB433701478</string>
+			<string>7106F198-2DF9-40CE-9740-91C184588547</string>
 		</dict>
 	</dict>
 </dict>

@@ -760,5 +760,13 @@
   "dataBackupNewerVersion": "Dieses Backup wurde mit einer neueren App-Version erstellt. Aktualisieren Sie die App und versuchen Sie es erneut.",
   "dataBackupCorrupted": "Diese Backup-Datei ist beschädigt oder wurde bearbeitet und kann nicht wiederhergestellt werden.",
   "dataBackupInvalid": "Dieses Backup enthält Daten, die nicht wiederhergestellt werden können.",
-  "dataBackupTooLarge": "Diese Backup-Datei ist zu groß."
+  "dataBackupTooLarge": "Diese Backup-Datei ist zu groß.",
+  "restaurantSettingsTitle": "Restaurant-Einstellungen",
+  "settingsRestaurantActive": "Restaurant aktiv",
+  "settingsActiveHint": "Mitarbeiter können ihre Geräte entsperren und die App nutzen.",
+  "settingsSuspendedHint": "Gesperrt. Mitarbeiter können ihre Geräte nicht entsperren. Es werden keine Daten gelöscht.",
+  "settingsResetPinHint": "Einem ausgesperrten Inhaber eine neue PIN geben.",
+  "settingsDataHint": "Datensätze dieses Restaurants sichern, wiederherstellen oder löschen.",
+  "settingsOn": "An",
+  "settingsOff": "Aus"
 }

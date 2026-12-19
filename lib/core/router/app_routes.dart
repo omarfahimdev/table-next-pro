@@ -8,6 +8,10 @@ abstract final class AppRoutes {
   static const String admin = '/admin';
   static const String adminNewRestaurant = '/admin/new';
 
+  /// Settings hub for one restaurant (super admin).
+  static String adminRestaurantSettings(String businessId) =>
+      '/admin/restaurants/$businessId/settings';
+
   /// Data & backup tools for one restaurant (super admin).
   static String adminRestaurantData(String businessId) =>
       '/admin/restaurants/$businessId/data';

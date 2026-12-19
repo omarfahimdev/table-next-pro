@@ -5,6 +5,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/dialogs.dart';
 import '../../../business/domain/entities/business.dart';
+import 'settings_group.dart';
 
 /// Lets the platform super admin configure what a restaurant may do.
 ///
@@ -68,90 +69,72 @@ class _RestaurantAccessSheetState extends State<_RestaurantAccessSheet> {
 
   @override
   Widget build(BuildContext context) {
-    const gap = SizedBox(height: AppSpacing.md);
+    final l10n = context.l10n;
+    const gap = SizedBox(height: AppSpacing.xl);
+
     return SheetScaffold(
-      title: context.l10n.accessLimits,
-      subtitle:
-          context.l10n.theseLimitsApplyToTheRestaurant(widget.business.name),
+      title: l10n.accessLimits,
+      subtitle: l10n.theseLimitsApplyToTheRestaurant(widget.business.name),
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(context.l10n.cancel),
+          child: Text(l10n.cancel),
         ),
         FilledButton.icon(
           onPressed: _save,
           icon: const Icon(Icons.save_rounded),
-          label: Text(context.l10n.save),
+          label: Text(l10n.save),
         ),
       ],
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _SectionLabel(context.l10n.floorPlan),
-          SwitchListTile.adaptive(
-            contentPadding: EdgeInsets.zero,
-            title: Text(context.l10n.allowFloorPlanEditing),
-            subtitle: Text(
-              context.l10n.turnOffToMakeTheLayout,
-            ),
-            value: _canEditLayout,
-            onChanged: (v) => setState(() => _canEditLayout = v),
-          ),
-          _LimitField(
-            controller: _maxFloors,
-            label: context.l10n.maximumFloors,
-            hint: context.l10n.eG2,
-            helper: context.l10n.includesAddingAndAccessingFloors,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          _SectionLabel(context.l10n.menu),
-          SwitchListTile.adaptive(
-            contentPadding: EdgeInsets.zero,
-            title: Text(context.l10n.allowMenuEditing),
-            subtitle: Text(
-              context.l10n.turnOffToMakeCategoriesAnd,
-            ),
-            value: _canManageMenu,
-            onChanged: (v) => setState(() => _canManageMenu = v),
-          ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          SettingsGroup(
+            title: l10n.floorPlan,
             children: [
-              Expanded(
-                child: _LimitField(
-                  controller: _maxCategories,
-                  label: context.l10n.maxCategories,
-                  hint: context.l10n.eG10,
-                ),
+              SettingsSwitchTile(
+                title: l10n.allowFloorPlanEditing,
+                subtitle: l10n.turnOffToMakeTheLayout,
+                value: _canEditLayout,
+                onChanged: (v) => setState(() => _canEditLayout = v),
               ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: _LimitField(
-                  controller: _maxItems,
-                  label: context.l10n.maxItems,
-                  hint: context.l10n.eG120,
-                ),
+              _LimitRow(
+                controller: _maxFloors,
+                label: l10n.maximumFloors,
+                helper: l10n.includesAddingAndAccessingFloors,
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.lg),
-          _SectionLabel(context.l10n.customers),
-          _LimitField(
-            controller: _maxCustomers,
-            label: context.l10n.maximumCustomers,
-            hint: context.l10n.eG500,
-            helper:
-                context.l10n.blocksManuallyAddingCustomersOnceThe,
+          gap,
+          SettingsGroup(
+            title: l10n.menu,
+            children: [
+              SettingsSwitchTile(
+                title: l10n.allowMenuEditing,
+                subtitle: l10n.turnOffToMakeCategoriesAnd,
+                value: _canManageMenu,
+                onChanged: (v) => setState(() => _canManageMenu = v),
+              ),
+              _LimitRow(controller: _maxCategories, label: l10n.maxCategories),
+              _LimitRow(controller: _maxItems, label: l10n.maxItems),
+            ],
           ),
           gap,
-          SwitchListTile.adaptive(
-            contentPadding: EdgeInsets.zero,
-            title: Text(context.l10n.showRebuildCustomerSearchIndex),
-            subtitle: Text(
-              context.l10n.ifOffOnlyASuperAdmin,
-            ),
-            value: _canRebuildIndex,
-            onChanged: (v) => setState(() => _canRebuildIndex = v),
+          SettingsGroup(
+            title: l10n.customers,
+            children: [
+              _LimitRow(
+                controller: _maxCustomers,
+                label: l10n.maximumCustomers,
+                helper: l10n.blocksManuallyAddingCustomersOnceThe,
+              ),
+              SettingsSwitchTile(
+                title: l10n.showRebuildCustomerSearchIndex,
+                subtitle: l10n.ifOffOnlyASuperAdmin,
+                value: _canRebuildIndex,
+                onChanged: (v) => setState(() => _canRebuildIndex = v),
+              ),
+            ],
           ),
         ],
       ),
@@ -159,53 +142,61 @@ class _RestaurantAccessSheetState extends State<_RestaurantAccessSheet> {
   }
 }
 
-class _LimitField extends StatelessWidget {
-  const _LimitField({
+/// A numeric limit: label (and optional hint) on the left, a compact field on
+/// the right. Empty means unlimited, which the field's placeholder says.
+class _LimitRow extends StatelessWidget {
+  const _LimitRow({
     required this.controller,
     required this.label,
-    required this.hint,
     this.helper,
   });
 
   final TextEditingController controller;
   final String label;
-  final String hint;
   final String? helper;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: TextField(
-        controller: controller,
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        decoration: InputDecoration(
-          labelText: label,
-          hintText: hint,
-          helperText: helper ?? context.l10n.leaveEmptyForUnlimited,
-        ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.md,
       ),
-    );
-  }
-}
-
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-      child: Text(
-        text.toUpperCase(),
-        style: context.text.labelSmall?.copyWith(
-          color: context.palette.textMuted,
-          letterSpacing: 1.1,
-          fontWeight: FontWeight.w700,
-        ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: context.text.titleSmall),
+                if (helper != null)
+                  Text(
+                    helper!,
+                    style: context.text.bodySmall?.copyWith(
+                      color: context.palette.textMuted,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          SizedBox(
+            width: 120,
+            child: TextField(
+              controller: controller,
+              keyboardType: TextInputType.number,
+              textAlign: TextAlign.end,
+              maxLength: 7,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              decoration: InputDecoration(
+                isDense: true,
+                counterText: '',
+                hintText: context.l10n.unlimited,
+                semanticCounterText: label,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

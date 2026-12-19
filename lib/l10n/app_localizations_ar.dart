@@ -2850,4 +2850,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dataBackupTooLarge => 'ملف النسخة الاحتياطية كبير جدًا.';
+
+  @override
+  String get restaurantSettingsTitle => 'إعدادات المطعم';
+
+  @override
+  String get settingsRestaurantActive => 'المطعم نشط';
+
+  @override
+  String get settingsActiveHint =>
+      'يمكن للموظفين فتح أجهزتهم واستخدام التطبيق.';
+
+  @override
+  String get settingsSuspendedHint =>
+      'معلّق. لا يستطيع الموظفون فتح أجهزتهم. لا تُحذف أي بيانات.';
+
+  @override
+  String get settingsResetPinHint =>
+      'امنح المالك المحظور من الدخول رمز PIN جديدًا.';
+
+  @override
+  String get settingsDataHint =>
+      'انسخ سجلات هذا المطعم احتياطيًا أو استعدها أو امسحها.';
+
+  @override
+  String get settingsOn => 'مفعّل';
+
+  @override
+  String get settingsOff => 'متوقف';
 }
